@@ -19,6 +19,12 @@ type RawImage = {
 };
 
 type RawTarotPage = Omit<TarotPageContent, "seo"> & {
+  faq?: Array<Omit<TarotPageContent["faq"][number], "question" | "answer" | "questionText" | "answerText"> & {
+    question?: TarotPageContent["faq"][number]["question"] | string;
+    answer?: TarotPageContent["faq"][number]["answer"] | string;
+    questionText?: string;
+    answerText?: string;
+  }>;
   seo?: Omit<TarotPageContent["seo"], "image"> & { image?: RawImage };
 };
 
@@ -38,7 +44,7 @@ const tarotPageProjection = `{
   learning,
   exampleQuestions[]{_key, text},
   example,
-  faq[] { _key, question, answer },
+  faq[] { _key, question, answer, "questionText": pt::text(question), "answerText": pt::text(answer) },
   seo {
     title,
     description,
@@ -65,6 +71,23 @@ function mapImage(image?: RawImage): TarotPageContent["seo"]["image"] {
   };
 }
 
+function legacyTextToPortableText(value: string): TarotPageContent["faq"][number]["question"] {
+  return [{ _key: "legacy", _type: "block", children: [{ _key: "legacy", _type: "span", text: value, marks: [] }], markDefs: [], style: "normal" }];
+}
+
+function mapFaqItem(item: NonNullable<RawTarotPage["faq"]>[number]): TarotPageContent["faq"][number] | null {
+  if (!item._key || !item.question || !item.answer) return null;
+  const question = typeof item.question === "string" ? legacyTextToPortableText(item.question) : item.question;
+  const answer = typeof item.answer === "string" ? legacyTextToPortableText(item.answer) : item.answer;
+  return {
+    _key: item._key,
+    question,
+    answer,
+    questionText: item.questionText ?? (typeof item.question === "string" ? item.question : ""),
+    answerText: item.answerText ?? (typeof item.answer === "string" ? item.answer : ""),
+  };
+}
+
 function mapTarotPage(page: RawTarotPage | null): TarotPageContent | null {
   if (!page?.hero?.h1 || !page.hero.shortDescription || !page.hero.description || !page.learning?.content?.length || !page.seo?.title || !page.seo.description) return null;
   return {
@@ -73,7 +96,10 @@ function mapTarotPage(page: RawTarotPage | null): TarotPageContent | null {
     learning: page.learning,
     exampleQuestions: page.exampleQuestions ?? [],
     example: page.example,
-    faq: page.faq ?? [],
+    faq: (page.faq ?? []).flatMap((item) => {
+      const mapped = mapFaqItem(item);
+      return mapped ? [mapped] : [];
+    }),
     seo: {
       title: page.seo.title,
       description: page.seo.description,

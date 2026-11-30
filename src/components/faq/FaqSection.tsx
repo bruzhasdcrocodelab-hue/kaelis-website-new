@@ -1,12 +1,51 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type MouseEvent } from "react";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import type { PortableTextBlock } from "@portabletext/types";
 import type { FaqItem } from "@/lib/faq/content";
+import Link from "@/components/reading/ReadingLink";
 import styles from "./FaqSection.module.css";
+
+type TarotFaqItem = {
+  _key: string;
+  question: PortableTextBlock[];
+  answer: PortableTextBlock[];
+};
+
+const portableTextComponents: PortableTextComponents = {
+  block: {
+    normal: ({ children }) => <>{children}</>,
+  },
+  marks: {
+    link: ({ value, children }) => {
+      const href = typeof value?.href === "string" ? value.href : "";
+      if (!href) return <>{children}</>;
+      const external = /^https?:\/\//i.test(href);
+      return external
+        ? <a className={styles.textLink} href={href} target={value?.openInNewTab ? "_blank" : undefined} rel={value?.openInNewTab ? "noreferrer" : undefined}>{children}</a>
+        : <Link className={styles.textLink} href={href}>{children}</Link>;
+    },
+  },
+};
+
+function isTarotFaqItem(item: FaqItem | TarotFaqItem): item is TarotFaqItem {
+  return Array.isArray(item.question) && Array.isArray(item.answer);
+}
+
+function portableTextToPlainText(blocks: PortableTextBlock[]) {
+  return blocks.map((block) => "children" in block && Array.isArray(block.children)
+    ? block.children.map((child) => "text" in child && typeof child.text === "string" ? child.text : "").join("")
+    : "").join(" ");
+}
+
+function toggleQuestion(event: MouseEvent<HTMLSpanElement>, open: boolean, index: number, setOpenIndex: (index: number | null) => void) {
+  if (!(event.target instanceof Element) || !event.target.closest("a")) setOpenIndex(open ? null : index);
+}
 
 export interface FaqSectionProps {
   heading: string;
-  items: FaqItem[];
+  items: Array<FaqItem | TarotFaqItem>;
   className?: string;
   responsiveVariant?: "category";
 }
@@ -20,19 +59,30 @@ export default function FaqSection({ heading, items, className, responsiveVarian
       {items.map((item, index) => {
         const open = openIndex === index;
         const answerId = `${idPrefix}-${index}`;
-        return <div key={item.question} className={styles.item} data-open={open || undefined}>
-        <button
-          type="button"
-          className={`font-instrument-base ${styles.question}`}
-          aria-expanded={open}
-          aria-controls={answerId}
-          onClick={() => setOpenIndex(open ? null : index)}
-        >
-          <span>{item.question}</span>
-          <span className={styles.icon} aria-hidden>+</span>
-        </button>
+        const tarotFaqItem = isTarotFaqItem(item);
+        const question = tarotFaqItem
+          ? <PortableText value={item.question} components={portableTextComponents} onMissingComponent={false} />
+          : item.question;
+        const answer = tarotFaqItem
+          ? <PortableText value={item.answer} components={portableTextComponents} onMissingComponent={false} />
+          : item.answer;
+        const questionKey = tarotFaqItem ? item._key : item.question;
+        return <div key={questionKey} className={styles.item} data-open={open || undefined}>
+        <div className={`font-instrument-base ${styles.question}`}>
+          <span className={styles.questionText} onClick={(event) => toggleQuestion(event, open, index, setOpenIndex)}>{question}</span>
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-controls={answerId}
+            aria-label={tarotFaqItem ? portableTextToPlainText(item.question) : item.question}
+            onClick={() => setOpenIndex(open ? null : index)}
+          >
+            <span className={styles.icon} aria-hidden>+</span>
+          </button>
+        </div>
         <div id={answerId} className={styles.answerWrap}>
-          <p className={`font-instrument-base ${styles.answer}`}>{item.answer}</p>
+          <div className={`font-instrument-base ${styles.answer}`}>{answer}</div>
         </div>
       </div>;
       })}

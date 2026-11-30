@@ -39,18 +39,28 @@
   justify-content: space-between;
   width: 100%;
   min-height: 64px;
-  padding: 13px 7px 13px 0;
-  border: none;
-  background: transparent;
+  padding: 13px 0;
   color: var(--color-black);
-  cursor: pointer;
   font: inherit;
   text-align: left;
 }
 
-.question > span:first-child {
+.questionText {
   flex: 1 0 0;
   min-width: 0;
+  cursor: pointer;
+}
+
+.toggle {
+  display: grid;
+  flex: 0 0 18px;
+  place-items: center;
+  width: 18px;
+  min-height: 38px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
 }
 
 .answerWrap {
@@ -88,6 +98,13 @@
   color: var(--color-black-75);
   line-height: 1.45;
   transition: padding-bottom 0.28s ease;
+}
+
+.textLink {
+  color: #c88ec6;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .item[data-open] .answer {

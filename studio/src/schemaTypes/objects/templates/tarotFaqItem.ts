@@ -1,21 +1,50 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+
+const faqTextField = (name: 'question' | 'answer', title: string) => defineField({
+  name,
+  title,
+  type: 'array',
+  of: [
+    defineArrayMember({
+      type: 'block',
+      styles: [{title: 'Normal', value: 'normal'}],
+      lists: [],
+      marks: {
+        decorators: [],
+        annotations: [
+          {
+            name: 'link',
+            title: 'Link',
+            type: 'object',
+            fields: [
+              defineField({
+                name: 'href',
+                title: 'URL or path',
+                type: 'string',
+                validation: (Rule) => Rule.required(),
+              }),
+              defineField({
+                name: 'openInNewTab',
+                title: 'Open in new tab',
+                type: 'boolean',
+                initialValue: false,
+              }),
+            ],
+          },
+        ],
+      },
+    }),
+  ],
+  validation: (Rule) => Rule.required().min(1),
+})
 
 export default defineType({
   name: 'tarotFaqItem',
   title: 'FAQ item',
   type: 'object',
   fields: [
-    defineField({
-      name: 'question',
-      type: 'string',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'answer',
-      type: 'text',
-      rows: 4,
-      validation: (Rule) => Rule.required(),
-    }),
+    faqTextField('question', 'Question'),
+    faqTextField('answer', 'Answer'),
   ],
   preview: {
     select: {title: 'question'},
