@@ -43,8 +43,10 @@ export interface TarotPageContent {
   example?: TarotPageExample;
   faq: Array<{
     _key: string;
-    question: string;
-    answer: string;
+    question: PortableTextBlock[];
+    answer: PortableTextBlock[];
+    questionText: string;
+    answerText: string;
   }>;
   seo: {
     title: string;

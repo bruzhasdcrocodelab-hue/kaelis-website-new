@@ -3,7 +3,7 @@ import RouteAnalytics from "@/components/RouteAnalytics";
 import FaqPageView from "@/components/faq/FaqPageView";
 import JsonLd from "@/components/seo/JsonLd";
 import { dictionaries } from "@/lang";
-import { faqPageContent } from "@/lib/faq/content";
+import { faqPageContent, faqTextToPlainText } from "@/lib/faq/content";
 import { isUrlLocale, toLocale } from "@/lib/routing";
 import { pageMetadata, pageTitle } from "@/lib/seo";
 
@@ -26,8 +26,8 @@ export default async function FaqPage({ params }: Props) {
       "@type": "FAQPage",
       mainEntity: content.items.map((item) => ({
         "@type": "Question",
-        name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
+        name: faqTextToPlainText(item.question),
+        acceptedAnswer: { "@type": "Answer", text: faqTextToPlainText(item.answer) },
       })),
     }} />
     <RouteAnalytics pathname={`/${locale}/faq`} pageTitle={pageTitle(language, "/faq")} />

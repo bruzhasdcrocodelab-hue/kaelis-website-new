@@ -1,8 +1,19 @@
 import type { Locale } from "@/lang";
 
+export type FaqTextPart = {
+  text: string;
+  href?: string;
+};
+
+export type FaqText = string | FaqTextPart[];
+
+export function faqTextToPlainText(text: FaqText) {
+  return typeof text === "string" ? text : text.map((part) => part.text).join("");
+}
+
 export interface FaqItem {
-  question: string;
-  answer: string;
+  question: FaqText;
+  answer: FaqText;
 }
 
 export interface FaqPageContent {
@@ -18,6 +29,11 @@ export const faqPageContent: Record<Locale, FaqPageContent> = {
     intro: "Answers to common questions about Kaelis and AI-powered Tarot readings.",
     heading: "Frequently Asked Questions",
     items: [
+      { question: "Where can I find Tarot readings?", answer: [
+        { text: "Explore all available " },
+        { text: "Tarot readings", href: "/tarot" },
+        { text: " to choose a spread that fits your question." },
+      ] },
       { question: "What is Kaelis?", answer: "Kaelis is an AI-powered space for Tarot readings, reflection, and exploring the questions that matter to you." },
       { question: "How does a Tarot reading work?", answer: "Choose a spread, focus on your question, select the cards, and receive an interpretation that helps you reflect on the symbols and your situation." },
       { question: "Do I need to create an account?", answer: "You can explore the website and start a reading without registration. Some features may become available through the Kaelis app." },
@@ -29,6 +45,11 @@ export const faqPageContent: Record<Locale, FaqPageContent> = {
     intro: "Ответы на частые вопросы о Kaelis и раскладах Таро с искусственным интеллектом.",
     heading: "Часто задаваемые вопросы",
     items: [
+      { question: "Где найти расклады Таро?", answer: [
+        { text: "Откройте все " },
+        { text: "расклады Таро", href: "/tarot" },
+        { text: ", чтобы выбрать подходящий для вашего вопроса." },
+      ] },
       { question: "Что такое Kaelis?", answer: "Kaelis — пространство для раскладов Таро, саморефлексии и исследования важных для вас вопросов с помощью искусственного интеллекта." },
       { question: "Как работает расклад Таро?", answer: "Выберите расклад, сосредоточьтесь на вопросе, выберите карты и получите интерпретацию, которая поможет осмыслить символы и вашу ситуацию." },
       { question: "Нужно ли создавать аккаунт?", answer: "Вы можете знакомиться с сайтом и начать расклад без регистрации. Некоторые возможности могут быть доступны в приложении Kaelis." },
@@ -40,6 +61,11 @@ export const faqPageContent: Record<Locale, FaqPageContent> = {
     intro: "Відповіді на поширені запитання про Kaelis і розклади Таро зі штучним інтелектом.",
     heading: "Поширені запитання",
     items: [
+      { question: "Де знайти розклади Таро?", answer: [
+        { text: "Відкрийте всі " },
+        { text: "розклади Таро", href: "/tarot" },
+        { text: ", щоб обрати підходящий для свого запитання." },
+      ] },
       { question: "Що таке Kaelis?", answer: "Kaelis — простір для розкладів Таро, саморефлексії та дослідження важливих для вас питань за допомогою штучного інтелекту." },
       { question: "Як працює розклад Таро?", answer: "Оберіть розклад, зосередьтеся на запитанні, виберіть карти та отримайте інтерпретацію, що допоможе осмислити символи й вашу ситуацію." },
       { question: "Чи потрібно створювати обліковий запис?", answer: "Ви можете ознайомитися із сайтом і почати розклад без реєстрації. Деякі можливості можуть бути доступні в застосунку Kaelis." },

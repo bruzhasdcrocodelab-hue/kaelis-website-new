@@ -77,8 +77,8 @@ export default async function Category({ params }: Props) {
       "@type": "FAQPage",
       mainEntity: content.faq.map((item) => ({
         "@type": "Question",
-        name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
+        name: item.questionText,
+        acceptedAnswer: { "@type": "Answer", text: item.answerText },
       })),
     }} /> : null}
     <RouteAnalytics pathname={`/${locale}/tarot/${slug.join("/")}`} pageTitle={content.seo.title} />
