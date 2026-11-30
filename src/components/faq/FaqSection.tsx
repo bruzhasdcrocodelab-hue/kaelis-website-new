@@ -3,7 +3,7 @@
 import { useId, useState, type MouseEvent } from "react";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
-import type { FaqItem } from "@/lib/faq/content";
+import { faqTextToPlainText, type FaqItem, type FaqText } from "@/lib/faq/content";
 import Link from "@/components/reading/ReadingLink";
 import styles from "./FaqSection.module.css";
 
@@ -30,13 +30,24 @@ const portableTextComponents: PortableTextComponents = {
 };
 
 function isTarotFaqItem(item: FaqItem | TarotFaqItem): item is TarotFaqItem {
-  return Array.isArray(item.question) && Array.isArray(item.answer);
+  return "_key" in item;
 }
 
 function portableTextToPlainText(blocks: PortableTextBlock[]) {
   return blocks.map((block) => "children" in block && Array.isArray(block.children)
     ? block.children.map((child) => "text" in child && typeof child.text === "string" ? child.text : "").join("")
     : "").join(" ");
+}
+
+function renderFaqText(text: FaqText) {
+  if (typeof text === "string") return text;
+  return text.map((part, index) => {
+    if (!part.href) return <span key={index}>{part.text}</span>;
+    const external = /^https?:\/\//i.test(part.href);
+    return external
+      ? <a key={index} className={styles.textLink} href={part.href}>{part.text}</a>
+      : <Link key={index} className={styles.textLink} href={part.href}>{part.text}</Link>;
+  });
 }
 
 function toggleQuestion(event: MouseEvent<HTMLSpanElement>, open: boolean, index: number, setOpenIndex: (index: number | null) => void) {
@@ -62,11 +73,11 @@ export default function FaqSection({ heading, items, className, responsiveVarian
         const tarotFaqItem = isTarotFaqItem(item);
         const question = tarotFaqItem
           ? <PortableText value={item.question} components={portableTextComponents} onMissingComponent={false} />
-          : item.question;
+          : renderFaqText(item.question);
         const answer = tarotFaqItem
           ? <PortableText value={item.answer} components={portableTextComponents} onMissingComponent={false} />
-          : item.answer;
-        const questionKey = tarotFaqItem ? item._key : item.question;
+          : renderFaqText(item.answer);
+        const questionKey = tarotFaqItem ? item._key : faqTextToPlainText(item.question);
         return <div key={questionKey} className={styles.item} data-open={open || undefined}>
         <div className={`font-instrument-base ${styles.question}`}>
           <span className={styles.questionText} onClick={(event) => toggleQuestion(event, open, index, setOpenIndex)}>{question}</span>
@@ -75,7 +86,7 @@ export default function FaqSection({ heading, items, className, responsiveVarian
             className={styles.toggle}
             aria-expanded={open}
             aria-controls={answerId}
-            aria-label={tarotFaqItem ? portableTextToPlainText(item.question) : item.question}
+            aria-label={tarotFaqItem ? portableTextToPlainText(item.question) : faqTextToPlainText(item.question)}
             onClick={() => setOpenIndex(open ? null : index)}
           >
             <span className={styles.icon} aria-hidden>+</span>
