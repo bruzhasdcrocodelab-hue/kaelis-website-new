@@ -4,7 +4,7 @@ import BlogPageView from "@/components/article/BlogPageView";
 import { dictionaries } from "@/lang";
 import { getArticles } from "@/lib/articles/content";
 import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
-import { ogImagePath, siteOrigin } from "@/lib/seo";
+import { siteOrigin } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -21,6 +21,12 @@ const blogSeo = {
     title: "Статті про Таро, астрологію, нумерологію — Kaelis",
     description: "Читай експертні матеріали про Таро, астрологію, нумерологію та містичні практики — статті, розклади, навчання на Kaelis.",
   },
+} as const;
+
+const blogOgImages = {
+  en: { url: "https://cdn.sanity.io/images/jcsmje02/production/9c675ab1cae747c5a268092a2612c96f8746f830-1200x630.jpg", alt: "A woman studies an open book of tarot spread illustrations, with a card from KaelisAI’s themed tarot deck beside it." },
+  ru: { url: "https://cdn.sanity.io/images/jcsmje02/production/9c675ab1cae747c5a268092a2612c96f8746f830-1200x630.jpg", alt: "Женщина изучает открытую книгу с иллюстрациями раскладов Таро; рядом лежит карта из тематической колоды KaelisAI." },
+  uk: { url: "https://cdn.sanity.io/images/jcsmje02/production/9c675ab1cae747c5a268092a2612c96f8746f830-1200x630.jpg", alt: "Жінка вивчає відкриту книгу з ілюстраціями розкладів Таро; поруч лежить карта з тематичної колоди KaelisAI." },
 } as const;
 
 export async function generateMetadata({ params }: Props) {
@@ -47,13 +53,13 @@ export async function generateMetadata({ params }: Props) {
       title: entry.title,
       description: entry.description,
       url: canonical,
-      images: [{ url: ogImagePath, width: 1200, height: 630, alt: "Kaelis" }],
+      images: [{ ...blogOgImages[language], width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: entry.title,
       description: entry.description,
-      images: [ogImagePath],
+      images: [blogOgImages[language].url],
     },
   };
 }

@@ -6,6 +6,7 @@
   align-items: center;
   gap: 8px;
   width: 230px;
+  height: 180px;
   padding: 24px;
   border-radius: var(--radius-panel-mobile);
   background: var(--gradient-category-card);
@@ -130,7 +131,7 @@
     --category-card-backdrop-filter: blur(var(--blur-default));
     width: 100%;
     max-width: 230px;
-    height: 140px;
+    height: 160px;
     gap: 8px;
     padding: 24px 16px;
     justify-content: center;

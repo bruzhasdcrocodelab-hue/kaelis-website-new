@@ -2,12 +2,14 @@
   "ru": {
     "/": {
       "title": "Kaelis — Ваш ИИ-проводник в мир Таро",
-      "description": "🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро"
+      "description": "🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
+      "image": {"alt": "Женщина вытягивает карту из тематической колоды Таро KaelisAI у окна на закате.", "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot": {
       "title": "Бесплатное ИИ-гадание на Таро | Kaelis",
       "description": "Бесплатное ИИ-гадание на Таро — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
-      "h1": "Бесплатное ИИ-гадание на Таро"
+      "h1": "Бесплатное ИИ-гадание на Таро",
+      "image": {"alt": "Вид сверху: женщина рассматривает несколько раскладов из карт тематической колоды Таро KaelisAI на столе.", "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot/dreams": {
       "title": "Сонник ИИ онлайн — толкование снов по картам Таро | Kaelis",
@@ -385,7 +387,8 @@
     "/faq": {
       "title": "Часто задаваемые вопросы | Kaelis",
       "description": "Ответы на частые вопросы о Kaelis, раскладах Таро и работе сайта.",
-      "h1": "Часто задаваемые вопросы"
+      "h1": "Часто задаваемые вопросы",
+      "image": {"alt": "Женщина указывает на схему расклада в открытой книге; рядом лежат карты тематической колоды Таро KaelisAI.", "url": "https://cdn.sanity.io/images/jcsmje02/production/72ea0604405f1b5e5fc5b720184a85863c6c500f-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/terms-of-use": {
       "title": "Kaelis",
@@ -395,12 +398,14 @@
   "uk": {
     "/": {
       "title": "Kaelis — Ваш ШІ-провідник у світ Таро",
-      "description": "🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро"
+      "description": "🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
+      "image": {"alt": "Жінка витягає карту з тематичної колоди Таро KaelisAI біля вікна на заході сонця.", "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot": {
       "title": "Безкоштовне ШІ-ворожіння на Таро | Kaelis",
       "description": "Безкоштовне ШІ-ворожіння на Таро — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
-      "h1": "Безкоштовне ШІ-ворожіння на Таро"
+      "h1": "Безкоштовне ШІ-ворожіння на Таро",
+      "image": {"alt": "Вигляд згори: жінка розглядає кілька розкладів із карт тематичної колоди Таро KaelisAI на столі.", "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot/dreams": {
       "title": "Сонник ШІ онлайн — тлумачення снів за картами Таро | Kaelis",
@@ -778,7 +783,8 @@
     "/faq": {
       "title": "Поширені запитання | Kaelis",
       "description": "Відповіді на поширені запитання про Kaelis, розклади Таро та роботу сайту.",
-      "h1": "Поширені запитання"
+      "h1": "Поширені запитання",
+      "image": {"alt": "Жінка вказує на схему розкладу у відкритій книзі; поруч лежать карти тематичної колоди Таро KaelisAI.", "url": "https://cdn.sanity.io/images/jcsmje02/production/72ea0604405f1b5e5fc5b720184a85863c6c500f-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/terms-of-use": {
       "title": "Kaelis",
@@ -788,12 +794,14 @@
   "en": {
     "/": {
       "title": "Kaelis — Your AI Guide to Tarot",
-      "description": "🌑 Kaelis 🌑 Your AI Guide to the World of Tarot"
+      "description": "🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
+      "image": {"alt": "A woman draws a card from KaelisAI’s themed tarot deck by a window at sunset.", "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot": {
       "title": "Free AI Tarot Reading | Kaelis",
       "description": "Free AI Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
-      "h1": "Free AI Tarot Reading"
+      "h1": "Free AI Tarot Reading",
+      "image": {"alt": "Overhead view of a woman studying several tarot spreads made with KaelisAI’s themed tarot deck on a table.", "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot/dreams": {
       "title": "AI Dream Interpreter Online — Tarot Dream Meanings | Kaelis",
@@ -1171,7 +1179,8 @@
     "/faq": {
       "title": "Frequently Asked Questions | Kaelis",
       "description": "Answers to common questions about Kaelis, Tarot readings, and using the website.",
-      "h1": "Frequently Asked Questions"
+      "h1": "Frequently Asked Questions",
+      "image": {"alt": "A woman points to a tarot spread diagram in an open book beside cards from KaelisAI’s themed tarot deck.", "url": "https://cdn.sanity.io/images/jcsmje02/production/72ea0604405f1b5e5fc5b720184a85863c6c500f-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/terms-of-use": {
       "title": "Kaelis",
