@@ -146,7 +146,16 @@ export default defineType({
             { title: 'Numbered', value: 'number' },
           ],
         },
-        { type: 'image' },
+        {
+          type: 'image',
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alternative text',
+              type: 'string',
+            }),
+          ],
+        },
       ],
     }),
   ],
