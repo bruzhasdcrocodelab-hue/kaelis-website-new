@@ -8,14 +8,19 @@ import { readingMessages } from "./messages";
 import { useTarotStyle } from "@/components/TarotStyleProvider";
 import { resolveSpeakerId } from "./styleStore";
 import { clearReadingSession, completeLocaleSwitch, getReadingSession, hasReadingOwners, isReadingOwnerHandedOff, isLocaleSwitchPending, registerReadingOwner, resetReadingSession, setReadingSession, subscribeReadingSession, unregisterReadingOwner, updateReadingSession } from "./readingSession";
+import { CONSENT_KEY, readConsent } from "@/lib/consent";
+import { startReading, type OnVisible } from "@/lib/kaelis-ga4";
 
 type ActiveReading = {
   controller: AbortController;
   current: Reading | null;
   retry: () => Promise<void>;
+  analytics?: ReturnType<typeof startReading>;
+  analyticsCompleted?: boolean;
 };
 
 const activeReadings = new Map<string, ActiveReading>();
+const resultVisibility = new Map<string, { readingId: string; onVisible: OnVisible }>();
 
 export function useReading(locale: Locale, categoryId: string, spreadId: string, enabled = true, sessionKey = 0) {
   const key = `reading:${sessionKey}`;
@@ -102,6 +107,7 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       if (!keepActive && !isLocaleSwitchPending() && !hasReadingOwners(key)) {
         activeReadings.get(key)?.controller.abort();
         activeReadings.delete(key);
+        resultVisibility.delete(key);
         clearReadingSession(key);
       }
       owner.current = null;
@@ -132,6 +138,7 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
 
   const reset = useCallback(() => {
     activeReadings.get(key)?.controller.abort(); activeReadings.delete(key);
+    resultVisibility.delete(key);
     snapshot.current = {
       question: "", draftQuestion: "", reading: null, busy: false, error: "", speakerError: false,
       firstCycleComplete: false, speakers: snapshot.current.speakers,
@@ -164,6 +171,10 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       if (task.current.reading && !next.reading) return;
       next = { ...next, question: getReadingSession(key)?.question ?? task.current.question, cards: task.current.cards };
       task.current = next;
+      if (next.reading && task.analytics && !task.analyticsCompleted) {
+        task.analyticsCompleted = true;
+        resultVisibility.set(key, { readingId: next.id, onVisible: task.analytics.complete() });
+      }
       updateReadingSession(key, state => ({ ...state, reading: next, error: next.reading ? "" : state.error }));
       if (next.reading) clean();
     };
@@ -213,9 +224,18 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
     try {
       try { closeSocket = await connectReadingSocket(locale, signal, event => { void answer(event); }, () => { void check(); }, startFallback); }
       catch { signal.throwIfAborted(); fallback = true; }
-      const next = await createReading(readingPayload(submittedQuestion, categoryId, spreadId, speakerId), locale, signal);
+      const payload = readingPayload(submittedQuestion, categoryId, spreadId, speakerId);
+      task.analytics = startReading(
+        { category_id: categoryId, spread_id: spreadId, locale },
+        () => readConsent(localStorage.getItem(CONSENT_KEY)) === "granted",
+      );
+      const next = await createReading(payload, locale, signal);
       if (signal.aborted) return;
       task.current = next;
+      if (next.reading && task.analytics && !task.analyticsCompleted) {
+        task.analyticsCompleted = true;
+        resultVisibility.set(key, { readingId: next.id, onVisible: task.analytics.complete() });
+      }
       updateReadingSession(key, state => ({ ...state, reading: next }));
       if (next.reading) clean();
       else {
@@ -233,6 +253,8 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
     Object.values(readingMessages).some(messages => messages[key] === error));
   return { speakers, speakerId, setSpeakerId, question, draftQuestion, firstCycleComplete, setFirstCycleComplete,
     setQuestion: (value: string) => { setQuestion(value); setError(""); }, reading, busy, error: errorKey ? text[errorKey] : error,
+    onResultVisible: reading?.reading && resultVisibility.get(key)?.readingId === reading.id
+      ? resultVisibility.get(key)?.onVisible : undefined,
     setDraftQuestion: (value: string) => { setDraftQuestion(value); setError(""); },
     speakerError, retrySpeakers: () => { setSpeakerError(false); setSpeakerAttempt(v => v + 1); },
     submit, reset, retry: () => { void activeReadings.get(key)?.retry(); } };

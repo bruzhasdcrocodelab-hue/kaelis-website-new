@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { consentBootstrap } from "@/lib/consent";
+import { consentBootstrap, consentGrantedBootstrap } from "@/lib/consent";
 
 export default function AnalyticsBootstrap({ measurementId }: { measurementId: string }) {
   useEffect(() => {
@@ -19,12 +19,16 @@ export default function AnalyticsBootstrap({ measurementId }: { measurementId: s
         ad_personalization: 'denied'
       });
       ${consentBootstrap()}
+      const analyticsGranted = ${consentGrantedBootstrap()};
       window.gtag('set', 'ads_data_redaction', true);
       window.gtag('js', new Date());
       window.gtag('config', ${JSON.stringify(measurementId)}, {
-        send_page_view: false,
+        send_page_view: true,
         allow_google_signals: false,
-        allow_ad_personalization_signals: false
+        allow_ad_personalization_signals: false,
+        ...(analyticsGranted && new URLSearchParams(window.location.search).get('kaelis_debug') === '1'
+          ? { debug_mode: true }
+          : {})
       });
     `;
     document.head.append(bootstrap);
