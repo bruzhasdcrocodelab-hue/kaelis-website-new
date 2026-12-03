@@ -21,6 +21,14 @@ export function consentBootstrap() {
   `;
 }
 
+export function consentGrantedBootstrap() {
+  return `(() => {
+    try {
+      return (${readConsent.toString()})(localStorage.getItem(${JSON.stringify(CONSENT_KEY)})) === 'granted';
+    } catch { return false; }
+  })()`;
+}
+
 export function saveConsent(choice: AnalyticsConsent) {
   try {
     localStorage.setItem(CONSENT_KEY, JSON.stringify({ version: 1, choice, expiresAt: Date.now() + CONSENT_DURATION }));

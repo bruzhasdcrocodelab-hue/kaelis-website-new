@@ -24,7 +24,7 @@ new Function("require", "module", "exports", outputText)(
 );
 const Hero = loaded.exports.default;
 
-test("hero prefers the selected spread API description", () => {
+test("hero renders the selected spread page description", () => {
   const html = renderToStaticMarkup(createElement(Hero, {
     dictionary: { categoryLabel: "Category", getYourReadings: "Read" },
     locale: "ru",
@@ -33,7 +33,11 @@ test("hero prefers the selected spread API description", () => {
     path: ["dreams"],
     returnHref: "/ru/tarot",
     returnLabel: "Back",
-    description: "Spread API description",
+    hero: {
+      h1: "Dream",
+      shortDescription: "Short spread description",
+      description: "Spread API description",
+    },
   }));
   assert.match(html, /Spread API description/);
   assert.doesNotMatch(html, /Category description/);

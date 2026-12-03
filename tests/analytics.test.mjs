@@ -16,7 +16,7 @@ new Function("require", "module", "exports", outputText)(
   loaded.exports,
 );
 
-test("analytics sends sanitized route and tarot funnel events", () => {
+test("route analytics keeps tarot events without manually duplicating page views", () => {
   const calls = [];
   const previousWindow = globalThis.window;
   const previousDocument = globalThis.document;
@@ -37,11 +37,6 @@ test("analytics sends sanitized route and tarot funnel events", () => {
       spread_id: "12",
     });
     assert.deepEqual(calls, [
-      ["event", "page_view", {
-        page_title: "Tarot",
-        page_referrer: "https://example.com",
-        page_location: "https://kaelisai.com/ua/tarot/love/between-us?utm_source=instagram&utm_campaign=launch",
-      }],
       ["event", "view_tarot_spread", {
         locale: "uk",
         category_slug: "love",

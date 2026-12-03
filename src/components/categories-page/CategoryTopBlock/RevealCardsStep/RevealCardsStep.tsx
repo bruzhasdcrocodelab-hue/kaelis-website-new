@@ -13,6 +13,7 @@ import ReadingScroll from "./ReadingScroll";
 import ReadingContent from "./ReadingContent";
 import RevealSheet from "./RevealSheet";
 import { revealMessages } from "./revealMessages";
+import { observeResult, type OnVisible } from "@/lib/kaelis-ga4";
 import SpreadViewport, { type SpreadViewportHandle } from "./SpreadViewport";
 import { readRevealMetrics, spreadGeometry, type Point, type RevealMetrics } from "./revealGeometry";
 import { getReadingUi, setReadingUi, type ReadingUiState } from "@/lib/tarot/readingSession";
@@ -22,6 +23,7 @@ export interface RevealCardsStepProps {
   dictionary: Dictionary["categoryPage"]["topBlock"];
   locale: Locale;
   reading: Reading;
+  onResultVisible?: OnVisible;
   error: string;
   onRetry: () => void;
   onStartOver: () => void;
@@ -77,7 +79,7 @@ export default function RevealCardsStep(props: RevealCardsStepProps) {
   return <RevealSession key={props.reading.id} {...props} />;
 }
 
-function RevealSession({ dictionary, locale, reading, error, onRetry, onStartOver, sessionActive = true, sessionKey }: RevealCardsStepProps) {
+function RevealSession({ dictionary, locale, reading, onResultVisible, error, onRetry, onStartOver, sessionActive = true, sessionKey }: RevealCardsStepProps) {
   const savedReveal = getReadingUi(sessionKey)?.reveal;
   const restored = savedReveal?.readingId === reading.id ? savedReveal : undefined;
   const cards = useMemo(() => presentCards(reading, locale), [reading, locale]);
@@ -99,6 +101,8 @@ function RevealSession({ dictionary, locale, reading, error, onRetry, onStartOve
   const [scrollTops, setScrollTops] = useState(restored?.scrollTops ?? {});
   const viewport = useRef(restored?.viewport);
   const mobileControlsRef = useRef<HTMLDivElement>(null);
+  const desktopAnswerHeadingRef = useRef<HTMLHeadingElement>(null);
+  const mobileAnswerHeadingRef = useRef<HTMLHeadingElement>(null);
   const landed = useRef(new Set<string>());
   const flipped = useRef(new Set<string>());
   const pointerStart = useRef<Point | null>(null);
@@ -135,6 +139,15 @@ function RevealSession({ dictionary, locale, reading, error, onRetry, onStartOve
     media.addEventListener("change", resize);
     return () => { cancelAnimationFrame(frame); media.removeEventListener("change", resize); };
   }, []);
+
+  useEffect(() => {
+    if (!onResultVisible || !answerVisible) return;
+    const heading = isMobile
+      ? sheet === "answer" ? mobileAnswerHeadingRef.current : null
+      : desktopAnswerHeadingRef.current;
+    if (!heading) return;
+    return observeResult(heading, onResultVisible);
+  }, [answerVisible, isMobile, onResultVisible, sheet]);
 
   useEffect(() => {
     if (!isMobile) return;
@@ -275,7 +288,7 @@ function RevealSession({ dictionary, locale, reading, error, onRetry, onStartOve
       <div className={styles.detailSlot}>
         {answerVisible && <motion.section className={styles.cardDetail} data-ai-detail aria-label={dictionary.readingAnswer}
           initial={{ opacity: 0, y: "110%" }} animate={{ opacity: 1, y: 0 }} transition={transition}>
-          <h2 className={styles.detailHeader}>{labels.interpretation}</h2>
+          <h2 ref={desktopAnswerHeadingRef} className={styles.detailHeader}>{labels.interpretation}</h2>
           <ReadingScroll scrollTop={scrollTops.answer ?? 0} onScrollTopChange={value => updateScroll("answer", value)}>
             <ReadingContent sections={answerSections} locale={locale} openSections={openSections} onOpenChange={updateSection} />
           </ReadingScroll>
@@ -286,6 +299,7 @@ function RevealSession({ dictionary, locale, reading, error, onRetry, onStartOve
       <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" onClick={onStartOver}>{dictionary.startOver}</MainButton>
     </div>}
     <RevealSheet open={sessionActive && isMobile && sheet !== null} onClose={closeSheet} locale={locale} transition={transition} card={sheet === "card"}
+      titleRef={sheet === "answer" ? mobileAnswerHeadingRef : undefined}
       title={sheet === "card" ? labels.cardDescription : labels.interpretation}>
       {sheet === "card" && selectedCard
         ? <ReadingContent key={selectedPosition} sections={cardSections} locale={locale} card={selectedCard.name[locale]} artwork={<CardArt card={selectedCard} locale={locale} sizes="calc(100vw - 56px)" />} openSections={openSections} onOpenChange={updateSection} />

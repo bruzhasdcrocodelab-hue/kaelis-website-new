@@ -38,24 +38,13 @@ function safePageLocation(pathname = window.location.pathname) {
   return `${window.location.origin}${pathname}${query ? `?${query}` : ""}`;
 }
 
-function safeReferrer() {
-  if (!document.referrer) return "";
-  try { return new URL(document.referrer).origin; }
-  catch { return ""; }
-}
-
 export function trackEvent(name: string, parameters: AnalyticsParameters = {}) {
   if (typeof window === "undefined") return;
   send("event", name, { ...parameters, page_location: safePageLocation() });
 }
 
-export function trackRoute(pathname: string, pageTitle: string) {
+export function trackRoute(pathname: string) {
   if (typeof window === "undefined") return;
-  trackEvent("page_view", {
-    page_title: pageTitle.trim() || "Kaelis",
-    page_referrer: safeReferrer(),
-    page_location: safePageLocation(pathname),
-  });
   const route = routeFromPath(pathname);
   if (!route) return;
   if (route.kind === "catalog") {

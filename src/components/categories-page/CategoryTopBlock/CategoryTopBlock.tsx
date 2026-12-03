@@ -19,7 +19,6 @@ import RevealCardsStep from "./RevealCardsStep/RevealCardsStep";
 import { useReadingNavigation } from "@/components/reading/ReadingNavigationProvider";
 import { useReading } from "@/lib/tarot/useReading";
 import { readingMessages } from "@/lib/tarot/messages";
-import { trackEvent } from "@/lib/analytics";
 import { getReadingSession, getReadingUi, isLocaleSwitchPending, setReadingUi } from "@/lib/tarot/readingSession";
 import { speakerGuide } from "@/lib/tarot/styleStore";
 import styles from "./CategoryTopBlock.module.css";
@@ -138,13 +137,6 @@ function SessionContent({
     const restarting = previousStep.current === "reveal" && step === "ask";
     previousStep.current = step;
     if (step !== "reveal" && !restarting) return;
-    if (step === "reveal") {
-      trackEvent("tarot_reading_complete", {
-        locale,
-        category_id: categoryId,
-        spread_id: spreadId,
-      });
-    }
     const panel = panelRef.current;
     if (!panel) return;
     const anchor = restarting && embedded ? document.getElementById("cards") ?? panel : panel;
@@ -323,11 +315,6 @@ function SessionContent({
           <AskQuestionStep dictionary={dictionary} question={flow.question} onChange={flow.setQuestion}
             disabled={flow.busy || !flow.speakerId} loading={flow.busy} loadingLabel={text.loading}
             embedded={embedded} error={flow.error} onContinue={() => {
-              trackEvent("tarot_question_submit", {
-                locale,
-                category_id: categoryId,
-                spread_id: spreadId,
-              });
               flow.setFirstCycleComplete(false);
               void flow.submit();
             }} />
@@ -338,6 +325,7 @@ function SessionContent({
             dictionary={dictionary}
             locale={locale}
             reading={flow.reading}
+            onResultVisible={flow.onResultVisible}
             error={flow.error} onRetry={flow.retry}
             onStartOver={restart}
             sessionKey={readingKey}

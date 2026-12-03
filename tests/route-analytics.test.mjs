@@ -27,5 +27,5 @@ test("route tracker ignores repeats and stale routes but counts return visits", 
   render("/en/tarot", "Catalog");
   pathname = window.location.pathname = "/en";
   render("/en", "Home");
-  assert.deepEqual(calls, [["/en", "Home"], ["/en/tarot", "Catalog"], ["/en", "Home"]]);
+  assert.deepEqual(calls, [["/en"], ["/en/tarot"], ["/en"]]);
 });

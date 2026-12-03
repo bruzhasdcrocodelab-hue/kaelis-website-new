@@ -37,6 +37,15 @@ test("stored consent restores before config without a page view", () => {
   assert.equal(calls[1][2].analytics_storage, "granted");
 });
 
+test("debug config gate accepts only a current granted consent record", () => {
+  exports.saveConsent("granted");
+  assert.equal(vm.runInContext(exports.consentGrantedBootstrap(), context), true);
+  exports.saveConsent("denied");
+  assert.equal(vm.runInContext(exports.consentGrantedBootstrap(), context), false);
+  storage.set(exports.CONSENT_KEY, "broken");
+  assert.equal(vm.runInContext(exports.consentGrantedBootstrap(), context), false);
+});
+
 test("storage failure does not prevent applying a choice", () => {
   const previous = context.localStorage;
   context.localStorage = { getItem() { throw Error("blocked"); }, setItem() { throw Error("blocked"); } };

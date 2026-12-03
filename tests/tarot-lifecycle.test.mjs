@@ -42,6 +42,8 @@ function mount({ delayed = false } = {}) {
     "../config/constants": constants,
     react,
     "@/components/TarotStyleProvider": { useTarotStyle: () => preference },
+    "@/lib/consent": { CONSENT_KEY: "test-consent", readConsent: () => "denied" },
+    "@/lib/kaelis-ga4": { startReading: () => ({ complete: () => () => false }) },
     "./styleStore": { resolveSpeakerId: (items, id) => items.some(item => item.id === id) ? id : "" },
     "./readingSession": {
       clearReadingSession() { saved = undefined; publishSession(null); }, completeLocaleSwitch() {}, getReadingSession() { return saved; },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, type RefObject, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, motion, useMotionValue, usePresence, type Transition } from "motion/react";
 import type { Locale } from "@/lang";
@@ -9,6 +9,7 @@ import styles from "./RevealCardsStep.module.css";
 
 type RevealSheetProps = {
   open: boolean; onClose: () => void; title: string; locale: Locale; transition: Transition; children: ReactNode; card?: boolean;
+  titleRef?: RefObject<HTMLHeadingElement | null>;
 };
 
 export default function RevealSheet({ open, ...props }: RevealSheetProps) {
@@ -18,7 +19,7 @@ export default function RevealSheet({ open, ...props }: RevealSheetProps) {
   </AnimatePresence>, document.body);
 }
 
-function SheetContent({ onClose, title, locale, transition, children, card = false }: Omit<RevealSheetProps, "open">) {
+function SheetContent({ onClose, title, locale, transition, children, card = false, titleRef }: Omit<RevealSheetProps, "open">) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const [present, safeToRemove] = usePresence();
@@ -80,7 +81,7 @@ function SheetContent({ onClose, title, locale, transition, children, card = fal
           }} data-sheet-handle>
           <span className={styles.sheetGrabber} />
           <p className={styles.sheetEyebrow}>{card ? revealMessages[locale].discoverMeaning : revealMessages[locale].learnMore}</p>
-          <h2 id={titleId} className={styles.sheetTitle}>{title}</h2>
+          <h2 ref={titleRef} id={titleId} className={styles.sheetTitle}>{title}</h2>
         </motion.div>
         <div className={styles.sheetContent} tabIndex={0}>{children}</div>
       </motion.div>
