@@ -50,12 +50,16 @@ export default async function Category({ params }: Props) {
   const resolved = resolveCatalogPath(categories, spreads, slug, defaultSpread);
   if (!resolved) notFound();
   const current = resolved.spread ?? resolved.category;
+  const categoryName = resolved.category.name.trim() || (resolved.category.slug === "love"
+    ? dictionaries[language].cards.love
+    : resolved.category.name);
+  const currentName = current.name.trim() || (resolved.category.slug === "love" ? categoryName : current.name);
   const spreadCards = await getTarotPageCards(language, resolved.category.slug);
   const breadcrumbs = [
     { name: dictionaries[language].header.logo, path: "/" },
     { name: dictionaries[language].header.allTarotSpreads, path: "/tarot" },
-    ...(slug.length === 2 ? [{ name: resolved.category.name, path: `/tarot/${resolved.category.slug}` }] : []),
-    { name: current.name, path: `/tarot/${slug.join("/")}` },
+    ...(slug.length === 2 ? [{ name: categoryName, path: `/tarot/${resolved.category.slug}` }] : []),
+    { name: currentName, path: `/tarot/${slug.join("/")}` },
   ];
   return <CatalogProvider locale={language} initialCatalog={{
     categories,
