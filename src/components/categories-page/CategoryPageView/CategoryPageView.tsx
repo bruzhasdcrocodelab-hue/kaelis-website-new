@@ -75,8 +75,8 @@ function CategoryPageContent({
     ? resolveCatalogPath(categories.state.data, spreads.state.data, path, defaultSpread) : null;
   const hasMultipleSpreads = spreads.state.status === "success" && spreads.state.data.length > 1;
   const current = path.length === 2 ? resolved?.spread : category;
-  const categoryName = category?.name.trim() || (category?.slug === "love" ? dictionary.cards.love : category?.name ?? "");
-  const currentName = current?.name.trim() || (category?.slug === "love" ? categoryName : current?.name ?? "");
+  const categoryName = category?.name ?? "";
+  const currentName = current?.name ?? "";
   const count = resolved?.spread ? cardCount(resolved.spread) : null;
   const returnHref = path.length === 2 ? categoryHref(path[0], locale) : localizedHref(locale, "/tarot");
   const returnLabel = path.length === 2 && category
