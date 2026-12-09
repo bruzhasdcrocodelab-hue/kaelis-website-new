@@ -39,9 +39,19 @@
 
 .content ul,
 .content ol {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
+  margin: 0;
   padding-left: 24px;
+}
+
+.content ul {
+  list-style-type: disc;
+}
+
+.content ol {
+  list-style-type: decimal;
 }
 
 .content blockquote {
