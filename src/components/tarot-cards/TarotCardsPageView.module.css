@@ -1,0 +1,32 @@
+.page { min-height: 100vh; color: var(--color-neutral-900); background: #f3f7f8; }
+.skipLink { position: absolute; z-index: 20; top: 8px; left: 8px; transform: translateY(-160%); padding: 10px 14px; border-radius: 999px; background: #fff; color: #28123a; }
+.skipLink:focus { transform: translateY(0); }
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: 430px; color: var(--color-white); background-color: #120f31; background-image: url("/images/backgrounds/tarot-cards-guide.svg"), var(--gradient-terms-hero-bg); background-position: center top, center; background-size: 100% auto, cover; background-repeat: no-repeat; }
+.hero :global(header) { padding-bottom: 0; }
+.breadcrumbs { width: min(1160px, calc(100% - 64px)); margin: 36px auto 0; color: rgba(255,255,255,.82); font-size: 13px; }
+.intro { display: grid; justify-items: center; gap: 12px; max-width: 760px; margin: 42px auto 0; padding: 0 24px 64px; text-align: center; }
+.intro h1 { margin: 0; color: #e6b2e8; font-size: clamp(44px, 6vw, 78px); line-height: .96; letter-spacing: -.025em; }
+.intro p { max-width: 650px; margin: 0; color: rgba(255,255,255,.9); font-size: 16px; line-height: 1.65; }
+.main { background: #f3f7f8; }
+.catalog { width: min(1160px, calc(100% - 64px)); margin: 0 auto; padding: 48px 0 64px; }
+.guide { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 54px; padding: 44px 48px; border: 1px solid rgba(126,66,156,.1); border-radius: 26px; background: linear-gradient(110deg, #fff5fc, #f3e8f7); }
+.guideCopy h2 { margin: 0; color: var(--color-neutral-900); font-family: var(--font-cormorant-garamond); font-size: 44px; font-weight: 400; line-height: 1.04; }
+.guideCopy p { margin: 10px 0 18px; color: #5e5668; font-size: 14px; line-height: 1.65; }
+.guideCopy :global(a) { background: #58277d; background-image: none; }
+.guideCopy :global(a:hover) { background: #71379a; }
+.facts { display: grid; }
+.fact { display: grid; gap: 3px; padding: 10px 0; border-bottom: 1px solid rgba(85,39,125,.12); color: #5e5668; font-size: 13px; }
+.fact:last-child { border-bottom: 0; }
+.fact b { color: #4d236d; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .hero { min-height: 0; background-size: auto 390px, auto 100%; background-position: center top, center; }
+  .hero :global(header) { padding-bottom: 0; }
+  .breadcrumbs { width: calc(100% - 40px); margin-top: 43px; }
+  .intro { gap: 10px; margin-top: 32px; padding: 0 20px 49px; }
+  .intro h1 { font-size: clamp(38px, 10vw, 54px); line-height: 1; }
+  .intro p { font-size: 14px; line-height: 1.55; }
+  .catalog { width: calc(100% - 32px); padding: 28px 0 48px; }
+  .guide { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; padding: 26px 22px; border-radius: 20px; }
+  .guideCopy h2 { font-size: 36px; }
+}

@@ -35,6 +35,9 @@ export default function Header({ dictionary, locale }: HeaderProps) {
           <TarotSpreadsLink className={styles.navLink} locale={locale}>
             {dictionary.nav.tarotSpreads}
           </TarotSpreadsLink>
+          <Link href="/tarot/cards" className={styles.navLink} lang={locale}>
+            {dictionary.nav.tarotCards}
+          </Link>
           <Link href="/articles" className={styles.navLink} lang={locale}>
             {dictionary.nav.articles}
           </Link>

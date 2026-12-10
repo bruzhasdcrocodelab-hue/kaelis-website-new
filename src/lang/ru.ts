@@ -5,6 +5,7 @@ const ru: Dictionary = {
     logo: "Kaelis AI",
     nav: {
       tarotSpreads: "Расклады Таро",
+      tarotCards: "Карты Таро",
       articles: "Статьи",
       faq: "Вопросы и ответы",
       termsOfUse: "Условия использования",

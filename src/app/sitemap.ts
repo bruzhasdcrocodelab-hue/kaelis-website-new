@@ -6,9 +6,10 @@ import { getTarotPageRoutes } from "@/lib/categories/tarotPageContent";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kaelisai.com";
 
-const paths = Object.keys(content.en).filter(
+const paths: string[] = Object.keys(content.en).filter(
   path => path === "/" || path === "/faq" || path === "/tarot",
 );
+paths.push("/tarot/cards");
 
 function localizedUrl(locale: UrlLocale, path: string): string {
   return new URL(`/${locale}${path === "/" ? "" : path}`, siteUrl).toString();
