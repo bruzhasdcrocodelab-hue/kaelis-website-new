@@ -6,7 +6,6 @@ const ru: Dictionary = {
     nav: {
       tarotSpreads: "Расклады Таро",
       articles: "Статьи",
-      ourApp: "Наше приложение",
       faq: "Вопросы и ответы",
       termsOfUse: "Условия использования",
     },

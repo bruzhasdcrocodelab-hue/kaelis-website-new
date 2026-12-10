@@ -4,7 +4,6 @@ const en = {
     nav: {
       tarotSpreads: "Tarot Spreads",
       articles: "Articles",
-      ourApp: "Our App",
       faq: "FAQ",
       termsOfUse: "Terms of Use",
     },
