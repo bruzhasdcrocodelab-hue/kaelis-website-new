@@ -7,7 +7,6 @@ import type { Dictionary, Locale } from "@/lang";
 import { useCategories } from "@/components/categories/CatalogProvider";
 import CatalogStatus from "@/components/categories/CatalogStatus";
 import { categoryHref } from "@/lib/categories/catalog";
-import OurAppLink from "./OurAppLink";
 import styles from "./MobileMenu.module.css";
 
 export interface MobileMenuProps {
@@ -185,14 +184,6 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
             >
               {dictionary.nav.articles}
             </Link>
-            <div className={styles.divider} />
-            <OurAppLink
-              role="menuitem"
-              className={`font-instrument-sm-emphasized ${styles.item}`}
-              onClick={closeMenu}
-            >
-              {dictionary.nav.ourApp}
-            </OurAppLink>
             <div className={styles.divider} />
             <Link
               href="/faq"

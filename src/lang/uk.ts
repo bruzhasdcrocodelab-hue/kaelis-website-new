@@ -6,7 +6,6 @@ const uk: Dictionary = {
     nav: {
       tarotSpreads: "Розклади Таро",
       articles: "Статті",
-      ourApp: "Наш додаток",
       faq: "Запитання та відповіді",
       termsOfUse: "Умови використання",
     },
