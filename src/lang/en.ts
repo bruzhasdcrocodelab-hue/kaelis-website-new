@@ -146,6 +146,7 @@ const en = {
     clearSearch: "Clear search",
     empty: "No articles found",
     allCategories: "All categories",
+    found: "Found",
     published: "Published",
   },
 };
