@@ -1,0 +1,76 @@
+.page {
+  width: 100%;
+  color: var(--color-heading);
+  background: var(--color-greyish-blue);
+}
+
+.shell {
+  position: relative;
+  width: calc(100% - 20px);
+  max-width: 1640px;
+  margin: 10px auto;
+  overflow: clip;
+  border-radius: var(--radius-page);
+  background: var(--color-greyish-blue);
+}
+
+.skip {
+  position: absolute;
+  z-index: 20;
+  top: 10px;
+  left: 15px;
+  padding: 10px 16px;
+  transform: translateY(-160%);
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--color-heading);
+}
+
+.skip:focus {
+  transform: translateY(0);
+}
+
+.content {
+  background: var(--color-greyish-blue);
+}
+
+.wrap {
+  width: min(calc(100% - 88px), 1100px);
+  margin-inline: auto;
+}
+
+.sections > section + section {
+  border-top: 1px solid var(--color-black-15);
+}
+
+.page :global(.tarotArrowIcon) {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("/icons/right-arrow.svg") center / contain no-repeat;
+  -webkit-mask: url("/icons/right-arrow.svg") center / contain no-repeat;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 700px) {
+  .shell {
+    width: calc(100% - 12px);
+    margin: 6px auto;
+    border-radius: var(--radius-page-mobile);
+  }
+
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .content > :global(footer) {
+    border-radius: 0 0 23px 23px;
+  }
+}
