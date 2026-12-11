@@ -16,6 +16,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
+  min-height: 34.722vw;
   isolation: isolate;
   background: var(--gradient-terms-hero-bg);
 }
@@ -35,16 +36,17 @@
 .heroContent {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.389vw;
   align-items: center;
-  width: min(760px, calc(100% - 32px));
-  padding: 48px 0 160px;
+  width: 100%;
+  padding: 2.778vw 60px 160px;
   text-align: center;
 }
 
 .eyebrow {
-  margin: 0;
   color: var(--color-white);
+  line-height: normal;
+  margin-bottom: -20px;
 }
 
 .title {
@@ -52,7 +54,7 @@
   background-image: var(--gradient-pink);
   background-clip: text;
   color: transparent;
-  font-size: clamp(56px, 5.5vw + 1rem, 80px);
+  font-size: clamp(36px, 5.5vw + 1rem, 80px);
   line-height: var(--leading-heading);
   text-wrap: balance;
   -webkit-background-clip: text;
@@ -90,7 +92,7 @@
 
   .heroContent {
     gap: 16px;
-    padding: 32px 0 100px;
+    padding: 32px 16px 110px;
   }
 
   .eyebrow {
@@ -98,7 +100,10 @@
   }
 
   .title {
+    font-size: clamp(56px, 5.5vw + 1rem, 80px);
     letter-spacing: -3px;
+    line-height: var(--leading-heading);
+    padding-inline: .15em;
   }
 
   .intro {
@@ -112,5 +117,16 @@
 
   .card {
     width: 100%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero {
+    min-height: 500px;
+  }
+
+  .heroContent {
+    gap: 20px;
+    padding-top: 40px;
   }
 }

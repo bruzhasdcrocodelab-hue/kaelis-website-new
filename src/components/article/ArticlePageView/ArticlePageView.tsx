@@ -29,10 +29,12 @@ export default function ArticlePageView({ dictionary, locale, article }: {
         { label: article.title },
       ]} />
       <section className={styles.intro}>
+        <div>
         <div className={styles.categories}>{article.categories.map(category => <span key={category.id}>{category.title}</span>)}</div>
         <h1 className="font-bona-terms-title">{article.title}</h1>
+        </div>
         {article.description && <p className="font-instrument-base">{article.description}</p>}
-        <time className="font-instrument-sm" dateTime={article.date}>{dictionary.articles.published}: {formatDate(article.date, locale)}</time>
+        <time className={`font-instrument-base ${styles.published}`} dateTime={article.date}>{dictionary.articles.published}: {formatDate(article.date, locale)}</time>
       </section>
     </div>
     <main className={styles.main}>

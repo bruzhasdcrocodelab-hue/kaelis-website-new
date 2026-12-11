@@ -23,8 +23,10 @@ export default function FaqPageView({ dictionary, locale, content }: FaqPageView
         { label: content.heading },
       ]} />
       <div className={styles.heroContent}>
-        <p className={`font-instrument-base-emphasized ${styles.eyebrow}`}>{content.eyebrow}</p>
-        <h1 className={`font-bona-terms-title ${styles.title}`}>{content.heading}</h1>
+        <div>
+          <p className={`font-instrument-base-emphasized ${styles.eyebrow}`}>{content.eyebrow}</p>
+          <h1 className={`font-bona-terms-title ${styles.title}`}>{content.heading}</h1>
+        </div>
         <p className={`font-instrument-base ${styles.intro}`}>{content.intro}</p>
       </div>
     </div>

@@ -1,9 +1,12 @@
 .page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
   min-height: 100vh;
+  overflow: clip;
   color: var(--color-neutral-900);
-  background: #f3f7f8;
-  border: 10px solid var(--color-greyish-blue);
-        border-radius: var(--radius-page);
+  background: var(--color-greyish-blue);
 }
 
 .skipLink {
@@ -24,53 +27,76 @@
 
 .hero {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  /* min-height: 34.722vw; */
   isolation: isolate;
-  overflow: hidden;
-  min-height: 430px;
   color: var(--color-white);
-  background-color: #120f31;
-  background-image: url("/images/backgrounds/pattern-article.svg"), var(--gradient-terms-hero-bg);
-  background-position: center top, center;
-  background-size: 100% auto, cover;
-  background-repeat: no-repeat;
+  background: var(--gradient-terms-hero-bg);
+}
+
+.pattern {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1440px;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .hero :global(header) {
-  padding-bottom: 0;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hero :global(nav) {
+  position: relative;
+  z-index: 1;
 }
 
 .breadcrumbs {
-  margin: 36px auto 0;
+  margin: 0 auto;
 }
 
 .intro {
+  position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 12px;
-  max-width: 760px;
-  margin: 42px auto 0;
-  padding: 0 24px 64px;
+  gap: 1.389vw;
+  width: 100%;
+  padding: 2.778vw 60px 80px;
   text-align: center;
 }
 
 .intro h1 {
   margin: 0;
-  color: #e6b2e8;
-  font-size: clamp(44px, 6vw, 78px);
-  line-height: .96;
+  background-image: var(--gradient-pink);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(36px, 5.5vw + 1rem, 80px);
+  line-height: var(--leading-heading);
   letter-spacing: -.025em;
+  -webkit-background-clip: text;
 }
 
 .intro p {
-  max-width: 650px;
+  max-width: 620px;
   margin: 0;
-  color: rgba(255,255,255,.9);
+  color: var(--color-white-75);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.45;
 }
 
 .main {
-  background: #f3f7f8;
+  width: 100%;
+  background: var(--color-greyish-blue);
 }
 
 .catalog {
@@ -138,31 +164,30 @@
   font-size: 14px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   .hero {
-    min-height: 0;
-    background-size: auto 390px, auto 100%;
-    background-position: center top, center;
+    min-height: 220px;
   }
 
-  .hero :global(header) {
-    padding-bottom: 0;
+  .pattern {
+    width: 790px;
   }
 
   .breadcrumbs {
-    width: calc(100% - 40px);
-    margin-top: 43px;
+    margin-top: 0;
   }
 
   .intro {
-    gap: 10px;
-    margin-top: 32px;
-    padding: 0 20px 49px;
+    gap: 12px;
+    margin-top: 0;
+    padding: 32px 16px 110px;
   }
 
   .intro h1 {
-    font-size: clamp(38px, 10vw, 54px);
-    line-height: 1;
+    font-size: clamp(56px, 5.5vw + 1rem, 80px);
+    letter-spacing: -3px;
+    line-height: var(--leading-heading);
+    padding-inline: .15em;
   }
 
   .intro p {
@@ -185,5 +210,23 @@
 
   .guideCopy h2 {
     font-size: 36px;
+  }
+}
+
+@media (min-width: 768px) {
+  .page {
+    border: 10px solid var(--color-greyish-blue);
+    border-radius: var(--radius-page);
+  }
+}
+
+@media (min-width: 1440px) {
+  /* .hero {
+    min-height: 500px;
+  } */
+
+  .intro {
+    gap: 20px;
+    padding-top: 40px;
   }
 }
