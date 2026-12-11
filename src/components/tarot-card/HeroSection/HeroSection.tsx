@@ -20,14 +20,6 @@ export default function HeroSection({
 
   return (
     <div className={styles.hero}>
-      <Image
-        src="/images/backgrounds/pattern-article.svg"
-        alt=""
-        width={1440}
-        height={650}
-        className={styles.pattern}
-        priority
-      />
       <Header dictionary={dictionary.header} locale={locale} />
       <div className={styles.wrap}>
         <div className={styles.heroInner}>

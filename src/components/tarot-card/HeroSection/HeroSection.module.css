@@ -7,54 +7,7 @@
   color: var(--color-white);
 }
 
-.hero::before,
-.hero::after {
-  position: absolute;
-  z-index: -1;
-  top: -528px;
-  left: 59%;
-  width: 1100px;
-  height: 1100px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
 
-.hero::before {
-  background: repeating-radial-gradient(
-    circle,
-    transparent 0 69px,
-    var(--color-white-15) 70px,
-    transparent 71px 77px,
-    var(--color-white-7) 78px,
-    transparent 79px 108px
-  );
-  mask-image: radial-gradient(
-    circle,
-    transparent 22%,
-    #000 29% 56%,
-    transparent 73%
-  );
-}
-
-.hero::after {
-  top: -559px;
-  width: 1160px;
-  height: 1160px;
-  background: repeating-conic-gradient(
-    from 6deg,
-    transparent 0 14.85deg,
-    var(--color-white-15) 14.85deg 15deg,
-    transparent 15deg 18deg
-  );
-  mask-image: radial-gradient(
-    circle,
-    transparent 36%,
-    #000 41% 65%,
-    transparent 70%
-  );
-}
 
 .pattern {
   position: absolute;
@@ -75,7 +28,7 @@
 }
 
 .heroInner {
-  padding: 92px 0 48px;
+  padding: 40px 0 64px;
 }
 
 .breadcrumbs {
