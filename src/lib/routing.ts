@@ -49,6 +49,12 @@ export function routeFromPath(pathname: string) {
   const locale = toLocale(prefix);
   const path = parts.map(part => { try { return decodeURIComponent(part); } catch { return part; } });
   if (!path.length) return { locale, kind: "home" as const, path: [], key: "home" };
+  // The tarot card catalog has its own static route at /tarot/cards. Treating
+  // "cards" as a category makes the language selector try to look it up in
+  // the Sanity category catalog, where it does not exist.
+  if (path[0] === "tarot" && path[1] === "cards") {
+    return { locale, kind: "cards" as const, path: path.slice(2), key: path.join("/") };
+  }
   if (path[0] === "tarot" && path.length <= 3) {
     return { locale, kind: path.length === 1 ? "catalog" as const : "category" as const, path: path.slice(1), key: path.join("/") };
   }

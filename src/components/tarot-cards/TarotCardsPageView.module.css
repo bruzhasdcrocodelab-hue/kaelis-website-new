@@ -2,6 +2,8 @@
   min-height: 100vh;
   color: var(--color-neutral-900);
   background: #f3f7f8;
+  border: 10px solid var(--color-greyish-blue);
+        border-radius: var(--radius-page);
 }
 
 .skipLink {
@@ -27,7 +29,7 @@
   min-height: 430px;
   color: var(--color-white);
   background-color: #120f31;
-  background-image: url("/images/backgrounds/tarot-cards-guide.svg"), var(--gradient-terms-hero-bg);
+  background-image: url("/images/backgrounds/pattern-article.svg"), var(--gradient-terms-hero-bg);
   background-position: center top, center;
   background-size: 100% auto, cover;
   background-repeat: no-repeat;
@@ -38,10 +40,7 @@
 }
 
 .breadcrumbs {
-  width: min(1160px, calc(100% - 64px));
   margin: 36px auto 0;
-  color: rgba(255,255,255,.82);
-  font-size: 13px;
 }
 
 .intro {
