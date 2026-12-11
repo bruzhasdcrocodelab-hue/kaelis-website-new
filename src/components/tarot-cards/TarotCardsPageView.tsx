@@ -56,6 +56,7 @@ export default function TarotCardsPageView({ dictionary, locale, cards }: { dict
       <div className={styles.catalog}>
         <TarotCardsCatalog locale={locale} cards={cards} />
         <section className={styles.guide}>
+          <Image src="/images/backgrounds/pattern-categories-top-block-2.svg" alt="" width={1627} height={731} className={styles.guidePattern} aria-hidden />
           <div className={styles.guideCopy}>
             <h2>{t.guideTitle}</h2>
             <p>{t.guideText}</p>
