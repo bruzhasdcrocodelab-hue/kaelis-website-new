@@ -79,7 +79,12 @@ export default function TarotCardsCatalog({ locale, cards }: { locale: Locale; c
             {group.map((card, index) => <Link key={card.slug} href={`/tarot/cards/${card.slug}`} lang={locale} className={styles.card} aria-label={card.name[locale]}>
               <span className={styles.cardArt}><Image src={card.image} alt={card.name[locale]} width={86} height={153} sizes="86px" priority={index < 3 && key === "major"} /></span>
               <span className={styles.cardContent}>
-                <span className={styles.cardName}>{card.name[locale]}</span>
+                <span className={styles.nameBlock}>
+                  <span className={styles.cardName}>{card.name[locale]}</span>
+                  <span className={styles.arrow} aria-hidden>
+                    <span className={styles.arrowGlyph} />
+                  </span>
+                </span>
                 <span className={styles.meaning}><b>{t.upright}</b> — {card.meanings[locale].upright}.</span>
                 <span className={styles.meaning}><b>{t.reversed}</b> — {card.meanings[locale].reversed}.</span>
               </span>

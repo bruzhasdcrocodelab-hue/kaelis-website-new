@@ -59,7 +59,9 @@ export default function TarotCardsPageView({ dictionary, locale, cards }: { dict
           <div className={styles.guideCopy}>
             <h2>{t.guideTitle}</h2>
             <p>{t.guideText}</p>
-            <MainButton variant="gradient" size="medium" href="/tarot/answer" icon="/icons/right-arrow.svg">{t.button}</MainButton>
+            <div className={styles.guideButton}>
+              <MainButton variant="gradient" size="medium" href="/tarot/answer" icon="/icons/right-arrow.svg">{t.button}</MainButton>
+            </div>
           </div>
           <div className={styles.facts}>
             {t.facts.map(([heading, description]) => <div className={styles.fact} key={heading}><b>{heading}</b><span>{description}</span></div>)}
