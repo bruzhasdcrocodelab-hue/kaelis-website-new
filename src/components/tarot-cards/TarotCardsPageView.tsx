@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AdaptiveHeroTitle from "@/components/global/AdaptiveHeroTitle/AdaptiveHeroTitle";
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
 import MainButton from "@/components/global/MainButton";
@@ -47,7 +48,7 @@ export default function TarotCardsPageView({ dictionary, locale, cards }: { dict
       <Header dictionary={dictionary.header} locale={locale} />
       <Breadcrumbs locale={locale} items={[{ label: dictionary.header.logo, href: "/" }, { label: t.title }]} className={styles.breadcrumbs} />
       <section className={styles.intro}>
-        <h1 className="font-bona-terms-title">{t.title}</h1>
+        <AdaptiveHeroTitle className="font-bona-terms-title" title={t.title} locale={locale} />
         <p>{t.description}</p>
       </section>
     </div>

@@ -58,7 +58,7 @@
   background-image: var(--gradient-pink);
   background-clip: text;
   color: transparent;
-  font-size: clamp(36px, 5.5vw + 1rem, 80px);
+  font-size: clamp(56px, 5.5vw + 1rem, 80px);
   line-height: var(--leading-heading);
   text-wrap: balance;
   -webkit-background-clip: text;
@@ -255,7 +255,7 @@
 
   .intro {
     gap: 12px;
-    padding: 32px 16px 110px;
+    padding: 32px 16px 48px;
   }
 
   .intro h1 {

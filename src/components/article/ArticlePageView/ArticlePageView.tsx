@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AdaptiveHeroTitle from "@/components/global/AdaptiveHeroTitle/AdaptiveHeroTitle";
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -29,9 +30,9 @@ export default function ArticlePageView({ dictionary, locale, article }: {
         { label: article.title },
       ]} />
       <section className={styles.intro}>
-        <div>
-        <div className={styles.categories}>{article.categories.map(category => <span key={category.id}>{category.title}</span>)}</div>
-        <h1 className="font-bona-terms-title">{article.title}</h1>
+        <div className={styles.titleGroup}>
+          <div className={styles.categories}>{article.categories.map(category => <span key={category.id}>{category.title}</span>)}</div>
+          <AdaptiveHeroTitle className="font-bona-terms-title" title={article.title} locale={locale} />
         </div>
         {article.description && <p className="font-instrument-base">{article.description}</p>}
         <time className={`font-instrument-base ${styles.published}`} dateTime={article.date}>{dictionary.articles.published}: {formatDate(article.date, locale)}</time>

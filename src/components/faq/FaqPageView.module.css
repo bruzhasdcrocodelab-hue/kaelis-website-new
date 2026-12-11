@@ -43,6 +43,11 @@
   text-align: center;
 }
 
+.titleBlock {
+  width: 100%;
+  min-width: 0;
+}
+
 .eyebrow {
   color: var(--color-white);
   line-height: normal;
@@ -54,7 +59,7 @@
   background-image: var(--gradient-pink);
   background-clip: text;
   color: transparent;
-  font-size: clamp(36px, 5.5vw + 1rem, 80px);
+  font-size: clamp(56px, 5.5vw + 1rem, 80px);
   line-height: var(--leading-heading);
   text-wrap: balance;
   -webkit-background-clip: text;
@@ -92,11 +97,14 @@
 
   .heroContent {
     gap: 16px;
-    padding: 32px 16px 110px;
+    padding: 32px 16px 100px;
   }
 
   .eyebrow {
+    opacity: .9;
     font-size: var(--text-xs);
+    margin-bottom: -5px;
+    font-weight: 400;
   }
 
   .title {

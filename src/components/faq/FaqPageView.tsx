@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AdaptiveHeroTitle from "@/components/global/AdaptiveHeroTitle/AdaptiveHeroTitle";
 import type { Dictionary, Locale } from "@/lang";
 import type { FaqPageContent } from "@/lib/faq/content";
 import Header from "@/components/global/Header";
@@ -23,9 +24,9 @@ export default function FaqPageView({ dictionary, locale, content }: FaqPageView
         { label: content.heading },
       ]} />
       <div className={styles.heroContent}>
-        <div>
+        <div className={styles.titleBlock}>
           <p className={`font-instrument-base-emphasized ${styles.eyebrow}`}>{content.eyebrow}</p>
-          <h1 className={`font-bona-terms-title ${styles.title}`}>{content.heading}</h1>
+          <AdaptiveHeroTitle className={`font-bona-terms-title ${styles.title}`} title={content.heading} locale={locale} />
         </div>
         <p className={`font-instrument-base ${styles.intro}`}>{content.intro}</p>
       </div>
