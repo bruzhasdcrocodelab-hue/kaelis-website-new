@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import ArrowIcon from "../TarotArrowIcon";
 import type { TarotCardSectionProps } from "../TarotCardPageTypes";
 import styles from "./TopicsSection.module.css";
@@ -15,7 +16,20 @@ export function CardTopicsSection(props: TarotCardSectionProps) {
       <div className={styles.topics}>
         {d.topics.map((topic, index) => (
           <section className={`${styles.panel} ${styles.topic}`} key={topic}>
-            <h3>{topic}</h3>
+            <h3 className={styles.topicTitle}>
+              <span className={styles.icon} aria-hidden>
+                <span
+                  className={styles.iconGlyph}
+                  style={{ "--spread-icon": `url("${[
+                    "/icons/spreads/love/between-us.svg",
+                    "/icons/spreads/work/career.svg",
+                    "/icons/spreads/money/purchase.svg",
+                    "/icons/spreads/family/my-family.svg",
+                  ][index]}")` } as CSSProperties}
+                />
+              </span>
+              <span>{topic}</span>
+            </h3>
             <p>
               <strong>{t.upright}.</strong> {d.topicText[index]}
             </p>
