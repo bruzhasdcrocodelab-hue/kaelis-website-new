@@ -236,8 +236,14 @@
 
 .ruleCardBody {
   display: grid;
+  box-sizing: border-box;
+  height: calc(100% - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 12px;
   padding: 16px;
+  scrollbar-color: var(--color-black-15) transparent;
+  scrollbar-width: thin;
 }
 
 .ruleImage {
@@ -486,8 +492,11 @@
   }
 
   .ruleCardBody {
+    height: auto;
+    overflow: visible;
     gap: 12px;
     padding: 0;
+    scrollbar-width: auto;
   }
 
   .ruleImage {

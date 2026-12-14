@@ -32,11 +32,29 @@ export function CardSpreadsSection(props: TarotCardSectionProps) {
       : locale === "ru"
         ? { quick: "Кратко", full: "Полное описание", spread: "В раскладе" }
         : { quick: "Коротко", full: "Повний опис", spread: "У розкладі" };
-  const details = [
-    { title: meaningLabels.spread, text: d.rule },
-    { title: positionLabels[0], text: d.positionText[0] },
-    { title: positionLabels[2], text: d.positionText[2] },
-  ];
+  const ruleLabels =
+    locale === "en"
+      ? ["Guidance:", "Challenge:", "Possible outcome:"]
+      : locale === "ru"
+        ? [
+            "\u0421\u043e\u0432\u0435\u0442:",
+            "\u041f\u0440\u0435\u043f\u044f\u0442\u0441\u0442\u0432\u0438\u0435:",
+            "\u0412\u043e\u0437\u043c\u043e\u0436\u043d\u044b\u0439 \u0438\u0442\u043e\u0433:",
+          ]
+        : [
+            "\u041f\u043e\u0440\u0430\u0434\u0430:",
+            "\u041f\u0435\u0440\u0435\u0448\u043a\u043e\u0434\u0430:",
+            "\u041c\u043e\u0436\u043b\u0438\u0432\u0438\u0439 \u043f\u0456\u0434\u0441\u0443\u043c\u043e\u043a:",
+          ];
+  const details = ruleLabels.map((label, index) => {
+    const valueStart = d.rule.indexOf(label) + label.length;
+    const nextLabel = ruleLabels[index + 1];
+    const valueEnd = nextLabel ? d.rule.indexOf(nextLabel, valueStart) : d.rule.length;
+    return {
+      title: label,
+      text: d.rule.slice(valueStart, valueEnd).trim(),
+    };
+  });
   const exampleTitle =
     locale === "en"
       ? "Card interpretation example"
@@ -105,7 +123,7 @@ export function CardSpreadsSection(props: TarotCardSectionProps) {
               variant="gradient"
               size="small"
               icon="/icons/right-arrow.svg"
-              iconRotation={-90}
+              iconRotation={0}
               href="/tarot/answer/triplet"
             >
               {trySpreadLabel}
