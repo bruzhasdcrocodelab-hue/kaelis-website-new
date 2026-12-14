@@ -39,7 +39,7 @@ export function CardActionSection(props: TarotCardSectionProps) {
             href={`/tarot/cards/${previous.slug}`}
           >
             <ArrowIcon className={styles.leftArrow} />
-            <Image src={previous.image} alt="" width={40} height={70} />
+            <Image src={previous.image} alt="" width={392} height={700} />
             <span>
               <b>{previous.name[locale]}</b>
               <small>
@@ -69,7 +69,7 @@ export function CardActionSection(props: TarotCardSectionProps) {
                     : "Next card"}
               </small>
             </span>
-            <Image src={next.image} alt="" width={40} height={70} />
+            <Image src={next.image} alt="" width={372} height={700} />
             <ArrowIcon />
           </Link>
         ) : (

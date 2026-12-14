@@ -54,9 +54,9 @@
   -webkit-mask: url("/icons/right-arrow.svg") center / contain no-repeat;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 901px) and (max-width: 1200px) {
   .wrap {
-    width: calc(100% - 60px);
+    width: min(1176px, calc(100% - clamp(40px, 5.33vw, 64px)));
   }
 }
 
@@ -73,7 +73,7 @@
   }
 
   .wrap {
-    width: calc(100% - 32px);
+    width: calc(100% - 40px);
   }
 
   .content > :global(footer) {

@@ -18,6 +18,7 @@ export function CardFaqSection(props: TarotCardSectionProps) {
         }
         items={faqItems}
         className={styles.faq}
+        responsiveVariant="category"
       />
     </section>
   );
