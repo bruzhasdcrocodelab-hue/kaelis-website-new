@@ -1,7 +1,7 @@
 .cardImageButton {
   position: relative;
   display: block;
-  width: clamp(148px, 18vw, 220px);
+  width: clamp(240px, 18vw, 260px);
   padding: 0;
   overflow: hidden;
   border-radius: 12px;
@@ -72,6 +72,7 @@
   height: min(1100px, calc(100dvh - 48px));
   max-width: min(calc(100vw - 48px), 620px);
   border-radius: 8px;
+  aspect-ratio: 392 / 700;
 }
 
 .imageModalClose {
@@ -90,9 +91,9 @@
   font-size: 1.2rem;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .cardImageButton {
-    width: min(100%, 126px);
+    width: 100%;
     border-radius: 8px;
   }
 }
