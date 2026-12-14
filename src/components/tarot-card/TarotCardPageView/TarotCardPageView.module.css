@@ -40,7 +40,7 @@
 }
 
 .wrap {
-  width: min(calc(100% - 88px), 1100px);
+  width: min(1176px, 100% - 64px);
   margin-inline: auto;
 }
 

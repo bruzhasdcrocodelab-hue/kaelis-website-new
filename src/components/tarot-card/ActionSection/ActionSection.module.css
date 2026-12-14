@@ -22,7 +22,7 @@
 }
 
 .sectionHead p {
-  max-width: 65ch;
+  font-size: 16px;
   margin-top: 8px;
   color: var(--color-muted);
 }
@@ -38,7 +38,7 @@
 
 .panel h3 {
   margin: 0;
-  color: var(--color-heading);
+  color: var(--color-black);
   font-family: var(--font-cormorant-garamond);
   font-size: clamp(1.75rem, 2.7vw, 2.3rem);
   font-weight: 400;
@@ -47,7 +47,7 @@
 }
 
 .textLink {
-  color: var(--color-heading);
+  color: #c88ec6;
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: underline;
@@ -65,18 +65,20 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .section {
     padding: 40px 0 40px;
   }
 
   .sectionHead {
-    display: block;
+    display: flex;
+    justify-content: center;
     margin-bottom: 17px;
+    text-align: center;
   }
 
   .sectionHead p {
-    font-size: 0.88rem;
+    font-size: 14px;
   }
 
   .panel {
@@ -172,10 +174,10 @@
 
 .cardLink img {
   flex: none;
-  width: 39px;
-  height: 65px;
+  width: 100px;
+  height: auto;
   object-fit: contain;
-  border-radius: 3px;
+  border-radius: 8px;
 }
 
 .cardLink b,
@@ -185,13 +187,14 @@
 
 .cardLink b {
   color: var(--color-heading);
-  font-size: 0.94rem;
+  font-size: 24px;
   line-height: 1.3;
+  font-family: var(--font-cormorant-garamond);
 }
 
 .cardLink small {
   color: var(--color-muted);
-  font-size: 0.74rem;
+  font-size: 16px;
   font-weight: 400;
 }
 
@@ -199,7 +202,7 @@
   transform: rotate(180deg);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .cta {
     display: grid;
     justify-items: start;
@@ -225,16 +228,15 @@
   }
 
   .cardLink img {
-    width: 29px;
-    height: 48px;
+    display: none;
   }
 
   .cardLink b {
-    font-size: 0.79rem;
+    font-size: 18px;
   }
 
   .cardLink small {
-    font-size: 0.67rem;
+    font-size: 14px;
   }
 }
 

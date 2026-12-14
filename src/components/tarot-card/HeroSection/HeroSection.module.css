@@ -76,7 +76,7 @@
   font-size: clamp(56px, 5.2vw, 88px);
   font-weight: 400;
   letter-spacing: -0.06em;
-  line-height: 1.04;
+  line-height: normal;
   overflow-wrap: anywhere;
   -webkit-background-clip: text;
 }
@@ -171,6 +171,28 @@
   font-size: var(--text-sm);
 }
 
+@media (min-width: 769px) {
+  .heroArt :global(button) {
+    animation: cardFloat 3s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .heroArt:hover :global(button) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
 @media (min-width: 769px) and (max-width: 1280px) {
   .heroGrid {
     grid-template-columns: minmax(0, .85fr) minmax(245px, .7fr);
@@ -260,5 +282,10 @@
 @media (prefers-reduced-motion: reduce) {
   .readingsButton {
     transition: none;
+  }
+
+  .heroArt :global(button) {
+    animation: none;
+    will-change: auto;
   }
 }
