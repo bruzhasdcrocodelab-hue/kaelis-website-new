@@ -1,0 +1,100 @@
+.jump {
+  background: #fdfcff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  box-shadow: 0 4px 22px #43256708;
+}
+.jump > div,
+.jump a {
+  display: flex;
+  align-items: center;
+}
+.jump > div {
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 75px;
+}
+.jump a {
+  position: relative;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #484059;
+  white-space: nowrap;
+  min-height: 48px;
+}
+.jump svg {
+  color: #8559ac;
+  font-size: var(--text-base);
+}
+.jump a:hover,
+.jump a[aria-current] {
+  color: #703498;
+}
+.jump a[aria-current]::after {
+  content: "";
+  border-bottom: 2px solid #9560be;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+}
+@media (max-width: 1180px) {
+  .jump > div {
+    gap: 8px;
+  }
+  .jump a {
+    font-size: 0.87rem;
+    gap: 6px;
+  }
+}
+@media (max-width: 1040px) {
+  .jump > div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 12px;
+    padding: 8px 0;
+  }
+  .jump a {
+    min-height: 40px;
+    justify-content: center;
+  }
+  .jump a[aria-current]::after {
+    bottom: 0;
+  }
+}
+@media (max-width: 720px) {
+  .jump {
+    position: relative;
+    background: #f6f3fd;
+  }
+  .jump > div {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 0;
+    gap: 0 18px;
+  }
+  .jump a {
+    justify-content: start;
+    padding-left: 4px;
+    gap: 9px;
+    min-height: 42px;
+    white-space: normal;
+  }
+  .jump a[aria-current]::after {
+    display: none;
+  }
+}
+@media (min-width: 490px) and (max-width: 720px) {
+  .jump > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 370px) {
+  .jump > div {
+    gap: 0 7px;
+  }
+  .jump a {
+    font-size: 0.8rem;
+  }
+}

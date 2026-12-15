@@ -1,99 +1,216 @@
-.cardImageButton {
+.stage,
+.cardBox {
+  width: fit-content;
   position: relative;
+  margin: auto;
+}
+.stage {
+  transform: translateX(6%);
+  text-align: center;
+  isolation: isolate;
+}
+.cardBox::before,
+.cardBox::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+  width: 276%;
+  aspect-ratio: 1;
+  background: url("/images/backgrounds/tarot-card-orbit.svg") center/contain
+    no-repeat;
+}
+.cardBox::before {
+  width: 325%;
+  background: radial-gradient(
+    closest-side,
+    #f3abd277,
+    #b58dff42 52%,
+    transparent
+  );
+  filter: blur(8px);
+}
+.bigcard {
   display: block;
-  width: clamp(240px, 18vw, 260px);
-  padding: 0;
+  border-radius: 15px;
+  box-shadow:
+    0 26px 52px #1009349e,
+    0 2px 6px #16093470,
+    0 0 40px #d49ffe55;
   overflow: hidden;
-  border-radius: 12px;
-  background: transparent;
-  box-shadow: 0 22px 65px #140b3480, 0 0 0 1px #ffdbf04d;
+  outline: 1px solid #e8c19c88;
+  outline-offset: 4px;
   cursor: zoom-in;
 }
-
-.cardImageButton img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 392 / 700;
-  object-fit: cover;
+.bigcard img {
+  width: clamp(220px, 17.4vw, 267px);
+  height: auto;
 }
-
-.cardImageButton > span {
+.bigcard img,
+.dialog img {
+  transition: transform 0.65s ease;
+}
+.bigcard[data-turned] img,
+.dialog[data-turned] img {
+  transform: rotate(180deg);
+}
+.control {
+  display: flex;
   position: absolute;
-  right: 6px;
-  bottom: 6px;
-  width: 25px;
-  height: 25px;
-  overflow: hidden;
-  border: 1px solid var(--color-white-60);
-  border-radius: 50%;
-  background: #281744d9;
-  color: transparent;
-  font-size: 0;
+  right: -67px;
+  bottom: 0;
+  flex-direction: column;
+  gap: 10px;
 }
-
-.cardImageButton > span::after,
-.cardImageButton > span::before {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background: var(--color-white);
-  content: "";
-  transform: translate(-50%, -50%);
-}
-
-.cardImageButton > span::after {
-  width: 9px;
-  height: 1px;
-}
-
-.cardImageButton > span::before {
-  width: 1px;
-  height: 9px;
-}
-
-.cardImageButton:hover > span {
-  background: #542683;
-}
-
-.imageModal {
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: color-mix(in srgb, var(--color-black) 86%, transparent);
-  backdrop-filter: blur(var(--blur-default));
-  cursor: zoom-out;
-}
-
-.modalImage {
-  width: auto;
-  height: min(1100px, calc(100dvh - 48px));
-  max-width: min(calc(100vw - 48px), 620px);
-  border-radius: 8px;
-  aspect-ratio: 392 / 700;
-}
-
-.imageModalClose {
-  position: absolute;
-  top: max(15px, env(safe-area-inset-top));
-  right: max(15px, env(safe-area-inset-right));
+.round {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--color-white-40);
   border-radius: 50%;
-  background: transparent;
+  border: 1px solid var(--color-white-40);
+  background: #21173e60;
+  font-size: 0.94rem;
   color: var(--color-white);
   cursor: pointer;
-  font-size: 19px;
 }
-
-@media (max-width: 768px) {
-  .cardImageButton {
+.round:hover {
+  background: var(--color-white-15);
+  border-color: var(--color-white);
+}
+.stage figcaption {
+  font-size: var(--text-sm);
+  letter-spacing: 0.055em;
+  margin-top: 22px;
+  text-shadow: 0 1px 5px #1f113c;
+}
+.crop {
+  display: block;
+  width: 100%;
+  position: relative;
+  cursor: zoom-in;
+}
+.crop img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  object-position: 50% 65%;
+  border-radius: 18px;
+}
+.crop svg {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #1f1239bb;
+  border-radius: 50%;
+  color: var(--color-white);
+  padding: 7px;
+  width: 36px;
+  height: 36px;
+}
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+.dialog {
+  margin: auto;
+  border: none;
+  background: none;
+  overflow: visible;
+  padding: 0;
+  color: var(--color-white);
+}
+.dialog::backdrop {
+  background: #100b21e8;
+  backdrop-filter: blur(var(--blur-default));
+}
+.dialog img {
+  width: min(44.8dvh, 88vw, calc((100dvh - 80px) * 0.56));
+  height: auto;
+  border-radius: var(--radius-card);
+}
+.dialog div {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 15px;
+}
+@media (max-width: 1180px) {
+  .control {
+    right: -57px;
+  }
+}
+@media (max-width: 1040px) {
+  .bigcard img {
+    width: 200px;
+  }
+  .stage {
+    transform: none;
+  }
+}
+@media (max-width: 880px) {
+  .control {
+    right: -24px;
+    bottom: 15px;
+  }
+  .control button {
+    background: #251835dc;
+  }
+  .stage {
+    transform: translateX(6%);
+  }
+}
+@media (max-width: 720px) {
+  .stage {
+    grid-area: 2 / 1;
+    justify-self: end;
+    margin: 0 6% 0 0;
+    transform: none;
+    width: clamp(100px, 28vw, 138px);
+  }
+  .bigcard img {
     width: 100%;
+  }
+  .bigcard {
     border-radius: 8px;
+    outline-offset: 2px;
+  }
+  .stage figcaption {
+    font-size: 0.77rem;
+    margin-top: 12px;
+    letter-spacing: 0;
+  }
+  .control {
+    right: -26px;
+    gap: 4px;
+    bottom: 4px;
+  }
+  .control button {
+    width: 36px;
+    height: 36px;
+  }
+  .cardBox::before,
+  .cardBox::after {
+    width: 218%;
+  }
+  .crop img {
+    height: 122px;
+  }
+}
+@media (min-width: 490px) and (max-width: 720px) {
+  .stage {
+    margin-right: 7%;
+  }
+}
+@media (max-width: 370px) {
+  .stage {
+    width: 91px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bigcard img,
+  .dialog img {
+    transition: none;
   }
 }

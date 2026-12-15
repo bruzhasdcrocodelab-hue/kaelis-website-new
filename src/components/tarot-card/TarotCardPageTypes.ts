@@ -1,36 +1,20 @@
-import type { ComponentProps } from "react";
-import FaqSection from "@/components/faq/FaqSection";
-import type { Locale } from "@/lang";
+import type { Locale, Dictionary } from "@/lang";
+import type { BreadcrumbItem } from "@/components/seo/Breadcrumbs";
 import type { TarotGuideCard } from "@/lib/tarotCards";
-import { cardPageCopy } from "@/lib/tarotCardPage";
-import type { TarotCardEditorialContent } from "@/lib/tarotCardPages";
+import type { TarotDeckInfo } from "@/lib/tarotCardPages";
+import type { CardContent } from "./content";
 
-type TarotCardPageStrings = ReturnType<typeof cardPageCopy>;
-type TarotFaqItems = ComponentProps<typeof FaqSection>["items"];
-
-export type TarotCardSectionProps = {
+export type CardPageProps = {
   locale: Locale;
+  dictionary: Dictionary;
+  breadcrumbs: BreadcrumbItem[];
   card: TarotGuideCard;
+  cards: TarotGuideCard[];
   previous?: TarotGuideCard;
   next?: TarotGuideCard;
-  cards?: TarotGuideCard[];
-  d: any;
-  t: TarotCardPageStrings;
-  name: string;
-  title: string;
-  isHermit: boolean;
-  faqItems: TarotFaqItems;
-  positionLabels: string[];
+  deckInfo?: TarotDeckInfo;
+  roman?: string;
+  content: CardContent;
 };
 
-export type TarotHeroSectionProps = {
-  dictionary: import("@/lang").Dictionary;
-  locale: Locale;
-  card: TarotGuideCard;
-  d: any;
-  t: TarotCardPageStrings;
-  name: string;
-  sectionName: string;
-  major: boolean;
-  deckName: string;
-};
+export type SectionProps = Pick<CardPageProps, "locale" | "card" | "content">;
