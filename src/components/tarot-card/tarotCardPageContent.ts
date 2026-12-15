@@ -242,4 +242,8 @@ export const tarotCardPageContent = {
   },
 } as const;
 
-export type TarotCardPageCopy = (typeof tarotCardPageContent)[Locale];
+export type TarotCardPageCopy = (typeof tarotCardPageContent)[Locale] & {
+  meaningHeading?: string;
+  faqHeading?: string;
+  combinationIntro?: string;
+};

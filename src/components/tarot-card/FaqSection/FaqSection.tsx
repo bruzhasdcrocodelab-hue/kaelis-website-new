@@ -2,20 +2,11 @@ import FaqSection from "@/components/faq/FaqSection";
 import type { TarotCardSectionProps } from "../TarotCardPageTypes";
 import styles from "./FaqSection.module.css";
 
-export function CardFaqSection(props: TarotCardSectionProps) {
-  const { locale, d, t, faqItems, isHermit } = props;
+export function CardFaqSection({ d, t, faqItems }: TarotCardSectionProps) {
   return (
     <section id="faq" className={styles.section}>
       <FaqSection
-        heading={
-          isHermit
-            ? locale === "ru"
-              ? "Частые вопросы об Отшельнике"
-              : locale === "uk"
-                ? "Поширені запитання про Самітника"
-                : "Frequently asked questions about The Hermit"
-            : t.faq
-        }
+        heading={d.faqHeading ?? t.faq}
         items={faqItems}
         className={styles.faq}
         responsiveVariant="category"

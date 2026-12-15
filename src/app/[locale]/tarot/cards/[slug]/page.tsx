@@ -5,6 +5,7 @@ import RouteAnalytics from "@/components/RouteAnalytics";
 import TarotCardPageView from "@/components/tarot-card/TarotCardPageView";
 import { dictionaries } from "@/lang";
 import { getCard } from "@/lib/tarotCardPage";
+import { getTarotCardPage, getTarotDeckInfo } from "@/lib/tarotCardPages";
 import { tarotGuideCards } from "@/lib/tarotCards";
 import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
 import { siteOrigin } from "@/lib/seo";
@@ -27,15 +28,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const language = toLocale(locale);
   const card = getCard(slug);
   if (!card) return {};
+  const page = await getTarotCardPage(language, slug);
   const path = `/tarot/cards/${slug}`;
-  const title = seoCopy[language].title(card.name[language]);
-  const description = seoCopy[language].description(card.name[language]);
+  const title = page?.seo?.title ?? seoCopy[language].title(card.name[language]);
+  const description = page?.seo?.description ?? seoCopy[language].description(card.name[language]);
   const canonical = localizedHref(language, path);
-  const image = card.image;
+  const image = page?.seo?.image?.url ?? card.image;
+  const keywords = page?.seo?.keywords
+    ?.split(",")
+    .map((keyword) => keyword.trim())
+    .filter(Boolean);
   return {
     metadataBase: new URL(siteOrigin),
     title: { absolute: title },
     description,
+    keywords,
+    robots: page?.seo?.noIndex ? { index: false, follow: false } : undefined,
     alternates: {
       canonical,
       languages: {
@@ -45,8 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         "x-default": localizedHref("en", path),
       },
     },
-    openGraph: { type: "article", title, description, url: canonical, images: [{ url: image, alt: card.name[language] }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    openGraph: { type: page?.seo?.ogType === "website" ? "website" : "article", title, description, url: canonical, images: [{ url: image, alt: page?.seo?.image?.alt ?? card.name[language] }] },
+    twitter: { card: page?.seo?.twitterCard ?? "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -56,12 +64,28 @@ export default async function TarotCardPage({ params }: Props) {
   const language = toLocale(locale);
   const card = getCard(slug);
   if (!card) notFound();
+  const page = await getTarotCardPage(language, slug);
+  const deckInfo = await getTarotDeckInfo(language);
+  const meaning = page?.content.meaning;
+  const pageCard = page ? {
+    ...card,
+    image: page.content.hero.image?.url || card.image,
+    name: { ...card.name, [language]: page.content.hero.h1 || card.name[language] },
+    keywords: meaning?.searchKeywords?.length ? meaning.searchKeywords : card.keywords,
+    meanings: {
+      ...card.meanings,
+      [language]: {
+        upright: meaning?.upright.text || card.meanings[language].upright,
+        reversed: meaning?.reversed.text || card.meanings[language].reversed,
+      },
+    },
+  } : card;
   const index = tarotGuideCards.findIndex((entry) => entry.slug === slug);
   const previous = index > 0 ? getCard(tarotGuideCards[index - 1].slug) : undefined;
   const next = index < tarotGuideCards.length - 1 ? getCard(tarotGuideCards[index + 1].slug) : undefined;
   const path = `/tarot/cards/${slug}`;
-  const title = seoCopy[language].title(card.name[language]);
-  const description = seoCopy[language].description(card.name[language]);
+  const title = page?.seo?.title ?? seoCopy[language].title(card.name[language]);
+  const description = page?.seo?.description ?? seoCopy[language].description(card.name[language]);
   const url = new URL(localizedHref(language, path), siteOrigin).toString();
   return <>
     <RouteAnalytics pathname={`/${locale}${path}`} pageTitle={title} />
@@ -70,7 +94,7 @@ export default async function TarotCardPage({ params }: Props) {
       "@type": "Article",
       headline: title,
       description,
-      image: new URL(card.image, siteOrigin).toString(),
+      image: new URL(page?.seo?.image?.url || page?.content.hero.image?.url || card.image, siteOrigin).toString(),
       mainEntityOfPage: url,
       inLanguage: language,
       author: { "@type": "Organization", name: "Kaelis" },
@@ -93,6 +117,6 @@ export default async function TarotCardPage({ params }: Props) {
         { "@type": "ListItem", position: 3, name: card.name[language], item: url },
       ],
     }} />
-    <TarotCardPageView dictionary={dictionaries[language]} locale={language} card={card} previous={previous} next={next} />
+    <TarotCardPageView dictionary={dictionaries[language]} locale={language} card={pageCard} previous={previous} next={next} pageContent={page?.content} deckInfo={deckInfo ?? undefined} />
   </>;
 }

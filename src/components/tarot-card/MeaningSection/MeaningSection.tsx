@@ -13,7 +13,7 @@ export function CardMeaningSection(props: TarotCardSectionProps) {
       <div className={styles.sectionHead}>
         <div>
           <h2 id="meaning-title">
-            {isHermit
+            {d.meaning?.heading || d.meaningHeading || (isHermit
               ? locale === "ru"
                 ? "Значение Отшельника"
                 : locale === "uk"
@@ -23,16 +23,16 @@ export function CardMeaningSection(props: TarotCardSectionProps) {
                 ? `Значение карты «${name}»`
                 : locale === "uk"
                   ? `Значення карти «${name}»`
-                  : `${name} Tarot meaning`}
+                  : `${name} Tarot meaning`)}
           </h2>
           <p>
-            {isHermit
+            {d.meaning?.introduction || (isHermit
               ? locale === "ru"
                 ? "Посмотрите, помогает ли вам уединение разобраться в ситуации или уже мешает сделать следующий шаг."
                 : locale === "uk"
                   ? "Подумайте, чи допомагає усамітнення зрозуміти ситуацію, чи вже заважає зробити наступний крок."
                   : "Consider whether solitude is helping you understand the situation or keeping you from taking the next step."
-              : t.readingText}
+                  : t.readingText)}
           </p>
         </div>
       </div>
@@ -45,20 +45,16 @@ export function CardMeaningSection(props: TarotCardSectionProps) {
             {t.upright}
           </h3>
           <ul className={styles.keywords}>
-            <li>{card.meanings[locale].upright.split(", ")[0]}</li>
-            <li>
-              {card.meanings[locale].upright.split(", ")[1] ??
-                card.meanings[locale].upright}
-            </li>
-            <li>
+            {(d.meaning?.upright?.keywords?.length ? d.meaning.upright.keywords : card.meanings[locale].upright.split(", ")).map((keyword: string) => <li key={keyword}>{keyword}</li>)}
+            {!d.meaning?.upright?.keywords?.length && <li>
               {locale === "ru"
                 ? "Самостоятельный поиск"
                 : locale === "uk"
                   ? "Самостійний пошук"
                   : "Independent search"}
-            </li>
+            </li>}
           </ul>
-          <p>{t.uprightText}</p>
+          <p>{d.meaning?.upright?.text || t.uprightText}</p>
           <p className={styles.prompt}>
             <strong>
               {locale === "ru"
@@ -67,11 +63,11 @@ export function CardMeaningSection(props: TarotCardSectionProps) {
                   ? "Запитайте себе."
                   : "Ask yourself."}
             </strong>{" "}
-            {locale === "ru"
+            {d.meaning?.upright?.selfPrompt || (locale === "ru"
               ? "Что я увижу яснее, если на время отложу чужие мнения?"
               : locale === "uk"
                 ? "Що я побачу ясніше, якщо на певний час відкладу чужі думки?"
-                : "What might become clearer if I set other people's opinions aside for a while?"}
+                : "What might become clearer if I set other people's opinions aside for a while?")}
           </p>
         </section>
         <section
@@ -85,20 +81,16 @@ export function CardMeaningSection(props: TarotCardSectionProps) {
             {t.reversed}
           </h3>
           <ul className={styles.keywords}>
-            <li>{card.meanings[locale].reversed.split(", ")[0]}</li>
-            <li>
-              {card.meanings[locale].reversed.split(", ")[1] ??
-                card.meanings[locale].reversed}
-            </li>
-            <li>
+            {(d.meaning?.reversed?.keywords?.length ? d.meaning.reversed.keywords : card.meanings[locale].reversed.split(", ")).map((keyword: string) => <li key={keyword}>{keyword}</li>)}
+            {!d.meaning?.reversed?.keywords?.length && <li>
               {locale === "ru"
                 ? "Возвращение к общению"
                 : locale === "uk"
                   ? "Повернення до спілкування"
                   : "Reconnect with others"}
-            </li>
+            </li>}
           </ul>
-          <p>{t.reversedText}</p>
+          <p>{d.meaning?.reversed?.text || t.reversedText}</p>
           <p className={styles.prompt}>
             <strong>
               {locale === "ru"
@@ -107,11 +99,11 @@ export function CardMeaningSection(props: TarotCardSectionProps) {
                   ? "Запитайте себе."
                   : "Ask yourself."}
             </strong>{" "}
-            {locale === "ru"
+            {d.meaning?.reversed?.selfPrompt || (locale === "ru"
               ? "Какой вопрос я уже могу задать вслух и кому?"
               : locale === "uk"
                 ? "Яке запитання я вже можу поставити вголос і кому?"
-                : "What question could I ask aloud, and who could I ask?"}
+                : "What question could I ask aloud, and who could I ask?")}
           </p>
         </section>
       </div>

@@ -28,6 +28,18 @@
   color: var(--color-muted);
 }
 
+.inlineLink {
+  color: #c88ec6;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.inlineLink:hover {
+  color: var(--color-muted);
+}
+
 .panel {
   min-width: 0;
   padding: 24px;

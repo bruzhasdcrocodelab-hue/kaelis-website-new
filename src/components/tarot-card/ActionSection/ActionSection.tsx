@@ -18,17 +18,17 @@ export function CardActionSection(props: TarotCardSectionProps) {
         </div>
         <div className={styles.button}>
           <MainButton
-            href="/tarot/answer/triplet"
+            href={d.actionLink?.href || "/tarot/answer/triplet"}
             variant="gradient"
             size="small"
             icon="/icons/right-arrow.svg"
             className={styles.ctaLink}
           >
-            {locale === "ru"
+            {d.actionLink?.label || (locale === "ru"
               ? "Попробовать «Триплет»"
               : locale === "uk"
                 ? "Спробувати «Триплет»"
-                : "Try a Three-card reading"}
+                : "Try a Three-card reading")}
           </MainButton>
         </div>
       </div>

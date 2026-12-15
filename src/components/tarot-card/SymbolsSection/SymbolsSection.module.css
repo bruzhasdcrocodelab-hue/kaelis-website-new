@@ -103,6 +103,69 @@
   gap: 12px;
 }
 
+.carouselTrack {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carouselTrack {
+    scroll-behavior: auto;
+  }
+}
+
+.carouselTrack > * {
+  flex: 0 0 calc((100% - 24px) / 3);
+  scroll-snap-align: start;
+}
+
+.carouselControls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.carouselButton {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--color-black-15);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-heading);
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+  transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+.carouselButton:hover:not(:disabled) {
+  background: var(--color-greyish-blue);
+}
+
+.carouselButton:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.carouselStatus {
+  color: var(--color-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
 .symbolGrid h3 {
   margin-bottom: 8px;
   font-size: 24px;
@@ -131,5 +194,9 @@
   .symbolGrid {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+
+  .carouselTrack > * {
+    flex-basis: 100%;
   }
 }

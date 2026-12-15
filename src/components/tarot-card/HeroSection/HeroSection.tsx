@@ -15,8 +15,9 @@ export default function HeroSection({
   name,
   sectionName,
   major,
+  deckName,
 }: TarotHeroSectionProps) {
-  const alt = `${name} — ${locale === "en" ? "Tarot card" : "карта Таро"}`;
+  const alt = d.hero.image?.alt || `${name} — ${locale === "en" ? "Tarot card" : "карта Таро"}`;
 
   return (
     <div className={styles.hero}>
@@ -41,13 +42,13 @@ export default function HeroSection({
           <div className={styles.heroText}>
             <div className={styles.heroTitle}>
               <p className={styles.arcana}>
-                {major ? `${d.roman} · ${sectionName}` : sectionName}
+                {major ? `${d.hero.roman || d.roman || ""} · ${sectionName}` : sectionName}
               </p>
-              <h1>{name}</h1>
+              <h1>{d.hero.h1 || name}</h1>
             </div>
             <div className={styles.heroIntro}>
-              <p className={styles.heroLead}>{t.lead}</p>
-              <p className={styles.heroDesc}>{t.intro}</p>
+              <p className={styles.heroLead}>{d.hero.lead || t.lead}</p>
+              <p className={styles.heroDesc}>{d.hero.description || t.intro}</p>
             </div>
           </div>
           <div className={styles.heroActions}>
@@ -63,12 +64,12 @@ export default function HeroSection({
         </div>
         <figure className={styles.heroArt}>
               <CardArtwork
-                src={card.image}
+                src={d.hero.image?.url || card.image}
                 alt={alt}
                 label={t.enlarge}
                 closeLabel={t.close}
               />
-              <figcaption>{d.deck}</figcaption>
+              <figcaption>{deckName || d.deck}</figcaption>
         </figure>
         </div>
     </div>

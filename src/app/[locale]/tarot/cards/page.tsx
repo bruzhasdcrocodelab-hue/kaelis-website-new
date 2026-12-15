@@ -6,7 +6,7 @@ import TarotCardsPageView from "@/components/tarot-cards/TarotCardsPageView";
 import { dictionaries } from "@/lang";
 import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
 import { siteOrigin } from "@/lib/seo";
-import { tarotGuideCards } from "@/lib/tarotCards";
+import { getTarotGuideCards } from "@/lib/tarotCardPages";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -45,6 +45,7 @@ export default async function TarotCardsPage({ params }: Props) {
   if (!isUrlLocale(locale)) notFound();
   const language = toLocale(locale);
   const title = seo[language].title;
+  const cards = await getTarotGuideCards(language);
   return <>
     <RouteAnalytics pathname={`/${locale}/tarot/cards`} pageTitle={title} />
     <JsonLd data={{
@@ -53,8 +54,8 @@ export default async function TarotCardsPage({ params }: Props) {
       name: title,
       description: seo[language].description,
       url: new URL(localizedHref(language, "/tarot/cards"), siteOrigin).toString(),
-      mainEntity: { "@type": "ItemList", numberOfItems: tarotGuideCards.length, itemListElement: tarotGuideCards.map((card, index) => ({ "@type": "ListItem", position: index + 1, name: card.name[language], url: new URL(localizedHref(language, `/tarot/cards/${card.slug}`), siteOrigin).toString() })) },
+      mainEntity: { "@type": "ItemList", numberOfItems: cards.length, itemListElement: cards.map((card, index) => ({ "@type": "ListItem", position: index + 1, name: card.name[language], url: new URL(localizedHref(language, `/tarot/cards/${card.slug}`), siteOrigin).toString() })) },
     }} />
-    <TarotCardsPageView dictionary={dictionaries[language]} locale={language} cards={tarotGuideCards} />
+    <TarotCardsPageView dictionary={dictionaries[language]} locale={language} cards={cards} />
   </>;
 }

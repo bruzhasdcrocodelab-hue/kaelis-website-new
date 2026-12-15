@@ -50,5 +50,6 @@ export default defineType({
       validation: (Rule) => Rule.max(3),
     }),
     defineField({name: 'askLabel', title: 'Button label', type: 'string'}),
+    defineField({name: 'readingHref', title: 'Reading path', type: 'string', description: 'Optional. Defaults to the Three-card spread.', validation: (Rule) => Rule.custom((value) => !value || (/^\/(?!\/)[^\s]*$/.test(value) && !value.includes('\\')) || 'Use an internal path beginning with /.')}),
   ],
 })

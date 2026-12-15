@@ -11,6 +11,8 @@ export const structure: StructureResolver = (S) =>
       langList(S, 'Articles Category', 'blogCategory'),
       langList(S, 'Articles', 'articlesItem'),
       langList(S, 'Tarot Pages', 'tarotPage'),
+      langList(S, 'Tarot Card Pages', 'tarotCardPage'),
+      langList(S, 'Tarot Deck Labels', 'tarotDeckInfo'),
 
       S.divider(),
 
@@ -26,6 +28,8 @@ export const structure: StructureResolver = (S) =>
         && item.getId() !== 'blogCategory'
         && item.getId() !== 'policy'
         && item.getId() !== 'tarotPage'
+        && item.getId() !== 'tarotCardPage'
+        && item.getId() !== 'tarotDeckInfo'
         && item.getId() !== 'sanity.imageAsset' // Исключаем медиа-ассеты из общего списка
         && item.getId() !== 'sanity.fileAsset'   // Исключаем файловые ассеты из общего списка
       ),

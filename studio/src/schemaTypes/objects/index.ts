@@ -7,6 +7,7 @@ import tarotLearning from './templates/tarotLearning'
 import tarotPageHero from './templates/tarotPageHero'
 import tarotPageSeo from './templates/tarotPageSeo'
 import tarotPageSpreadsSection from './templates/tarotPageSpreadsSection'
+import {tarotCardPageSectionTypes} from './templates/tarotCardPageSections'
 
 export default [
   seo,
@@ -18,4 +19,5 @@ export default [
   tarotPageHero,
   tarotPageSeo,
   tarotPageSpreadsSection,
+  ...tarotCardPageSectionTypes,
 ]
