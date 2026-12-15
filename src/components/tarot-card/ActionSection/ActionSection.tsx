@@ -5,6 +5,7 @@ import MainButton from "@/components/global/MainButton";
 import askStyles from "@/components/categories-page/CategoryAskBlock/CategoryAskBlock.module.css";
 import type { TarotCardSectionProps } from "../TarotCardPageTypes";
 import { isLocalTarotCardImage } from "@/lib/tarotCards";
+import { localizedHref } from "@/lib/routing";
 import styles from "./ActionSection.module.css";
 
 export function CardActionSection(props: TarotCardSectionProps) {
@@ -37,7 +38,7 @@ export function CardActionSection(props: TarotCardSectionProps) {
         {previous ? (
           <Link
             className={styles.cardLink}
-            href={`/tarot/cards/${previous.slug}`}
+            href={localizedHref(locale, `/tarot/cards/${previous.slug}`)}
           >
             <ArrowIcon className={styles.leftArrow} />
             <Image src={previous.image} alt="" width={392} height={700} unoptimized={isLocalTarotCardImage(previous.image)} />
@@ -55,11 +56,11 @@ export function CardActionSection(props: TarotCardSectionProps) {
         ) : (
           <span />
         )}
-        <Link className={styles.textLink} href="/tarot/cards">
+        <Link className={styles.textLink} href={localizedHref(locale, "/tarot/cards")}>
           {t.catalog}
         </Link>
         {next ? (
-          <Link className={styles.cardLink} href={`/tarot/cards/${next.slug}`}>
+          <Link className={styles.cardLink} href={localizedHref(locale, `/tarot/cards/${next.slug}`)}>
             <span>
               <b>{next.name[locale]}</b>
               <small>
