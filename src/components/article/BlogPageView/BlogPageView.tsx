@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AdaptiveHeroTitle from "@/components/global/AdaptiveHeroTitle/AdaptiveHeroTitle";
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -22,7 +23,7 @@ export default function BlogPageView({ dictionary, locale, articles, categories 
         { label: dictionary.articles.title },
       ]} />
       <section className={styles.intro}>
-        <h1 className="font-bona-terms-title">{dictionary.articles.title}</h1>
+        <AdaptiveHeroTitle className="font-bona-terms-title" title={dictionary.articles.title} locale={locale} />
         <p className="font-instrument-base">{dictionary.articles.description}</p>
       </section>
     </div>

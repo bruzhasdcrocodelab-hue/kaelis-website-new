@@ -3,19 +3,26 @@ import content from "@/lib/seo/content.json";
 import { type UrlLocale, urlLocales } from "@/lib/routing";
 import { getArticleSlugs } from "@/lib/articles/content";
 import { getTarotPageRoutes } from "@/lib/categories/tarotPageContent";
+import { getTarotCardSeoIndex } from "@/lib/tarotCardPages";
+import { tarotGuideCards } from "@/lib/tarotCards";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kaelisai.com";
 
-const paths = Object.keys(content.en).filter(
+const paths: string[] = Object.keys(content.en).filter(
   path => path === "/" || path === "/faq" || path === "/tarot",
 );
+paths.push("/tarot/cards");
 
 function localizedUrl(locale: UrlLocale, path: string): string {
   return new URL(`/${locale}${path === "/" ? "" : path}`, siteUrl).toString();
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, tarotPages] = await Promise.all([getArticleSlugs(), getTarotPageRoutes()]);
+  const [articles, tarotPages, tarotCardSeo] = await Promise.all([
+    getArticleSlugs(),
+    getTarotPageRoutes(),
+    getTarotCardSeoIndex(),
+  ]);
   const staticEntries = urlLocales.flatMap(locale =>
     paths.map(path => ({
       url: localizedUrl(locale, path),
@@ -74,5 +81,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
     };
   });
-  return [...staticEntries, ...hubs, ...articleEntries, ...tarotEntries];
+  const noIndexCards = new Set(
+    tarotCardSeo
+      .filter(page => page.noIndex)
+      .map(page => `${page.language}:${page.cardSlug}`),
+  );
+  const cardEntries = tarotGuideCards.flatMap(card => {
+    const locales = urlLocales.filter(locale =>
+      !noIndexCards.has(`${locale}:${card.slug}`),
+    );
+    const languages = Object.fromEntries([
+      ...locales.map(locale => [
+        locale === "ua" ? "uk" : locale,
+        localizedUrl(locale, `/tarot/cards/${card.slug}`),
+      ]),
+      ...(locales.includes("en")
+        ? [["x-default", localizedUrl("en", `/tarot/cards/${card.slug}`)]]
+        : []),
+    ]);
+    return locales.map(locale => ({
+      url: localizedUrl(locale, `/tarot/cards/${card.slug}`),
+      alternates: { languages },
+    }));
+  });
+  return [...staticEntries, ...hubs, ...articleEntries, ...tarotEntries, ...cardEntries];
 }

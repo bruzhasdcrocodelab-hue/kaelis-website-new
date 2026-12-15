@@ -177,6 +177,15 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
             </div>
             <div className={styles.divider} />
             <Link
+              href="/tarot/cards"
+              role="menuitem"
+              className={`font-instrument-sm-emphasized ${styles.item}`}
+              onClick={closeMenu}
+            >
+              {dictionary.nav.tarotCards}
+            </Link>
+            <div className={styles.divider} />
+            <Link
               href="/articles"
               role="menuitem"
               className={`font-instrument-sm-emphasized ${styles.item}`}

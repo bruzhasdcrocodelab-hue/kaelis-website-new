@@ -91,7 +91,7 @@ export default defineType({
     prepare({title, language, categorySlug, spreadSlug}) {
       return {
         title: title || `${categorySlug}${spreadSlug ? ` / ${spreadSlug}` : ''}`,
-        subtitle: `${language?.toUpperCase() || 'NO LANGUAGE'} · /tarot/${categorySlug}${spreadSlug ? `/${spreadSlug}` : ''}`,
+        subtitle: `${language?.toUpperCase() || 'NO LANGUAGE'}, /tarot/${categorySlug}${spreadSlug ? `/${spreadSlug}` : ''}`,
       }
     },
   },

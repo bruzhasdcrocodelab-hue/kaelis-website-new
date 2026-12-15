@@ -3,6 +3,7 @@ const en = {
     logo: "Kaelis AI",
     nav: {
       tarotSpreads: "Tarot Spreads",
+      tarotCards: "Tarot Cards",
       articles: "Articles",
       faq: "FAQ",
       termsOfUse: "Terms of Use",
@@ -145,6 +146,7 @@ const en = {
     clearSearch: "Clear search",
     empty: "No articles found",
     allCategories: "All categories",
+    found: "Found",
     published: "Published",
   },
 };

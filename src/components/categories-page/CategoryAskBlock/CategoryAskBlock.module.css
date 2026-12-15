@@ -1,7 +1,11 @@
 .section {
+  composes: surface;
   position: relative;
   width: min(590px, 100%);
   overflow: hidden;
+}
+
+.surface {
   border-radius: 30px;
   border: 1px solid rgb(255 237 249 / .9);
   background: radial-gradient(ellipse 110% 74% at 0% 100%, rgb(228 209 246 / .75) 0%, rgb(228 209 246 / 0%) 70%), radial-gradient(ellipse 75% 55% at 100% 0%, rgb(243 182 221 / .65) 0%, rgb(243 182 221 / 0%) 68%), #faf1fa;
@@ -173,6 +177,9 @@
   .section {
     width: 100%;
     border-radius: 16px;
+  }
+
+  .surface {
     background: radial-gradient(ellipse 120% 72% at 0% 100%, rgb(228 209 246 / .75) 0%, rgb(228 209 246 / 0%) 70%), radial-gradient(ellipse 80% 45% at 100% 0%, rgb(243 182 221 / .65) 0%, rgb(243 182 221 / 0%) 68%), #faf1fa;
   }
 

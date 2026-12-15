@@ -5,6 +5,7 @@ const uk: Dictionary = {
     logo: "Kaelis AI",
     nav: {
       tarotSpreads: "Розклади Таро",
+      tarotCards: "Карти Таро",
       articles: "Статті",
       faq: "Запитання та відповіді",
       termsOfUse: "Умови використання",
@@ -141,6 +142,7 @@ const uk: Dictionary = {
     eyebrow: "Юридична угода",
   },
   articles: {
+    found: "Знайдено",
     title: "Статті",
     description: "Досліджуйте містичні практики та розширюйте свої знання з нашими експертними матеріалами",
     searchPlaceholder: "Пошук статей...",

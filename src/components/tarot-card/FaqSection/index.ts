@@ -1,0 +1,1 @@
+export { CardFaqSection } from "./FaqSection";

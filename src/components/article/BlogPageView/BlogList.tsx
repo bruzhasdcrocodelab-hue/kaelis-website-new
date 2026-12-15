@@ -14,6 +14,7 @@ type Labels = {
   empty: string;
   allCategories: string;
   published: string;
+  found: string;
 };
 
 const dateLocales: Record<Locale, string> = { en: "en-US", ru: "ru-RU", uk: "uk-UA" };
@@ -47,13 +48,13 @@ export default function BlogList({ locale, dictionary, articles, categories }: {
   }
 
   return <section className={styles.catalog} aria-label={dictionary.searchPlaceholder}>
-    <div className={styles.filters}>
+    <div className={styles.controls}>
       <label className={styles.search}>
-        <span className={styles.searchLabel}>{dictionary.searchPlaceholder}</span>
-        <input value={query} onChange={event => setQuery(event.target.value)} placeholder={dictionary.searchPlaceholder} type="search" />
+        <span className={styles.searchIcon} aria-hidden="true" />
+        <input value={query} onChange={event => setQuery(event.target.value)} placeholder={dictionary.searchPlaceholder} aria-label={dictionary.searchPlaceholder} />
         {query && <button type="button" onClick={() => setQuery("")} aria-label={dictionary.clearSearch}>×</button>}
       </label>
-      <div className={styles.tags} aria-label={dictionary.allCategories}>
+      <div className={styles.tags} role="group" aria-label={dictionary.allCategories}>
         {categories.map(category => <button
           key={category.id}
           type="button"
@@ -64,6 +65,7 @@ export default function BlogList({ locale, dictionary, articles, categories }: {
           {category.title}
         </button>)}
       </div>
+      <p className={styles.resultCount} role="status">{dictionary.found}: {filtered.length}</p>
     </div>
     {filtered.length ? <div className={styles.grid}>
       {filtered.map(article => <Link key={article.id} href={localizedHref(locale, `/articles/${article.slug}`)} className={styles.card}>
