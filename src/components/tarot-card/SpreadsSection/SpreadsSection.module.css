@@ -274,14 +274,11 @@
   bottom: 8px;
   left: 8px;
   max-width: calc(100% - 16px);
-  padding: 5px 9px;
+  padding: 6px 10px;
   overflow: hidden;
   border-radius: 30px;
   background: var(--color-white-75);
   color: var(--color-black-75);
-  line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .ruleText {
