@@ -4,6 +4,7 @@ import ArrowIcon from "../TarotArrowIcon";
 import MainButton from "@/components/global/MainButton";
 import askStyles from "@/components/categories-page/CategoryAskBlock/CategoryAskBlock.module.css";
 import type { TarotCardSectionProps } from "../TarotCardPageTypes";
+import { isLocalTarotCardImage } from "@/lib/tarotCards";
 import styles from "./ActionSection.module.css";
 
 export function CardActionSection(props: TarotCardSectionProps) {
@@ -39,7 +40,7 @@ export function CardActionSection(props: TarotCardSectionProps) {
             href={`/tarot/cards/${previous.slug}`}
           >
             <ArrowIcon className={styles.leftArrow} />
-            <Image src={previous.image} alt="" width={392} height={700} />
+            <Image src={previous.image} alt="" width={392} height={700} unoptimized={isLocalTarotCardImage(previous.image)} />
             <span>
               <b>{previous.name[locale]}</b>
               <small>
@@ -69,7 +70,7 @@ export function CardActionSection(props: TarotCardSectionProps) {
                     : "Next card"}
               </small>
             </span>
-            <Image src={next.image} alt="" width={372} height={700} />
+            <Image src={next.image} alt="" width={372} height={700} unoptimized={isLocalTarotCardImage(next.image)} />
             <ArrowIcon />
           </Link>
         ) : (

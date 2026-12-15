@@ -3,6 +3,9 @@ import { tarotDeck } from "@/lib/tarotDeck";
 
 export type TarotCardSection = "major" | "wands" | "cups" | "swords" | "pentacles";
 
+export const isLocalTarotCardImage = (src: string) =>
+  src.startsWith("/images/cards/deck/");
+
 export interface TarotGuideCard {
   slug: string;
   image: string;
