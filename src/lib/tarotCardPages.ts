@@ -200,3 +200,13 @@ export async function getTarotGuideCards(locale: Locale): Promise<TarotGuideCard
     };
   });
 }
+
+export async function getTarotCardSeoIndex(): Promise<Array<{
+  language: "en" | "ru" | "ua";
+  cardSlug: string;
+  noIndex?: boolean;
+}>> {
+  return sanityClient.fetch(
+    `*[_type == "tarotCardPage"]{language, cardSlug, "noIndex": seo.noIndex}`,
+  );
+}

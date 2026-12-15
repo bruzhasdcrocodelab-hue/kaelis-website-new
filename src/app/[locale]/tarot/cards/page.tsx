@@ -5,7 +5,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import TarotCardsPageView from "@/components/tarot-cards/TarotCardsPageView";
 import { dictionaries } from "@/lang";
 import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
-import { siteOrigin } from "@/lib/seo";
+import { ogImagePath, siteOrigin } from "@/lib/seo";
 import { getTarotGuideCards } from "@/lib/tarotCardPages";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -35,8 +35,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         "x-default": localizedHref("en", "/tarot/cards"),
       },
     },
-    openGraph: { type: "website", title: entry.title, description: entry.description, url: canonical },
-    twitter: { card: "summary_large_image", title: entry.title, description: entry.description },
+    openGraph: {
+      type: "website",
+      title: entry.title,
+      description: entry.description,
+      url: canonical,
+      locale: language === "uk" ? "uk_UA" : language === "ru" ? "ru_RU" : "en_US",
+      images: [{ url: ogImagePath, width: 1200, height: 630, alt: "Kaelis Tarot card meanings" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: entry.title,
+      description: entry.description,
+      images: [ogImagePath],
+    },
   };
 }
 

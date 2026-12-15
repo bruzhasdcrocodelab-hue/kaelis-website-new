@@ -3,14 +3,26 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import RouteAnalytics from "@/components/RouteAnalytics";
 import TarotCardPageView from "@/components/tarot-card/TarotCardPageView";
+import { getDefaultTarotCardPageContent } from "@/components/tarot-card/tarotCardPageDefaults";
 import { dictionaries } from "@/lang";
 import { getCard } from "@/lib/tarotCardPage";
 import { getTarotCardPage, getTarotDeckInfo, getTarotGuideCards } from "@/lib/tarotCardPages";
 import { tarotGuideCards } from "@/lib/tarotCards";
 import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
-import { siteOrigin } from "@/lib/seo";
+import { ogImagePath, siteOrigin } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
+
+function openGraphImageUrl(source: string) {
+  const image = new URL(source, siteOrigin);
+  if (image.hostname === "cdn.sanity.io") {
+    image.searchParams.set("w", "1200");
+    image.searchParams.set("h", "630");
+    image.searchParams.set("fit", "crop");
+    image.searchParams.set("auto", "format");
+  }
+  return image.toString();
+}
 
 const seoCopy = {
   en: { title: (name: string) => `${name} Tarot Card Meaning: Upright, Reversed & Reading | Kaelis`, description: (name: string) => `Discover what ${name} means in a Tarot reading. Explore its upright and reversed meanings, love and work interpretations, and how to read it in a spread.` },
@@ -33,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = page?.seo?.title ?? seoCopy[language].title(card.name[language]);
   const description = page?.seo?.description ?? seoCopy[language].description(card.name[language]);
   const canonical = localizedHref(language, path);
-  const image = page?.seo?.image?.url ?? page?.content.hero.image?.url ?? card.image;
+  const image = openGraphImageUrl(page?.seo?.image?.url ?? page?.content.hero.image?.url ?? ogImagePath);
   const keywords = page?.seo?.keywords
     ?.split(",")
     .map((keyword) => keyword.trim())
@@ -53,7 +65,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         "x-default": localizedHref("en", path),
       },
     },
-    openGraph: { type: page?.seo?.ogType === "website" ? "website" : "article", title, description, url: canonical, images: [{ url: image, alt: page?.seo?.image?.alt ?? card.name[language] }] },
+    openGraph: {
+      type: page?.seo?.ogType ?? "website",
+      title,
+      description,
+      url: canonical,
+      locale: language === "uk" ? "uk_UA" : language === "ru" ? "ru_RU" : "en_US",
+      images: [{
+        url: image,
+        width: 1200,
+        height: 630,
+        alt: page?.seo?.image?.alt ?? card.name[language],
+      }],
+    },
     twitter: { card: page?.seo?.twitterCard ?? "summary_large_image", title, description, images: [image] },
   };
 }
@@ -92,27 +116,42 @@ export default async function TarotCardPage({ params }: Props) {
   const title = page?.seo?.title ?? seoCopy[language].title(card.name[language]);
   const description = page?.seo?.description ?? seoCopy[language].description(card.name[language]);
   const url = new URL(localizedHref(language, path), siteOrigin).toString();
+  const image = openGraphImageUrl(page?.seo?.image?.url ?? page?.content.hero.image?.url ?? ogImagePath);
+  const pageContent = page?.content ?? getDefaultTarotCardPageContent(language, pageCard);
+  const faqText = (blocks: unknown[]) => blocks
+    .map(block => {
+      const children = (block as { children?: unknown[] }).children ?? [];
+      return children.map(child => {
+        if (typeof child !== "object" || child === null || !("text" in child)) return "";
+        return typeof child.text === "string" ? child.text : "";
+      }).join("");
+    })
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const faqEntities = pageContent.faq.items.map(item => ({
+    "@type": "Question",
+    name: faqText(item.question),
+    acceptedAnswer: { "@type": "Answer", text: faqText(item.answer) },
+  })).filter(item => item.name && item.acceptedAnswer.text);
   return <>
     <RouteAnalytics pathname={`/${locale}${path}`} pageTitle={title} />
     <JsonLd data={{
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: title,
+      headline: pageContent.hero.h1 || card.name[language],
       description,
-      image: new URL(page?.seo?.image?.url || page?.content.hero.image?.url || card.image, siteOrigin).toString(),
+      image: new URL(image, siteOrigin).toString(),
       mainEntityOfPage: url,
       inLanguage: language,
       author: { "@type": "Organization", name: "Kaelis" },
       publisher: { "@type": "Organization", name: "Kaelis" },
     }} />
-    <JsonLd data={{
+    {faqEntities.length > 0 && <JsonLd data={{
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: [
-        { "@type": "Question", name: language === "ru" ? `Что означает карта «${card.name[language]}»?` : language === "uk" ? `Що означає карта «${card.name[language]}»?` : `What does ${card.name[language]} mean?`, acceptedAnswer: { "@type": "Answer", text: description } },
-        { "@type": "Question", name: language === "ru" ? "Что означает карта в прямом положении?" : language === "uk" ? "Що означає карта у прямому положенні?" : "What does the card mean upright?", acceptedAnswer: { "@type": "Answer", text: card.meanings[language].upright } },
-      ],
-    }} />
+      mainEntity: faqEntities,
+    }} />}
     <JsonLd data={{
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -122,6 +161,6 @@ export default async function TarotCardPage({ params }: Props) {
         { "@type": "ListItem", position: 3, name: card.name[language], item: url },
       ],
     }} />
-    <TarotCardPageView dictionary={dictionaries[language]} locale={language} card={pageCard} previous={previous} next={next} cards={cards} pageContent={page?.content} deckInfo={deckInfo ?? undefined} />
+    <TarotCardPageView dictionary={dictionaries[language]} locale={language} card={pageCard} previous={previous} next={next} cards={cards} pageContent={pageContent} deckInfo={deckInfo ?? undefined} />
   </>;
 }
