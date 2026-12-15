@@ -5,7 +5,7 @@ import RouteAnalytics from "@/components/RouteAnalytics";
 import TarotCardPageView from "@/components/tarot-card/TarotCardPageView";
 import { dictionaries } from "@/lang";
 import { getCard } from "@/lib/tarotCardPage";
-import { getTarotCardPage, getTarotDeckInfo } from "@/lib/tarotCardPages";
+import { getTarotCardPage, getTarotDeckInfo, getTarotGuideCards } from "@/lib/tarotCardPages";
 import { tarotGuideCards } from "@/lib/tarotCards";
 import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
 import { siteOrigin } from "@/lib/seo";
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = page?.seo?.title ?? seoCopy[language].title(card.name[language]);
   const description = page?.seo?.description ?? seoCopy[language].description(card.name[language]);
   const canonical = localizedHref(language, path);
-  const image = page?.seo?.image?.url ?? card.image;
+  const image = page?.seo?.image?.url ?? page?.content.hero.image?.url ?? card.image;
   const keywords = page?.seo?.keywords
     ?.split(",")
     .map((keyword) => keyword.trim())
@@ -64,25 +64,30 @@ export default async function TarotCardPage({ params }: Props) {
   const language = toLocale(locale);
   const card = getCard(slug);
   if (!card) notFound();
-  const page = await getTarotCardPage(language, slug);
-  const deckInfo = await getTarotDeckInfo(language);
+  const [page, deckInfo, cards] = await Promise.all([
+    getTarotCardPage(language, slug),
+    getTarotDeckInfo(language),
+    getTarotGuideCards(language),
+  ]);
+  const cardsBySlug = new Map(cards.map((entry) => [entry.slug, entry]));
+  const catalogCard = cardsBySlug.get(slug) ?? card;
   const meaning = page?.content.meaning;
   const pageCard = page ? {
-    ...card,
-    image: page.content.hero.image?.url || card.image,
-    name: { ...card.name, [language]: page.content.hero.h1 || card.name[language] },
-    keywords: meaning?.searchKeywords?.length ? meaning.searchKeywords : card.keywords,
+    ...catalogCard,
+    image: page.content.hero.image?.url || catalogCard.image,
+    name: { ...catalogCard.name, [language]: page.content.hero.h1 || catalogCard.name[language] },
+    keywords: meaning?.searchKeywords?.length ? meaning.searchKeywords : catalogCard.keywords,
     meanings: {
-      ...card.meanings,
+      ...catalogCard.meanings,
       [language]: {
-        upright: meaning?.upright.text || card.meanings[language].upright,
-        reversed: meaning?.reversed.text || card.meanings[language].reversed,
+        upright: meaning?.upright.text || catalogCard.meanings[language].upright,
+        reversed: meaning?.reversed.text || catalogCard.meanings[language].reversed,
       },
     },
-  } : card;
+  } : catalogCard;
   const index = tarotGuideCards.findIndex((entry) => entry.slug === slug);
-  const previous = index > 0 ? getCard(tarotGuideCards[index - 1].slug) : undefined;
-  const next = index < tarotGuideCards.length - 1 ? getCard(tarotGuideCards[index + 1].slug) : undefined;
+  const previous = index > 0 ? cardsBySlug.get(tarotGuideCards[index - 1].slug) : undefined;
+  const next = index < tarotGuideCards.length - 1 ? cardsBySlug.get(tarotGuideCards[index + 1].slug) : undefined;
   const path = `/tarot/cards/${slug}`;
   const title = page?.seo?.title ?? seoCopy[language].title(card.name[language]);
   const description = page?.seo?.description ?? seoCopy[language].description(card.name[language]);
@@ -117,6 +122,6 @@ export default async function TarotCardPage({ params }: Props) {
         { "@type": "ListItem", position: 3, name: card.name[language], item: url },
       ],
     }} />
-    <TarotCardPageView dictionary={dictionaries[language]} locale={language} card={pageCard} previous={previous} next={next} pageContent={page?.content} deckInfo={deckInfo ?? undefined} />
+    <TarotCardPageView dictionary={dictionaries[language]} locale={language} card={pageCard} previous={previous} next={next} cards={cards} pageContent={page?.content} deckInfo={deckInfo ?? undefined} />
   </>;
 }

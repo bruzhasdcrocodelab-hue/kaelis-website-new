@@ -22,10 +22,12 @@ const portableComponents: PortableTextComponents = {
   },
 };
 
-export function CardSpreadsSection({locale, d, t, card, name}: TarotCardSectionProps) {
+export function CardSpreadsSection({locale, d, t, card, name, cards = []}: TarotCardSectionProps) {
   const example = d.example;
-  const exampleCard = example?.cardSlug ? getCard(example.cardSlug) ?? card : card;
-  const cards = d.spreadCards as Array<{_key?: string; heading: string; question: string; description: any[]; positions: Array<{title: string; text: string}>; readingHref?: string; buttonLabel?: string}>;
+  const exampleCard = example?.cardSlug
+    ? cards.find((entry) => entry.slug === example.cardSlug) ?? getCard(example.cardSlug) ?? card
+    : card;
+  const spreadCards = d.spreadCards as Array<{_key?: string; heading: string; question: string; description: any[]; positions: Array<{title: string; text: string}>; readingHref?: string; buttonLabel?: string}>;
   const descriptionText = (blocks: any[]) => <PortableText value={blocks || []} components={portableComponents} />;
   const defaultSpreadHref = (heading: string) => /celtic|кельт|хрест|крест/i.test(heading)
     ? "/tarot/answer/celtic-cross"
@@ -51,7 +53,7 @@ export function CardSpreadsSection({locale, d, t, card, name}: TarotCardSectionP
           <div className={styles.buttonOutline}><MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" iconRotation={0} href={example.readingHref || "/tarot/answer/triplet"}>{example.askLabel || t.triplet}</MainButton></div>
         </aside>}
       </div>
-      <div className={styles.spreadGrid}>{cards.map((spread) => <section className={`${styles.panel} ${styles.spread}`} key={spread._key || spread.heading}>
+      <div className={styles.spreadGrid}>{spreadCards.map((spread) => <section className={`${styles.panel} ${styles.spread}`} key={spread._key || spread.heading}>
         <h3>{spread.heading}</h3><p className={styles.exampleQuestion}>“{spread.question}”</p>{descriptionText(spread.description)}
         {!!spread.positions?.length && <dl className={styles.positions}>{spread.positions.map((position) => <div key={position.title}><dt>{position.title}</dt><dd>{position.text}</dd></div>)}</dl>}
         <Link className={styles.textLink} href={spread.readingHref || defaultSpreadHref(spread.heading)}>{spread.buttonLabel || spread.heading} <ArrowIcon className={styles.diagonalArrow} /></Link>

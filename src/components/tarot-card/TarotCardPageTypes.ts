@@ -13,6 +13,7 @@ export type TarotCardSectionProps = {
   card: TarotGuideCard;
   previous?: TarotGuideCard;
   next?: TarotGuideCard;
+  cards?: TarotGuideCard[];
   d: any;
   t: TarotCardPageStrings;
   name: string;

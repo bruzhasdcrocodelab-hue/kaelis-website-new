@@ -20,6 +20,7 @@ export default function TarotCardPageView({
   card,
   previous,
   next,
+  cards = [],
   pageContent,
   deckInfo,
 }: {
@@ -28,6 +29,7 @@ export default function TarotCardPageView({
   card: TarotGuideCard;
   previous?: TarotGuideCard;
   next?: TarotGuideCard;
+  cards?: TarotGuideCard[];
   pageContent?: TarotCardEditorialContent;
   deckInfo?: TarotDeckInfo;
 }) {
@@ -83,6 +85,7 @@ export default function TarotCardPageView({
     card,
     previous,
     next,
+    cards,
     d: legacyViewData,
     t,
     name,

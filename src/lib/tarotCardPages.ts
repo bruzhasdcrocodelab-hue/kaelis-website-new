@@ -173,8 +173,9 @@ export async function getTarotGuideCards(locale: Locale): Promise<TarotGuideCard
   const pages = await sanityClient.fetch<Array<{
     cardSlug: string;
     meaning?: TarotCardEditorialContent["meaning"];
+    image?: string;
   }>>(
-    `*[_type == "tarotCardPage" && language == $locale]{cardSlug, meaning}`,
+    `*[_type == "tarotCardPage" && language == $locale]{cardSlug, meaning, "image": hero.image.asset->url}`,
     { locale: sanityLocale(locale) },
   );
   const pageBySlug = new Map(pages.map((page) => [page.cardSlug, page]));
@@ -187,6 +188,7 @@ export async function getTarotGuideCards(locale: Locale): Promise<TarotGuideCard
     const searchKeywords = page?.meaning?.searchKeywords?.filter(Boolean) ?? [];
     return {
       ...localizedCard,
+      image: page?.image || localizedCard.image,
       keywords: searchKeywords.length ? searchKeywords : localizedCard.keywords,
       meanings: {
         ...localizedCard.meanings,
