@@ -81,8 +81,14 @@ export default function CategoryLearningSection({ locale, currentName, spreads, 
             </div>
           </div>
         </section>
-        <div className={styles.buttonOutline}>
-          <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" iconRotation={-90} onClick={scrollToQuestion}>{content.askLabel}</MainButton>
+        <div className={styles.actions}>
+          <Link className={styles.cardPageLink} href={`/tarot/cards/${card.slug}`}>
+            {locale === "ru" ? "\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u0435\u0435 \u043e \u043a\u0430\u0440\u0442\u0435" : locale === "uk" ? "\u0414\u0456\u0437\u043d\u0430\u0442\u0438\u0441\u044f \u0431\u0456\u043b\u044c\u0448\u0435 \u043f\u0440\u043e \u043a\u0430\u0440\u0442\u0443" : "Learn more about this card"}
+            <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
+          </Link>
+          <div className={styles.buttonOutline}>
+            <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" iconRotation={-90} onClick={scrollToQuestion}>{content.askLabel}</MainButton>
+          </div>
         </div>
       </div>
     </aside>

@@ -101,9 +101,27 @@
 
 .textLink {
   color: #c88ec6;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+}
+
+.cardPageLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 9px 14px;
+  border: 1px solid var(--color-black-15);
+  border-radius: 30px;
+  background: var(--color-white-75);
+  color: var(--color-black-75);
+  font-size: var(--text-xxs);
+  text-align: center;
+  text-decoration: none;
+}
+
+.cardPageLink:hover {
+  background: var(--color-greyish-blue);
 }
 
 .example {
@@ -253,8 +271,26 @@
 
 .buttonOutline {
   display: flex;
+  width: 100%;
   border-radius: 30px;
   box-shadow: 0 0 0 4px var(--color-white);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: max-content;
+  justify-items: stretch;
+  gap: 12px;
+}
+
+.actions > .cardPageLink {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.buttonOutline > :global(button) {
+  width: 100%;
+  justify-content: center;
 }
 
 @media (max-width: 1200px) and (min-width: 769px) {
@@ -430,9 +466,7 @@
   }
 
   .buttonOutline {
-    position: absolute;
-    bottom: -64px;
-    left: 50%;
-    transform: translateX(-50%);
+    position: static;
+    transform: none;
   }
 }

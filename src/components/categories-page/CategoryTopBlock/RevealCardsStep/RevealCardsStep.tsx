@@ -4,8 +4,10 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import MainButton from "@/components/global/MainButton";
+import Link from "@/components/reading/ReadingLink";
 import type { Dictionary, Locale } from "@/lang";
 import { presentCards, type PresentedCard as TarotCard } from "@/lib/tarot/cardPresentation";
+import { tarotDeck } from "@/lib/tarotDeck";
 import type { Reading } from "@/lib/tarot/reading";
 import { readingMessages } from "@/lib/tarot/messages";
 import { cardReadingSections, interpretationSections } from "@/lib/tarot/readingSections";
@@ -107,6 +109,9 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
   const flipped = useRef(new Set<string>());
   const pointerStart = useRef<Point | null>(null);
   const selectedCard = cards.find(card => card.position === selectedPosition) ?? null;
+  const selectedCardSlug = selectedCard
+    ? tarotDeck.find(card => card.image === selectedCard.image)?.slug
+    : undefined;
   const cardSections = useMemo(() => cardReadingSections(
     reading.cards.find(card => card.position === selectedPosition)?.description,
     reading.reading?.cards.find(card => card.position === selectedPosition)?.text,
@@ -274,7 +279,7 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
             onClick={event => {
               // Scrolling long information must not accidentally dismiss the selected card.
               const start = pointerStart.current;
-              if (!(event.target as HTMLElement).closest("button") && !window.getSelection()?.toString() &&
+              if (!(event.target as HTMLElement).closest("button, a") && !window.getSelection()?.toString() &&
                 (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) < 5)) setSelectedPosition(null);
               pointerStart.current = null;
             }}>
@@ -282,6 +287,10 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
             <ReadingScroll key={selectedPosition} scrollTop={scrollTops.card ?? 0} onScrollTopChange={value => updateScroll("card", value)}>
               <ReadingContent sections={cardSections} locale={locale} card={selectedCard.name[locale]} artwork={<CardArt card={selectedCard} locale={locale} />} openSections={openSections} onOpenChange={updateSection} />
             </ReadingScroll>
+            {selectedCardSlug && <Link className={styles.cardPageLink} href={`/tarot/cards/${selectedCardSlug}`}>
+              {locale === "ru" ? "\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u0435\u0435 \u043e \u043a\u0430\u0440\u0442\u0435" : locale === "uk" ? "\u0414\u0456\u0437\u043d\u0430\u0442\u0438\u0441\u044f \u0431\u0456\u043b\u044c\u0448\u0435 \u043f\u0440\u043e \u043a\u0430\u0440\u0442\u0443" : "Learn more about this card"}
+              <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
+            </Link>}
           </motion.section>}
         </AnimatePresence>
       </div>
@@ -302,7 +311,13 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
       titleRef={sheet === "answer" ? mobileAnswerHeadingRef : undefined}
       title={sheet === "card" ? labels.cardDescription : labels.interpretation}>
       {sheet === "card" && selectedCard
-        ? <ReadingContent key={selectedPosition} sections={cardSections} locale={locale} card={selectedCard.name[locale]} artwork={<CardArt card={selectedCard} locale={locale} sizes="calc(100vw - 56px)" />} openSections={openSections} onOpenChange={updateSection} />
+        ? <>
+          <ReadingContent key={selectedPosition} sections={cardSections} locale={locale} card={selectedCard.name[locale]} artwork={<CardArt card={selectedCard} locale={locale} sizes="calc(100vw - 56px)" />} openSections={openSections} onOpenChange={updateSection} />
+          {selectedCardSlug && <Link className={styles.cardPageLink} href={`/tarot/cards/${selectedCardSlug}`}>
+            {locale === "ru" ? "\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u0435\u0435 \u043e \u043a\u0430\u0440\u0442\u0435" : locale === "uk" ? "\u0414\u0456\u0437\u043d\u0430\u0442\u0438\u0441\u044f \u0431\u0456\u043b\u044c\u0448\u0435 \u043f\u0440\u043e \u043a\u0430\u0440\u0442\u0443" : "Learn more about this card"}
+            <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
+          </Link>}
+        </>
         : <ReadingContent sections={answerSections} locale={locale} openSections={openSections} onOpenChange={updateSection} />}
     </RevealSheet>
   </>;

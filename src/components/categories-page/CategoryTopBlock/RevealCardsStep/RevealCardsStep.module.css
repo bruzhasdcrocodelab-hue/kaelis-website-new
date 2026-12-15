@@ -316,6 +316,33 @@
   overflow-wrap: anywhere;
 }
 
+.cardPageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: center;
+  flex-shrink: 0;
+  margin: 12px 16px 16px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid var(--color-black-15);
+  border-radius: 30px;
+  background: var(--color-white-75);
+  color: var(--color-black-75);
+  font-size: var(--text-xxs);
+  text-decoration: none;
+}
+
+.cardPageLink:hover {
+  background: var(--color-greyish-blue);
+}
+
+.cardSheet .cardPageLink {
+  padding: 10px 16px;
+  font-size: var(--text-sm);
+}
+
 .detailText,
 .sheetContent {
   position: relative;
