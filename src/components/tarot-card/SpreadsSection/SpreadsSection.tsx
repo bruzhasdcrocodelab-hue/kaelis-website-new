@@ -3,6 +3,7 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import MainButton from "@/components/global/MainButton";
 import Link from "@/components/reading/ReadingLink";
 import { getCard } from "@/lib/tarotCardPage";
+import { isLocalTarotCardImage } from "@/lib/tarotCards";
 import ArrowIcon from "../TarotArrowIcon";
 import type { TarotCardSectionProps } from "../TarotCardPageTypes";
 import styles from "./SpreadsSection.module.css";
@@ -37,15 +38,15 @@ export function CardSpreadsSection({locale, d, t, card, name, cards = []}: Tarot
   return (
     <section id="spreads" className={styles.section}>
       <div className={styles.introGrid}>
-        <div className={styles.decorativeCardBack} aria-hidden="true"><Image src={heroImage} alt="" fill sizes="228px" /></div>
-        <div className={styles.decorativeCardFront} aria-hidden="true"><Image src={heroImage} alt="" fill sizes="228px" /></div>
+        <div className={styles.decorativeCardBack} aria-hidden="true"><Image src={heroImage} alt="" fill sizes="228px" unoptimized={isLocalTarotCardImage(heroImage)} /></div>
+        <div className={styles.decorativeCardFront} aria-hidden="true"><Image src={heroImage} alt="" fill sizes="228px" unoptimized={isLocalTarotCardImage(heroImage)} /></div>
         <div className={styles.sectionHead}><div><h2>{d.spreads.heading}</h2>{descriptionText(d.spreads.description)}</div></div>
         {example && <aside className={styles.rule} aria-label={example.heading || labels.example}>
           <div className={styles.ruleHeading}><h3 className="font-bona-2xl">{example.heading || labels.example}</h3>{example.question && <p className="font-instrument-sm">“ {example.question} ”</p>}</div>
           <div className={styles.ruleCard}>
             <div className={`font-instrument-xxs-emphasized ${styles.ruleCardHeader}`}>{example.cardDescriptionLabel || labels.card}</div>
             <div className={styles.ruleCardBody}>
-              <div className={styles.ruleImage}><Image src={exampleCard.image} alt={example.cardTitle || exampleCard.name[locale]} fill quality={100} sizes="(max-width: 768px) calc(100vw - 96px), 208px" /><span className="font-instrument-xxs-emphasized">{example.cardTitle || exampleCard.name[locale]}</span></div>
+              <div className={styles.ruleImage}><Image src={exampleCard.image} alt={example.cardTitle || exampleCard.name[locale]} fill quality={100} sizes="(max-width: 768px) calc(100vw - 96px), 208px" unoptimized={isLocalTarotCardImage(exampleCard.image)} /><span className="font-instrument-xxs-emphasized">{example.cardTitle || exampleCard.name[locale]}</span></div>
               <div className={styles.ruleText} aria-label={labels.note}><p className="font-instrument-xxs-emphasized">{example.quickReadLabel || labels.quick}</p><p className={`font-instrument-xxs ${styles.quickReadText}`}>{example.quickReadText || exampleCard.meanings[locale].upright}</p></div>
               {!!example.details?.length && <div className={`${styles.ruleText} ${styles.fullDescription}`}><p className="font-instrument-xxs-emphasized">{example.fullDescriptionLabel || labels.full}</p><div className={styles.descriptionSections}>{example.details.map((detail: {title: string; text: string}) => <div className={styles.detail} key={detail.title}><p className="font-instrument-xxs-emphasized">{detail.title}</p><p className="font-instrument-xxs">{detail.text}</p></div>)}</div></div>}
             </div>

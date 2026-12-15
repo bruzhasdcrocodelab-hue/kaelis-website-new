@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { isLocalTarotCardImage } from "@/lib/tarotCards";
 import styles from "./CardArtwork.module.css";
 
 export default function CardArtwork({
@@ -42,7 +43,7 @@ export default function CardArtwork({
         onClick={() => setOpen(true)}
         aria-label={label}
       >
-        <Image src={src} alt={alt} width={480} height={800} priority />
+        <Image src={src} alt={alt} width={480} height={800} priority unoptimized={isLocalTarotCardImage(src)} />
         <span>{label}</span>
       </button>
       {open &&
@@ -69,6 +70,7 @@ export default function CardArtwork({
               alt={alt}
               width={900}
               height={1500}
+              unoptimized={isLocalTarotCardImage(src)}
               onClick={(event) => event.stopPropagation()}
             />
           </div>,
