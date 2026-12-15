@@ -27,6 +27,7 @@ export default defineType({
     }),
     defineField({name: 'cardTitle', title: 'Card title', type: 'string'}),
     defineField({name: 'heading', title: 'Section heading', type: 'string'}),
+    defineField({name: 'question', title: 'Example question', type: 'text', rows: 2}),
     defineField({name: 'cardDescriptionLabel', title: 'Card description label', type: 'string'}),
     defineField({name: 'quickReadLabel', title: 'Quick read label', type: 'string'}),
     defineField({name: 'quickReadText', title: 'Quick read text', type: 'text', rows: 3}),

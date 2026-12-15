@@ -129,7 +129,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 48px;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
 }
 
 .decorativeCardBack,
@@ -143,7 +143,7 @@
 }
 
 .decorativeCardBack {
-  top: 111px;
+  top: calc(50% - 150.5px);
   right: 242px;
   height: 353px;
   opacity: 0.5;
@@ -151,7 +151,7 @@
 }
 
 .decorativeCardFront {
-  top: 53px;
+  top: calc(50% - 208.5px);
   right: 160px;
   height: 417px;
   transform: rotate(-17.68deg);
@@ -182,7 +182,7 @@
 
 .rule {
   display: grid;
-  gap: 18px;
+  gap: 24px;
   min-width: 0;
   padding: 24px;
   border: 1px solid #dfcce9;
@@ -199,7 +199,7 @@
   margin: 0;
   color: var(--color-heading);
   font-family: var(--font-cormorant-garamond);
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 400;
   letter-spacing: -2px;
   line-height: 1.12;
@@ -208,7 +208,6 @@
 .ruleHeading p {
   margin: 0;
   color: var(--color-muted);
-  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -243,7 +242,7 @@
   border-bottom: 1px solid var(--color-black-15);
   background: var(--color-greyish-blue);
   color: var(--color-black);
-  font-size: 12px;
+  line-height: 1.4;
 }
 
 .ruleCardBody {
@@ -260,7 +259,7 @@
 
 .ruleImage {
   position: relative;
-  height: 126px;
+  height: 129px;
   overflow: hidden;
   border-radius: var(--radius-card);
 }
@@ -280,7 +279,7 @@
   border-radius: 30px;
   background: var(--color-white-75);
   color: var(--color-black-75);
-  font-size: 11px;
+  line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -289,8 +288,16 @@
   display: grid;
   gap: 5px;
   color: var(--color-black-75);
-  font-size: 13px;
+  font-size: var(--text-xxs);
   line-height: 1.4;
+}
+
+.ruleText > p:first-child {
+  color: var(--color-black-60);
+}
+
+.quickReadText {
+  color: var(--color-black);
 }
 
 .ruleText span {
@@ -323,8 +330,17 @@
   border-radius: var(--radius-card);
   background: var(--color-greyish-blue);
   color: var(--color-black-75);
-  font-size: 12px;
+  font-size: var(--text-xxs);
   line-height: 1.4;
+}
+
+.detail p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.detail > p:first-child {
+  color: var(--color-black-60);
 }
 
 .buttonOutline {
@@ -468,7 +484,7 @@
   .introGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 40px;
   }
 
   .sectionHead,
@@ -482,7 +498,13 @@
   }
 
   .ruleHeading h3 {
-    font-size: 28px;
+    font-size: 32px;
+    line-height: 1.19;
+  }
+
+  .ruleHeading p {
+    color: var(--color-black-60);
+    line-height: 1.5;
   }
 
   .ruleCard {
@@ -508,6 +530,8 @@
     overflow: visible;
     gap: 12px;
     padding: 0;
+    border-top: 1px solid var(--color-black-7);
+    padding-top: 12px;
     scrollbar-width: auto;
   }
 
@@ -517,7 +541,15 @@
   }
 
   .ruleText {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-black-7);
     gap: 6px;
+    font-size: var(--text-sm);
+  }
+
+  .quickReadText,
+  .detail p {
+    font-size: var(--text-sm);
   }
 
   .descriptionSections {
@@ -527,7 +559,7 @@
   .detail {
     gap: 6px;
     padding: 12px;
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
 
   .ruleText {

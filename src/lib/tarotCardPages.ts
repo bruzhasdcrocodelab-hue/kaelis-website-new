@@ -11,6 +11,7 @@ export type TarotExample = {
   cardSlug?: string;
   cardTitle?: string;
   heading?: string;
+  question?: string;
   cardDescriptionLabel?: string;
   quickReadLabel?: string;
   quickReadText?: string;
@@ -121,7 +122,7 @@ const cardPageProjection = `{
     "spreads": spreads {
       heading,
       description,
-      example { cardSlug, cardTitle, heading, cardDescriptionLabel, quickReadLabel, quickReadText, fullDescriptionLabel, details[]{_key, title, text}, askLabel, readingHref },
+      example { cardSlug, cardTitle, heading, question, cardDescriptionLabel, quickReadLabel, quickReadText, fullDescriptionLabel, details[]{_key, title, text}, askLabel, readingHref },
       cards[] { _key, heading, question, description, positions[]{_key, title, text}, readingHref, buttonLabel },
       relatedLinks[]{_key, label, href}
     },
