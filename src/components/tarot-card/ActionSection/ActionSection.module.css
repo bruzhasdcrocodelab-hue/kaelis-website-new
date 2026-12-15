@@ -20,12 +20,12 @@
   grid-column: 2;
   font: var(--text-base)/1.5 var(--font-manrope);
   justify-content: center;
-  color: var(--purple);
+  color: var(--accent);
 }
 .adjacent small {
   display: block;
   font: 0.89rem/1.5 var(--font-manrope);
-  color: #786986;
+  color: var(--color-black-60);
   margin-bottom: 7px;
 }
 .adjacent img {
@@ -36,7 +36,7 @@
   box-shadow: var(--card-shadow);
 }
 .adjacent a:hover {
-  color: var(--purple);
+  color: var(--accent);
 }
 @media (max-width: 880px) {
   .adjacent a {

@@ -20,21 +20,21 @@
   position: relative;
   gap: 8px;
   font-size: 0.92rem;
-  color: #484059;
+  color: var(--color-black-75);
   white-space: nowrap;
   min-height: 48px;
 }
 .jump svg {
-  color: #8559ac;
+  color: var(--accent);
   font-size: var(--text-base);
 }
 .jump a:hover,
 .jump a[aria-current] {
-  color: #703498;
+  color: var(--accent);
 }
 .jump a[aria-current]::after {
   content: "";
-  border-bottom: 2px solid #9560be;
+  border-bottom: 2px solid var(--accent);
   position: absolute;
   left: 0;
   right: 0;

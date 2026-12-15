@@ -5,6 +5,7 @@ import { cardPageCopy } from "@/lib/tarotCardPage";
 import type { CardPageProps } from "../TarotCardPageTypes";
 import { ArtworkProvider } from "../CardArtwork/CardArtwork";
 import HeroSection from "../HeroSection";
+import CardIcon from "../CardIcon";
 import SectionNavigation from "./SectionNavigation";
 import { CardMeaningSection } from "../MeaningSection";
 import { CardTopicsSection } from "../TopicsSection";
@@ -48,8 +49,15 @@ export default function TarotCardPageView(props: CardPageProps) {
             <CardSpreadsSection {...section} cards={cards} />
             <CardSymbolsSection content={content} />
             <div className={styles.light} id="faq">
-              <div className={styles.faq}>
-                <FaqSection heading={t.faq} items={content.faq} />
+              <div className={styles.block}>
+                <div className={styles.orn}>
+                  <CardIcon name="star" filled />
+                </div>
+                <FaqSection
+                  className={styles.faq}
+                  heading={t.faq}
+                  items={content.faq}
+                />
               </div>
             </div>
             <CardActionSection

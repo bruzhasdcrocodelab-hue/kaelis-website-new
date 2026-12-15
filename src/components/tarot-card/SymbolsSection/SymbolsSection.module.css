@@ -6,7 +6,7 @@
 }
 .symbols dt {
   font-weight: 700;
-  color: var(--purple);
+  color: var(--accent);
 }
 @media (max-width: 720px) {
   .symbols {

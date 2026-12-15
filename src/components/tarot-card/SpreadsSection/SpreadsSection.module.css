@@ -15,7 +15,7 @@ section.reading {
 .reading > div > a {
   margin: auto;
   background: #ffe0c0;
-  color: #321c4a;
+  color: var(--color-black);
 }
 .reading > div > a:hover {
   background: var(--color-white);
@@ -30,7 +30,7 @@ section.reading {
 .spread a {
   width: 17%;
   max-width: 164px;
-  color: #e8dbff;
+  color: var(--color-white-80);
   font-size: 0.94rem;
 }
 .spread img {
@@ -77,7 +77,7 @@ section.reading {
   gap: 56px;
 }
 .interpret p {
-  color: var(--sky-text);
+  color: var(--color-white-80);
 }
 .reading blockquote {
   font-size: clamp(1.8rem, 2.45vw, 2.45rem);

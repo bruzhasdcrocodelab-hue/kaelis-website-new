@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import MainButton from "@/components/global/MainButton/MainButton";
 import Link from "@/components/reading/ReadingLink";
 import CardIcon from "../CardIcon";
 import type { CardContent } from "../content";
@@ -22,9 +23,15 @@ export function CardTopicsSection({ content }: { content: CardContent }) {
           </div>
           <h2>{topic.heading}</h2>
           <p className={styles.story}>{topic.question}</p>
-          <Link className={work ? layout.link : layout.cta} href={topic.href}>
-            {topic.action}
-          </Link>
+          {work ? (
+            <Link className={layout.link} href={topic.href}>
+              {topic.action}
+            </Link>
+          ) : (
+            <MainButton variant="gradient" href={topic.href}>
+              {topic.action}
+            </MainButton>
+          )}
         </div>
         <div className={styles.lines}>
           {topic.sections.map((item) => (

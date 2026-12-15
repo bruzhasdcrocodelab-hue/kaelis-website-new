@@ -8,9 +8,9 @@ import styles from "./SectionNavigation.module.css";
 
 const icons = {
   meaning: "book",
-  love: "heart",
   yes: "yes",
   day: "sun",
+  love: "heart",
   work: "work",
   pairs: "cards",
   example: "star",
@@ -31,9 +31,49 @@ export default function SectionNavigation({
 
   useEffect(() => {
     const targets = ids.map((id) => document.getElementById(id));
+    const navigation = nav.current;
+    const mobile = window.matchMedia("(max-width: 720px)");
+    let requested = "";
+    let scrolling = false;
+    let timer: number;
+    function finish() {
+      window.clearTimeout(timer);
+      scrolling = false;
+      update();
+    }
+
+    function follow(id: string) {
+      if (!targets.some((target) => target?.id === id)) return;
+      requested = id;
+      scrolling = true;
+      update();
+    }
+
+    function followHash() {
+      follow(window.location.hash.slice(1));
+    }
+
+    // Re-selecting the same hash after manual scrolling fires no hashchange.
+    function select(event: MouseEvent) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest("a");
+      if (!link) return;
+      follow(link.hash.slice(1));
+    }
+
     function update() {
-      const threshold = (nav.current?.offsetHeight ?? 0) + 60;
-      const requested = window.location.hash.slice(1);
+      if (scrolling) {
+        setActive(requested);
+        // Also release the selection when the target is already in view.
+        window.clearTimeout(timer);
+        timer = window.setTimeout(finish, 150);
+        return;
+      }
+      const threshold = mobile.matches
+        ? 60
+        : (navigation?.offsetHeight ?? 0) + 60;
       let current = "";
       let closest = -Infinity;
       for (const target of targets) {
@@ -50,14 +90,18 @@ export default function SectionNavigation({
       }
       setActive(current);
     }
+    requested = window.location.hash.slice(1);
     update();
+    navigation?.addEventListener("click", select);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    window.addEventListener("hashchange", update);
+    window.addEventListener("hashchange", followHash);
     return () => {
+      window.clearTimeout(timer);
+      navigation?.removeEventListener("click", select);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
-      window.removeEventListener("hashchange", update);
+      window.removeEventListener("hashchange", followHash);
     };
   }, []);
 

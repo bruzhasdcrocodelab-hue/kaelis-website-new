@@ -2,7 +2,7 @@ p.story {
   font-family: var(--font-cormorant-garamond);
   font-size: 1.93rem;
   line-height: 1.24;
-  color: #664683;
+  color: var(--color-muted);
   margin: 24px 0 29px;
 }
 .lines h3:not(:first-child) {
