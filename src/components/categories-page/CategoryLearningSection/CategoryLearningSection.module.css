@@ -227,6 +227,7 @@
   background: var(--color-white-75);
   color: var(--color-black-75);
   box-shadow: var(--shadow-medium);
+  max-width: calc(100% - 16px);
 }
 
 .readingPart {

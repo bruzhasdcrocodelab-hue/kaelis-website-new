@@ -175,6 +175,7 @@
   font-weight: 700;
   text-decoration: none;
   transition: background-color 0.18s ease;
+  height: 100%;
 }
 
 .cardLink:hover {
