@@ -1,43 +1,37 @@
-import { StructureBuilder } from 'sanity/structure';
 import {MasterDetailIcon} from '@sanity/icons'
+import type {StructureBuilder} from 'sanity/structure'
+import {documentLanguages} from '../../documentLanguages'
 
-export const langList = (S: StructureBuilder, title: string, name: string) => {
-  return (
-    S.listItem()
-      .title(title)
-        .icon(MasterDetailIcon)
-        .child(
-          S.list()
-            .title(`${title} by language`)
-            .items([
-              S.listItem()
-                .title('Русский')
-                .child(
-                  S.documentList()
-                   .title(`Русский ${title}`)
-                   .filter(`_type == "${name}" && language == "ru"`)
-               ),
-              S.listItem()
-                .title('English')
-                .child(
-                  S.documentList()
-                   .title(`English ${title}`)
-                   .filter(`_type == "${name}" && language == "en"`)
-               ),
-             S.listItem()
-               .title('Украинский')
-               .child(
-                 S.documentList()
-                   .title(`Украинский ${title}`)
-                   .filter(`_type == "${name}" && language == "ua"`)
-               ),
-              S.listItem()
-               .title('Other')
-               .child(
-                 S.documentList()
-                   .title(`Other ${title}`)
-                   .filter(`_type == "${name}" && (language != "en" && language != "ru"  && language != "ua")`)
-               ),
-           ])
-       ))
-}
+const languageCodes = documentLanguages.map(({value}) => value)
+const apiVersion = '2025-02-19'
+
+export const langList = (S: StructureBuilder, title: string, name: string) =>
+  S.listItem()
+    .title(title)
+    .icon(MasterDetailIcon)
+    .child(
+      S.list()
+        .title(`${title} by language`)
+        .items([
+          ...documentLanguages.map(({title: languageTitle, value}) =>
+            S.listItem()
+              .title(languageTitle)
+              .child(
+                S.documentList()
+                  .title(`${languageTitle} ${title}`)
+                  .apiVersion(apiVersion)
+                  .filter('_type == $name && language == $language')
+                  .params({name, language: value}),
+              ),
+          ),
+          S.listItem()
+            .title('Other')
+            .child(
+              S.documentList()
+                .title(`Other ${title}`)
+                .apiVersion(apiVersion)
+                .filter('_type == $name && (!defined(language) || !(language in $languageCodes))')
+                .params({name, languageCodes}),
+            ),
+        ]),
+    )

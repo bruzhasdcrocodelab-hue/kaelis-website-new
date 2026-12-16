@@ -2,12 +2,7 @@ import {cardText} from '../../objects/templates/tarotCardPageSections'
 import {MasterDetailIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {tarotDeck} from '../../../../../src/lib/tarotDeck'
-
-const languages = [
-  {title: 'English', value: 'en'},
-  {title: 'Русский', value: 'ru'},
-  {title: 'Українська', value: 'ua'},
-]
+import {tarotDocumentLanguages} from '../../../documentLanguages'
 
 export default defineType({
   name: 'tarotCardPage',
@@ -31,7 +26,7 @@ export default defineType({
       title: 'Language',
       type: 'string',
       group: 'identity',
-      options: {list: languages, layout: 'radio'},
+      options: {list: tarotDocumentLanguages, layout: 'radio'},
       validation: (Rule) => Rule.required(),
     }),
     defineField({

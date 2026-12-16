@@ -1,5 +1,6 @@
 import { MasterDetailIcon } from '@sanity/icons'
 import { defineField, defineType } from 'sanity'
+import {documentLanguages} from '../../../documentLanguages'
 
 export default defineType({
   name: 'articlesItem',
@@ -22,11 +23,7 @@ export default defineType({
       type: 'string',
       description: 'На каком языке отображать проект',
       options: {
-        list: [
-          { title: 'Русский', value: 'ru' },
-          { title: 'English', value: 'en' },
-          { title: 'Украинский', value: 'ua' },
-        ],
+        list: documentLanguages,
       },
       validation: (Rule) => Rule.required(),
     }),
