@@ -1,3 +1,4 @@
+import CardText from "../CardText";
 import { Fragment } from "react";
 import MainButton from "@/components/global/MainButton/MainButton";
 import Link from "@/components/reading/ReadingLink";
@@ -14,35 +15,33 @@ export function CardTopicsSection({ content }: { content: CardContent }) {
       <section
         id={id}
         key={id}
-        className={`${layout.block} ${layout.split} ${second ? layout.rule : ""}`}
+        className={`${layout.block} ${layout.split} ${index > 0 ? layout.rule : ""}`}
       >
         <div>
           <div className={layout.eyebrow}>
             <CardIcon name={topic.icon} />
-            {topic.label}
+            <CardText value={topic.label} />
           </div>
           <h2>{topic.heading}</h2>
-          <p className={styles.story}>{topic.question}</p>
-          {second ? (
-            <Link className={layout.link} href={topic.href}>
-              {topic.action}
-            </Link>
-          ) : (
-            <MainButton variant="gradient" href={topic.href}>
-              {topic.action}
-            </MainButton>
-          )}
+          <p className={styles.story}>
+            <CardText value={topic.question} />
+          </p>
+          <MainButton variant="gradient" href={topic.href}>
+            {topic.action}
+          </MainButton>
         </div>
         <div className={styles.lines}>
           {topic.sections.map((item) => (
             <Fragment key={item.title}>
               <h3>{item.title}</h3>
-              <p>{item.text}</p>
+              <p>
+                <CardText value={item.text} />
+              </p>
             </Fragment>
           ))}
           {second && (
             <p>
-              {content.related.text}{" "}
+              <CardText value={content.related.text} />{" "}
               <Link href={content.related.href}>{content.related.label}</Link>
             </p>
           )}

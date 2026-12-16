@@ -1,3 +1,4 @@
+import CardText from "../CardText";
 import { Fragment } from "react";
 import type { CardContent } from "../content";
 import { CardDetail } from "../CardArtwork/CardArtwork";
@@ -16,8 +17,12 @@ export function CardSymbolsSection({ content }: { content: CardContent }) {
             {symbols.label}
           </div>
           <h2>{symbols.heading}</h2>
-          <p>{symbols.intro}</p>
-          <p>{symbols.text}</p>
+          <p>
+            <CardText value={symbols.intro} />
+          </p>
+          <p>
+            <CardText value={symbols.text} />
+          </p>
         </div>
         <div>
           <CardDetail positionY={symbols.positionY} />
@@ -25,7 +30,9 @@ export function CardSymbolsSection({ content }: { content: CardContent }) {
             {symbols.items.map((item) => (
               <Fragment key={item.title}>
                 <dt>{item.title}</dt>
-                <dd>{item.text}</dd>
+                <dd>
+                  <CardText value={item.text} />
+                </dd>
               </Fragment>
             ))}
           </dl>
@@ -35,7 +42,9 @@ export function CardSymbolsSection({ content }: { content: CardContent }) {
         {[content.person, content.advice].map((item) => (
           <div key={item.heading}>
             <h2>{item.heading}</h2>
-            <p>{item.text}</p>
+            <p>
+              <CardText value={item.text} />
+            </p>
           </div>
         ))}
       </section>

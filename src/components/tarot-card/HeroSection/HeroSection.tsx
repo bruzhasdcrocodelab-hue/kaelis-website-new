@@ -1,3 +1,4 @@
+import CardText from "../CardText";
 import type { CSSProperties } from "react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { cardPageCopy } from "@/lib/tarotCardPage";
@@ -40,9 +41,13 @@ export default function HeroSection({
             {name}
             <span className="sr-only"> {hero.suffix}</span>
           </h1>
-          <p className={styles.lead}>{hero.lead}</p>
+          <p className={styles.lead}>
+            <CardText value={hero.lead} />
+          </p>
         </div>
-        <p className={styles.intro}>{hero.intro}</p>
+        <p className={styles.intro}>
+          <CardText value={hero.intro} />
+        </p>
         <div className={styles.actions}>
           <a href="#upright">
             <CardIcon name="up" />

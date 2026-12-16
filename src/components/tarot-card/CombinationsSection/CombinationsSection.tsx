@@ -1,3 +1,4 @@
+import CardText from "../CardText";
 import Link from "@/components/reading/ReadingLink";
 import type { TarotGuideCard } from "@/lib/tarotCards";
 import CardIcon from "../CardIcon";
@@ -32,8 +33,12 @@ export function CardCombinationsSection({
               <h3>
                 {card.name[locale]} {pairs.and} {name}
               </h3>
-              <p className={styles.question}>{item.question}</p>
-              <p>{item.text}</p>
+              <p className={styles.question}>
+                <CardText value={item.question} />
+              </p>
+              <p>
+                <CardText value={item.text} />
+              </p>
               <Link className={layout.link} href={`/tarot/cards/${other.slug}`}>
                 {pairs.link(name)}
               </Link>

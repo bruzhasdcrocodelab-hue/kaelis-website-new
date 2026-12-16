@@ -1,3 +1,4 @@
+import { cardTextParts } from "@/lib/tarotCardText";
 import type { Locale } from "@/lang";
 import type { TarotCardEditorialContent } from "@/lib/tarotCardPages";
 import en from "./en";
@@ -39,7 +40,10 @@ export function getCardContent(
     symbols: { ...ui.symbols, ...page.symbols },
     person: { ...ui.person, text: page.person },
     advice: { ...ui.advice, text: page.advice },
-    faq: page.faq ?? [],
+    faq: (page.faq ?? []).map(({ question, answer }) => ({
+      question: cardTextParts(question),
+      answer: cardTextParts(answer),
+    })),
     complete: Boolean(
       page.yes &&
       page.day &&

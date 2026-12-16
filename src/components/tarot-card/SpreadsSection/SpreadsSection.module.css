@@ -84,6 +84,7 @@ section.reading {
   max-width: 710px;
   line-height: 1.21;
   margin: 40px auto;
+  color: var(--color-white);
 }
 @media (max-width: 720px) {
   .reading h2 {

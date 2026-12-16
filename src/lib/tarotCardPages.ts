@@ -1,3 +1,10 @@
+import {
+  keywordText,
+  cardTextParts,
+  type CardText,
+  type CardKeyword,
+} from "./tarotCardText";
+import { faqTextToPlainText } from "./faq/content";
 import "server-only";
 import { sanityClient } from "@/lib/articles/client";
 import type { Locale } from "@/lang";
@@ -8,28 +15,32 @@ import {
   type TarotCardSection,
 } from "@/lib/tarotCards";
 
-type Paragraph = { title: string; text: string };
-type Orientation = { keywords: string[]; text: string; example: string };
-type Answer = { answer: string; text: string; note: string };
+type Paragraph = { title: string; text: CardText };
+type Orientation = {
+  keywords: CardKeyword[];
+  text: CardText;
+  example: CardText;
+};
+type Answer = { answer: CardText; text: CardText; note: CardText };
 type Topic = {
   anchor: string;
   navigation: string;
-  label: string;
+  label: CardText;
   heading: string;
   icon: "heart" | "work" | "star" | "sun" | "book" | "moon" | "cards";
-  question: string;
+  question: CardText;
   action: string;
   href: string;
   sections: Paragraph[];
 };
-type Question = { question: string; answer: string };
+type Question = { question: CardText; answer: CardText };
 
 export type TarotCardEditorialContent = {
   hero: {
     h1: string;
     roman?: string;
-    lead: string;
-    intro: string;
+    lead: CardText;
+    intro: CardText;
     image?: { alt?: string; url?: string };
   };
   meaning: {
@@ -40,24 +51,24 @@ export type TarotCardEditorialContent = {
   yes: Answer;
   day: Answer;
   contexts: Topic[];
-  related: { text: string; label: string; href: string };
-  pairs: Array<{ slug: string; question: string; text: string }>;
+  related: { text: CardText; label: string; href: string };
+  pairs: Array<{ slug: string; question: CardText; text: CardText }>;
   example: {
     heading: string;
     cards: string[];
-    text: string;
-    detail: string;
-    quote: string;
+    text: CardText;
+    detail: CardText;
+    quote: CardText;
   };
   symbols: {
     positionY?: number;
     heading: string;
-    intro: string;
-    text: string;
+    intro: CardText;
+    text: CardText;
     items: Paragraph[];
   };
-  person: string;
-  advice: string;
+  person: CardText;
+  advice: CardText;
   faq: Question[];
 };
 
@@ -146,10 +157,18 @@ export async function getTarotGuideCards(
         ...localizedCard.meanings,
         [locale]: {
           upright: upright.length
-            ? upright.join(", ")
+            ? upright
+                .map((keyword) =>
+                  faqTextToPlainText(cardTextParts(keywordText(keyword))),
+                )
+                .join(", ")
             : localizedCard.meanings[locale].upright,
           reversed: reversed.length
-            ? reversed.join(", ")
+            ? reversed
+                .map((keyword) =>
+                  faqTextToPlainText(cardTextParts(keywordText(keyword))),
+                )
+                .join(", ")
             : localizedCard.meanings[locale].reversed,
         },
       },

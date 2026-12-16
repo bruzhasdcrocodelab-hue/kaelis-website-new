@@ -1,3 +1,4 @@
+import CardText from "../CardText";
 import Link from "@/components/reading/ReadingLink";
 import type { TarotGuideCard } from "@/lib/tarotCards";
 import CardIcon from "../CardIcon";
@@ -49,14 +50,20 @@ export function CardSpreadsSection({
         <div className={styles.interpret}>
           <div>
             <h3>{example.answer}</h3>
-            <p>{example.text}</p>
+            <p>
+              <CardText value={example.text} />
+            </p>
           </div>
           <div>
             <h3>{example.note}</h3>
-            <p>{example.detail}</p>
+            <p>
+              <CardText value={example.detail} />
+            </p>
           </div>
         </div>
-        <blockquote>{example.quote}</blockquote>
+        <blockquote>
+          <CardText value={example.quote} />
+        </blockquote>
         <Link className={layout.cta} href="/tarot/answer/triplet">
           <CardIcon name="star" filled />
           {example.action}

@@ -199,6 +199,7 @@
 .eyebrow svg {
   font-size: 1.22rem;
 }
+.faq a,
 .link,
 .block p a {
   color: var(--accent);
@@ -206,6 +207,7 @@
   text-decoration-color: var(--accent);
   text-underline-offset: 5px;
 }
+.faq a:hover,
 .link:hover,
 .block p a:hover {
   color: var(--accent);

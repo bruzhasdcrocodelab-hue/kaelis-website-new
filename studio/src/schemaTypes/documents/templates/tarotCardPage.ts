@@ -1,3 +1,4 @@
+import {cardText} from '../../objects/templates/tarotCardPageSections'
 import {MasterDetailIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {tarotDeck} from '../../../../../src/lib/tarotDeck'
@@ -105,18 +106,8 @@ export default defineType({
       group: 'symbols',
       validation: (r) => r.required(),
     }),
-    defineField({
-      name: 'person',
-      type: 'text',
-      group: 'symbols',
-      validation: (r) => r.required().min(12).max(900),
-    }),
-    defineField({
-      name: 'advice',
-      type: 'text',
-      group: 'symbols',
-      validation: (r) => r.required().min(12).max(900),
-    }),
+    cardText('person', 900, 12, 'symbols'),
+    cardText('advice', 900, 12, 'symbols'),
     defineField({
       name: 'pairs',
       type: 'array',

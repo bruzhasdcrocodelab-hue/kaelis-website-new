@@ -1,10 +1,63 @@
 import {defineField, defineType} from 'sanity'
+import {isCardPath, type CardText} from '../../../../../src/lib/tarotCardText'
 import {tarotDeck} from '../../../../../src/lib/tarotDeck'
 
 const line = (name: string, max = 140) =>
   defineField({name, type: 'string', validation: (r) => r.required().min(2).max(max)})
-const paragraph = (name: string, max = 800) =>
-  defineField({name, type: 'text', rows: 4, validation: (r) => r.required().min(5).max(max)})
+export const cardText = (name: string, max = 800, min = 5, group?: string) =>
+  defineField({
+    name,
+    type: 'array',
+    group,
+    of: [
+      {
+        type: 'block',
+        styles: [{title: 'Normal', value: 'normal'}],
+        lists: [],
+        marks: {
+          decorators: [],
+          annotations: [
+            {
+              name: 'link',
+              title: 'Internal link',
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'href',
+                  title: 'Internal path',
+                  description:
+                    'For example /tarot/cards/the-magician or #symbols. Language is added automatically.',
+                  type: 'string',
+                  validation: (r) =>
+                    r
+                      .required()
+                      .custom(
+                        (value) =>
+                          (!!value && isCardPath(value)) ||
+                          'Enter an internal path or section anchor.',
+                      ),
+                }),
+              ],
+            },
+          ],
+        },
+      },
+    ],
+    validation: (r) =>
+      r
+        .required()
+        .min(1)
+        .custom((value) => {
+          const blocks = value as Exclude<CardText, string> | undefined
+          const length =
+            blocks
+              ?.map((block) => block.children?.map((child) => child.text).join(''))
+              .join(' ')
+              .trim().length ?? 0
+          return (length >= min && length <= max) || 'Use ' + min + ' to ' + max + ' characters.'
+        }),
+  })
+
 const object = (name: string, type: string) =>
   defineField({name, type, validation: (r) => r.required()})
 const list = (name: string, type: string, min: number, max: number) =>
@@ -75,6 +128,12 @@ const tarotDeckCategories = defineType({
 export const tarotCardPageSectionTypes = [
   tarotDeckCategories,
   defineType({
+    name: 'tarotCardKeyword',
+    type: 'object',
+    fields: [cardText('text', 140, 1)],
+    preview: {select: {title: 'text'}},
+  }),
+  defineType({
     name: 'tarotCardHero',
     type: 'object',
     fields: [
@@ -97,8 +156,8 @@ export const tarotCardPageSectionTypes = [
             )
           }),
       }),
-      paragraph('lead', 220),
-      paragraph('intro', 450),
+      cardText('lead', 220),
+      cardText('intro', 450),
       defineField({
         name: 'image',
         type: 'image',
@@ -110,7 +169,7 @@ export const tarotCardPageSectionTypes = [
   defineType({
     name: 'tarotCardOrientation',
     type: 'object',
-    fields: [list('keywords', 'string', 2, 6), paragraph('text'), paragraph('example')],
+    fields: [list('keywords', 'tarotCardKeyword', 2, 6), cardText('text'), cardText('example')],
   }),
   defineType({
     name: 'tarotCardMeaning',
@@ -124,12 +183,12 @@ export const tarotCardPageSectionTypes = [
   defineType({
     name: 'tarotCardAnswer',
     type: 'object',
-    fields: [line('answer', 200), paragraph('text'), paragraph('note')],
+    fields: [cardText('answer', 200, 2), cardText('text'), cardText('note')],
   }),
   defineType({
     name: 'tarotCardParagraph',
     type: 'object',
-    fields: [line('title'), paragraph('text')],
+    fields: [line('title'), cardText('text')],
   }),
   defineType({
     name: 'tarotCardTopic',
@@ -161,9 +220,9 @@ export const tarotCardPageSectionTypes = [
         validation: (r) => r.required(),
       }),
       line('navigation', 14),
-      line('label', 40),
+      cardText('label', 40, 2),
       line('heading'),
-      line('question', 250),
+      cardText('question', 250, 2),
       line('action', 80),
       path,
       list('sections', 'tarotCardParagraph', 2, 5),
@@ -172,12 +231,12 @@ export const tarotCardPageSectionTypes = [
   defineType({
     name: 'tarotCardLink',
     type: 'object',
-    fields: [paragraph('text'), line('label'), path],
+    fields: [cardText('text'), line('label'), path],
   }),
   defineType({
     name: 'tarotCardPair',
     type: 'object',
-    fields: [otherCard, line('question', 250), paragraph('text')],
+    fields: [otherCard, cardText('question', 250, 2), cardText('text')],
   }),
   defineType({
     name: 'tarotCardReading',
@@ -201,9 +260,9 @@ export const tarotCardPageSectionTypes = [
             ),
       }),
       line('heading', 250),
-      paragraph('text', 1200),
-      paragraph('detail'),
-      line('quote', 320),
+      cardText('text', 1200),
+      cardText('detail'),
+      cardText('quote', 320, 2),
     ],
   }),
   defineType({
@@ -219,14 +278,14 @@ export const tarotCardPageSectionTypes = [
         validation: (rule) => rule.integer().min(0).max(100),
       }),
       line('heading'),
-      paragraph('intro'),
-      paragraph('text'),
+      cardText('intro'),
+      cardText('text'),
       list('items', 'tarotCardParagraph', 2, 5),
     ],
   }),
   defineType({
     name: 'tarotCardQuestion',
     type: 'object',
-    fields: [line('question', 200), paragraph('answer', 1000)],
+    fields: [cardText('question', 200, 2), cardText('answer', 1000)],
   }),
 ]

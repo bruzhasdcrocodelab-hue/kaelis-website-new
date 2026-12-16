@@ -48,10 +48,12 @@
   line-height: 1.2;
   letter-spacing: -0.04em;
   width: fit-content;
+  padding-inline-end: 0.14em;
+  margin-inline-end: -0.14em;
   background: var(--gradient-pink);
   background-clip: text;
   color: transparent;
-  margin: 5px 0 14px;
+  margin-block: 5px 14px;
   overflow-wrap: anywhere;
 }
 .lead {
@@ -178,7 +180,7 @@
   }
   .title {
     font-size: clamp(1.45rem, 170cqw / var(--word-length), 4.7rem);
-    margin: 4px 0 12px;
+    margin-block: 4px 12px;
   }
   .lead {
     font-size: clamp(1.47rem, 5vw, 1.88rem);

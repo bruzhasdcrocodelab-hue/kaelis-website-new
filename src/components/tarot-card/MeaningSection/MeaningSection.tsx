@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { keywordText } from "@/lib/tarotCardText";
+import CardText from "../CardText";
 import { cardPageCopy } from "@/lib/tarotCardPage";
 import CardIcon from "../CardIcon";
 import CardImage from "../CardImage";
@@ -24,11 +27,22 @@ export function CardMeaningSection({ locale, card, content }: SectionProps) {
                 />
                 <div>
                   <h3>{t[position]}</h3>
-                  <span>{content[position].keywords.join(", ")}</span>
+                  <span>
+                    {content[position].keywords.map((keyword, index) => (
+                      <Fragment key={index}>
+                        {index > 0 && ", "}
+                        <CardText value={keywordText(keyword)} />
+                      </Fragment>
+                    ))}
+                  </span>
                 </div>
               </div>
-              <p>{content[position].text}</p>
-              <p>{content[position].example}</p>
+              <p>
+                <CardText value={content[position].text} />
+              </p>
+              <p>
+                <CardText value={content[position].example} />
+              </p>
             </div>
           ))}
         </div>
@@ -43,9 +57,14 @@ export function CardMeaningSection({ locale, card, content }: SectionProps) {
                   <h2>{content[id].heading}</h2>
                 </div>
                 <p>
-                  <strong>{content[id].answer}</strong> {content[id].text}
+                  <strong>
+                    <CardText value={content[id].answer} />
+                  </strong>{" "}
+                  <CardText value={content[id].text} />
                 </p>
-                <p>{content[id].note}</p>
+                <p>
+                  <CardText value={content[id].note} />
+                </p>
               </div>
             ))}
           </section>
