@@ -210,6 +210,14 @@ export const tarotCardPageSectionTypes = [
     name: 'tarotCardSymbols',
     type: 'object',
     fields: [
+      defineField({
+        name: 'positionY',
+        title: 'Image position (%)',
+        description: 'Visible strip of the main card image. 0 = top, 50 = middle, 100 = bottom.',
+        type: 'number',
+        initialValue: 65,
+        validation: (rule) => rule.integer().min(0).max(100),
+      }),
       line('heading'),
       paragraph('intro'),
       paragraph('text'),

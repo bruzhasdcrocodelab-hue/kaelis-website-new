@@ -138,7 +138,7 @@ export default function CardArtwork({ caption }: { caption: string }) {
   );
 }
 
-export function CardDetail() {
+export function CardDetail({ positionY }: { positionY?: number }) {
   const { src, zoom, labels } = useArtwork();
   return (
     <button
@@ -147,7 +147,7 @@ export function CardDetail() {
       aria-label={labels.zoom}
       onClick={() => zoom(true)}
     >
-      <CardImage src={src} />
+      <CardImage src={src} positionY={positionY} />
       <CardIcon name="zoom" />
     </button>
   );

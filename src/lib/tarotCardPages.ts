@@ -49,7 +49,13 @@ export type TarotCardEditorialContent = {
     detail: string;
     quote: string;
   };
-  symbols: { heading: string; intro: string; text: string; items: Paragraph[] };
+  symbols: {
+    positionY?: number;
+    heading: string;
+    intro: string;
+    text: string;
+    items: Paragraph[];
+  };
   person: string;
   advice: string;
   faq: Question[];

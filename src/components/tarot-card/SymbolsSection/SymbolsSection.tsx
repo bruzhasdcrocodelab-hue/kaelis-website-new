@@ -20,7 +20,7 @@ export function CardSymbolsSection({ content }: { content: CardContent }) {
           <p>{symbols.text}</p>
         </div>
         <div>
-          <CardDetail />
+          <CardDetail positionY={symbols.positionY} />
           <dl className={styles.symbols}>
             {symbols.items.map((item) => (
               <Fragment key={item.title}>
