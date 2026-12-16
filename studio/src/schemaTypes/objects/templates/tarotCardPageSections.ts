@@ -1,244 +1,224 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
+import {tarotDeck} from '../../../../../src/lib/tarotDeck'
 
-const internalHref = (value: string | undefined) =>
-  !value || (/^\/(?!\/)[^\s]*$/.test(value) && !value.includes('\\')) || 'Use an internal path beginning with /.'
-
-const portableText = (name: string, title: string) =>
+const line = (name: string, max = 140) =>
+  defineField({name, type: 'string', validation: (r) => r.required().min(2).max(max)})
+const paragraph = (name: string, max = 800) =>
+  defineField({name, type: 'text', rows: 4, validation: (r) => r.required().min(5).max(max)})
+const object = (name: string, type: string) =>
+  defineField({name, type, validation: (r) => r.required()})
+const list = (name: string, type: string, min: number, max: number) =>
   defineField({
     name,
-    title,
     type: 'array',
-    of: [
-      defineArrayMember({
-        type: 'block',
-        styles: [{title: 'Normal', value: 'normal'}],
-        lists: [],
-        marks: {
-          decorators: [],
-          annotations: [
-            {
-              name: 'link',
-              title: 'Link',
-              type: 'object',
-              fields: [
-                defineField({name: 'href', title: 'URL or path', type: 'string', validation: (Rule) => Rule.required().custom(internalHref)}),
-                defineField({name: 'openInNewTab', title: 'Open in new tab', type: 'boolean', initialValue: false}),
-              ],
-            },
-          ],
-        },
-      }),
-    ],
-    validation: (Rule) => Rule.required().min(1),
+    of: [{type}],
+    validation: (r) => r.required().min(min).max(max).unique(),
   })
-
-const internalLink = defineType({
-  name: 'tarotInternalLink',
-  title: 'Internal link',
-  type: 'object',
-  fields: [
-    defineField({name: 'label', title: 'Label', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'href', title: 'Internal path', type: 'string', validation: (Rule) => Rule.required().custom(internalHref)}),
-  ],
+const path = defineField({
+  name: 'href',
+  type: 'string',
+  description: 'Internal path without language prefix',
+  validation: (r) => r.required().regex(/^\/(?:tarot|articles)\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/),
 })
-
-const tarotCardOrientation = defineType({
-  name: 'tarotCardOrientation',
-  title: 'Card orientation',
-  type: 'object',
-  fields: [
-    defineField({name: 'keywords', title: 'Short meaning tags', type: 'array', of: [{type: 'string'}], validation: (Rule) => Rule.max(6)}),
-    defineField({name: 'text', title: 'Full meaning', type: 'text', rows: 4}),
-    defineField({name: 'selfPrompt', title: 'Ask yourself', type: 'text', rows: 2, validation: (Rule) => Rule.required()}),
-  ],
+const cards = tarotDeck.map((card) => ({title: card.name.en, value: card.slug}))
+const otherCard = defineField({
+  name: 'slug',
+  type: 'string',
+  options: {list: cards},
+  validation: (r) =>
+    r
+      .required()
+      .custom(
+        (slug, ctx) =>
+          (cards.some((c) => c.value === slug) && slug !== ctx.document?.cardSlug) ||
+          'Choose another card.',
+      ),
 })
-
-const tarotCardHero = defineType({
-  name: 'tarotCardHero',
-  title: 'Hero',
-  type: 'object',
-  options: {collapsible: true},
-  fields: [
-    defineField({name: 'h1', title: 'H1', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'roman', title: 'Card number (Roman numeral)', type: 'string', validation: (Rule) => Rule.max(8)}),
-    defineField({name: 'lead', title: 'Hero lead', type: 'text', rows: 2, validation: (Rule) => Rule.required()}),
-    defineField({name: 'description', title: 'Hero description', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-    defineField({name: 'image', title: 'Card image override', type: 'imageWithAlt', description: 'Optional. If empty, the local card artwork is used.'}),
-  ],
-})
-
-const tarotCardMeaning = defineType({
-  name: 'tarotCardMeaning',
-  title: 'Meaning',
-  type: 'object',
-  options: {collapsible: true},
-  fields: [
-    defineField({name: 'heading', title: 'H2', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'introduction', title: 'Introduction', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-    defineField({name: 'searchKeywords', title: 'Search keywords', type: 'array', of: [{type: 'string'}], validation: (Rule) => Rule.min(1)}),
-    defineField({name: 'upright', title: 'Upright', type: 'tarotCardOrientation', validation: (Rule) => Rule.required()}),
-    defineField({name: 'reversed', title: 'Reversed', type: 'tarotCardOrientation', validation: (Rule) => Rule.required()}),
-  ],
-})
-
-const tarotCardTopic = defineType({
-  name: 'tarotCardTopic',
-  title: 'Topic card',
-  type: 'object',
-  fields: [
-    defineField({name: 'title', title: 'H3', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'iconPath', title: 'Icon path', type: 'string', description: 'Optional. Use an icon from /icons/spreads.', validation: (Rule) => Rule.custom((value) => !value || /^\/icons\/spreads\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\.svg$/.test(value) || 'Use a /icons/spreads/*.svg path.')}),
-    defineField({name: 'uprightText', title: 'Upright text', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-    defineField({name: 'reversedText', title: 'Reversed text', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-    defineField({name: 'link', title: 'Related spread', type: 'tarotInternalLink'}),
-  ],
-})
-
-const tarotCardTopicsSection = defineType({
-  name: 'tarotCardTopicsSection',
-  title: 'Topics',
-  type: 'object',
-  options: {collapsible: true},
-  fields: [
-    defineField({name: 'heading', title: 'H2', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'items', title: 'Topic cards', type: 'array', of: [{type: 'tarotCardTopic'}], validation: (Rule) => Rule.required().min(1)}),
-  ],
-})
-
-const tarotCardSpreadPosition = defineType({
-  name: 'tarotCardSpreadPosition',
-  title: 'Position',
-  type: 'object',
-  fields: [
-    defineField({name: 'title', title: 'Position title', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'text', title: 'Interpretation', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-  ],
-})
-
-const tarotCardSpreadCard = defineType({
-  name: 'tarotCardSpreadCard',
-  title: 'Spread card',
-  type: 'object',
-  fields: [
-    defineField({name: 'heading', title: 'H3', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'question', title: 'Example question', type: 'text', rows: 2, validation: (Rule) => Rule.required()}),
-    portableText('description', 'Description'),
-    defineField({name: 'positions', title: 'Positions', type: 'array', of: [{type: 'tarotCardSpreadPosition'}], validation: (Rule) => Rule.required().min(1)}),
-    defineField({name: 'readingHref', title: 'Reading path', type: 'string', description: 'Optional. Defaults to the Three-card spread.', validation: (Rule) => Rule.custom(internalHref)}),
-    defineField({name: 'buttonLabel', title: 'Button label', type: 'string'}),
-  ],
-})
-
-const tarotCardSpreadsSection = defineType({
-  name: 'tarotCardSpreadsSection',
-  title: 'Spreads',
-  type: 'object',
-  options: {collapsible: true},
-  fields: [
-    defineField({name: 'heading', title: 'H2', type: 'string', validation: (Rule) => Rule.required()}),
-    portableText('description', 'Description with internal links'),
-    defineField({name: 'example', title: 'Example reading', type: 'tarotExample'}),
-    defineField({name: 'cards', title: 'Spread cards', type: 'array', of: [{type: 'tarotCardSpreadCard'}], validation: (Rule) => Rule.required().min(1)}),
-    defineField({name: 'relatedLinks', title: 'Additional internal links', type: 'array', of: [{type: 'tarotInternalLink'}], validation: (Rule) => Rule.max(3)}),
-  ],
-})
-
-const tarotCardSymbol = defineType({
-  name: 'tarotCardSymbol',
-  title: 'Card symbol',
-  type: 'object',
-  fields: [
-    defineField({name: 'title', title: 'H3', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'text', title: 'Description', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-  ],
-})
-
-const tarotCardSymbolsSection = defineType({
-  name: 'tarotCardSymbolsSection',
-  title: 'Symbols',
-  type: 'object',
-  options: {collapsible: true},
-  fields: [
-    defineField({name: 'heading', title: 'H2', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'description', title: 'Description', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-    defineField({name: 'items', title: 'Symbol cards', type: 'array', of: [{type: 'tarotCardSymbol'}], validation: (Rule) => Rule.required().min(1)}),
-    defineField({name: 'note', title: 'Bottom note', type: 'text', rows: 3}),
-  ],
-})
-
-const tarotCardCombination = defineType({
-  name: 'tarotCardCombination',
-  title: 'Combination',
-  type: 'object',
-  fields: [
-    defineField({name: 'title', title: 'H3', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'text', title: 'Interpretation', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-  ],
-})
-
-const tarotCardCombinationsSection = defineType({
-  name: 'tarotCardCombinationsSection',
-  title: 'Combinations',
-  type: 'object',
-  options: {collapsible: true},
-  fields: [
-    defineField({name: 'heading', title: 'H2', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'description', title: 'Description', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-    defineField({name: 'items', title: 'Combinations', type: 'array', of: [{type: 'tarotCardCombination'}], validation: (Rule) => Rule.required().min(1)}),
-  ],
-})
-
-const tarotCardFaqSection = defineType({
-  name: 'tarotCardFaqSection',
-  title: 'FAQ',
-  type: 'object',
-  options: {collapsible: true},
-  fields: [
-    defineField({name: 'heading', title: 'H2', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'items', title: 'Questions and answers', type: 'array', of: [{type: 'tarotFaqItem'}], validation: (Rule) => Rule.required().min(1)}),
-  ],
-})
-
-const tarotCardAction = defineType({
-  name: 'tarotCardAction',
-  title: 'Action',
-  type: 'object',
-  options: {collapsible: true},
-  fields: [
-    defineField({name: 'heading', title: 'H2', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'description', title: 'Description', type: 'text', rows: 3, validation: (Rule) => Rule.required()}),
-    defineField({name: 'link', title: 'Reading link', type: 'tarotInternalLink', validation: (Rule) => Rule.required()}),
-  ],
-})
-
 const tarotDeckCategories = defineType({
   name: 'tarotDeckCategories',
   title: 'Deck categories',
   type: 'object',
   fields: [
-    defineField({name: 'major', title: 'Major Arcana', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'wands', title: 'Wands', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'cups', title: 'Cups', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'swords', title: 'Swords', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'pentacles', title: 'Pentacles', type: 'string', validation: (Rule) => Rule.required()}),
+    defineField({
+      name: 'major',
+      title: 'Major Arcana',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'wands',
+      title: 'Wands',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'cups',
+      title: 'Cups',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'swords',
+      title: 'Swords',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'pentacles',
+      title: 'Pentacles',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
   ],
 })
 
 export const tarotCardPageSectionTypes = [
-  internalLink,
-  tarotCardOrientation,
-  tarotCardHero,
-  tarotCardMeaning,
-  tarotCardTopic,
-  tarotCardTopicsSection,
-  tarotCardSpreadPosition,
-  tarotCardSpreadCard,
-  tarotCardSpreadsSection,
-  tarotCardSymbol,
-  tarotCardSymbolsSection,
-  tarotCardCombination,
-  tarotCardCombinationsSection,
-  tarotCardFaqSection,
-  tarotCardAction,
   tarotDeckCategories,
+  defineType({
+    name: 'tarotCardHero',
+    type: 'object',
+    fields: [
+      line('h1', 60),
+      defineField({
+        name: 'roman',
+        title: 'Major Arcana number',
+        type: 'string',
+        validation: (r) =>
+          r.custom((v, ctx) => {
+            const index = tarotDeck.findIndex((c) => c.slug === ctx.document?.cardSlug)
+            if (index < 0) return true
+            const expected =
+              '0 I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split(
+                ' ',
+              )[index]
+            return (
+              v === expected ||
+              (expected ? 'Use ' + expected + ' for this card.' : 'Leave empty for Minor Arcana.')
+            )
+          }),
+      }),
+      paragraph('lead', 220),
+      paragraph('intro', 450),
+      defineField({
+        name: 'image',
+        type: 'image',
+        validation: (r) => r.required().assetRequired(),
+        fields: [line('altText', 160)],
+      }),
+    ],
+  }),
+  defineType({
+    name: 'tarotCardOrientation',
+    type: 'object',
+    fields: [list('keywords', 'string', 2, 6), paragraph('text'), paragraph('example')],
+  }),
+  defineType({
+    name: 'tarotCardMeaning',
+    type: 'object',
+    fields: [
+      list('searchKeywords', 'string', 2, 20),
+      object('upright', 'tarotCardOrientation'),
+      object('reversed', 'tarotCardOrientation'),
+    ],
+  }),
+  defineType({
+    name: 'tarotCardAnswer',
+    type: 'object',
+    fields: [line('answer', 200), paragraph('text'), paragraph('note')],
+  }),
+  defineType({
+    name: 'tarotCardParagraph',
+    type: 'object',
+    fields: [line('title'), paragraph('text')],
+  }),
+  defineType({
+    name: 'tarotCardTopic',
+    type: 'object',
+    fields: [
+      defineField({
+        name: 'anchor',
+        type: 'string',
+        options: {
+          list: [
+            'love',
+            'work',
+            'family',
+            'education',
+            'money',
+            'decision',
+            'trips',
+            'personality',
+            'creativity',
+            'friendship',
+          ],
+        },
+        validation: (r) => r.required(),
+      }),
+      defineField({
+        name: 'icon',
+        type: 'string',
+        options: {list: ['heart', 'work', 'star', 'sun', 'book', 'moon', 'cards']},
+        validation: (r) => r.required(),
+      }),
+      line('navigation', 14),
+      line('label', 40),
+      line('heading'),
+      line('question', 250),
+      line('action', 80),
+      path,
+      list('sections', 'tarotCardParagraph', 2, 5),
+    ],
+  }),
+  defineType({
+    name: 'tarotCardLink',
+    type: 'object',
+    fields: [paragraph('text'), line('label'), path],
+  }),
+  defineType({
+    name: 'tarotCardPair',
+    type: 'object',
+    fields: [otherCard, line('question', 250), paragraph('text')],
+  }),
+  defineType({
+    name: 'tarotCardReading',
+    type: 'object',
+    fields: [
+      defineField({
+        name: 'cards',
+        title: 'Second card, third card and bottom of deck (in order)',
+        type: 'array',
+        of: [{type: 'string', options: {list: cards}}],
+        validation: (r) =>
+          r
+            .required()
+            .length(3)
+            .unique()
+            .custom(
+              (values, ctx) =>
+                values?.every(
+                  (v) => v !== ctx.document?.cardSlug && cards.some((c) => c.value === v),
+                ) || 'Choose three different companion cards.',
+            ),
+      }),
+      line('heading', 250),
+      paragraph('text', 1200),
+      paragraph('detail'),
+      line('quote', 320),
+    ],
+  }),
+  defineType({
+    name: 'tarotCardSymbols',
+    type: 'object',
+    fields: [
+      line('heading'),
+      paragraph('intro'),
+      paragraph('text'),
+      list('items', 'tarotCardParagraph', 2, 5),
+    ],
+  }),
+  defineType({
+    name: 'tarotCardQuestion',
+    type: 'object',
+    fields: [line('question', 200), paragraph('answer', 1000)],
+  }),
 ]

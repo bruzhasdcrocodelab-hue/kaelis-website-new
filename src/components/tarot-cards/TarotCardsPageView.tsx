@@ -9,10 +9,10 @@ import type { TarotGuideCard } from "@/lib/tarotCards";
 import TarotCardsCatalog from "./TarotCardsCatalog";
 import styles from "./TarotCardsPageView.module.css";
 
-const copy = {
+export const tarotCardsCopy = {
   en: {
     title: "Tarot Card Meanings",
-    description: "Explore all 78 cards in the Rider–Waite–Smith deck. Find a card and compare its upright and reversed meanings.",
+    description: "Explore all 78 cards in the KaelisAI deck. Find a card and compare its upright and reversed meanings.",
     guideTitle: "How the Tarot deck works",
     guideText: "The Major Arcana describe key themes and life changes. The Minor Arcana show how those themes appear in everyday situations. A card’s meaning in a reading depends on your question, its position, and the cards around it.",
     explore: "Explore Tarot Cards",
@@ -22,7 +22,7 @@ const copy = {
   },
   ru: {
     title: "Значения карт Таро",
-    description: "Все 78 карт колоды Райдера — Уэйта — Смит. Найдите нужную карту и сравните её значения в прямом и перевёрнутом положении.",
+    description: "Все 78 карт колоды KaelisAI. Найдите нужную карту и сравните её значения в прямом и перевёрнутом положении.",
     guideTitle: "Как устроена колода Таро",
     guideText: "Старшие арканы описывают ключевые темы и перемены. Младшие арканы показывают, как эти темы проявляются в повседневных ситуациях. В раскладе значение карты зависит от вопроса, её позиции и соседних карт.",
     explore: "Перейти к картам Таро",
@@ -32,7 +32,7 @@ const copy = {
   },
   uk: {
     title: "Значення карт Таро",
-    description: "Усі 78 карт колоди Райдера — Вейта — Сміт. Знайдіть потрібну карту та порівняйте її значення у прямому й перевернутому положенні.",
+    description: "Усі 78 карт колоди KaelisAI. Знайдіть потрібну карту та порівняйте її значення у прямому й перевернутому положенні.",
     guideTitle: "Як влаштована колода Таро",
     guideText: "Старші аркани описують ключові теми та зміни. Молодші аркани показують, як ці теми проявляються у повсякденних ситуаціях. У розкладі значення карти залежить від запитання, її позиції та сусідніх карт.",
     explore: "Перейти до карт Таро",
@@ -43,7 +43,7 @@ const copy = {
 } as const;
 
 export default function TarotCardsPageView({ dictionary, locale, cards }: { dictionary: Dictionary; locale: Locale; cards: TarotGuideCard[] }) {
-  const t = copy[locale];
+  const t = tarotCardsCopy[locale];
   return <div className={styles.page}>
     <a className={styles.skipLink} href="#catalog">{t.skip}</a>
     <div className={styles.hero}>

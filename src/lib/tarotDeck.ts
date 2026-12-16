@@ -1,4 +1,4 @@
-import type { Locale } from "@/lang";
+import type { Locale } from "../lang";
 
 export interface TarotCard {
   slug: string;

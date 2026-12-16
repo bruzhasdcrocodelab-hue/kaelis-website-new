@@ -7,23 +7,23 @@ import layout from "../TarotCardPageView/TarotCardPageView.module.css";
 import styles from "./TopicsSection.module.css";
 
 export function CardTopicsSection({ content }: { content: CardContent }) {
-  return (["love", "work"] as const).map((id) => {
-    const topic = content[id];
-    const work = id === "work";
+  return content.contexts.map((topic, index) => {
+    const second = index === 1;
+    const id = topic.anchor;
     return (
       <section
         id={id}
         key={id}
-        className={`${layout.block} ${layout.split} ${work ? layout.rule : ""}`}
+        className={`${layout.block} ${layout.split} ${second ? layout.rule : ""}`}
       >
         <div>
           <div className={layout.eyebrow}>
-            <CardIcon name={id === "love" ? "heart" : "work"} />
+            <CardIcon name={topic.icon} />
             {topic.label}
           </div>
           <h2>{topic.heading}</h2>
           <p className={styles.story}>{topic.question}</p>
-          {work ? (
+          {second ? (
             <Link className={layout.link} href={topic.href}>
               {topic.action}
             </Link>
@@ -40,7 +40,12 @@ export function CardTopicsSection({ content }: { content: CardContent }) {
               <p>{item.text}</p>
             </Fragment>
           ))}
-          {work && <p>{content.purchase}</p>}
+          {second && (
+            <p>
+              {content.related.text}{" "}
+              <Link href={content.related.href}>{content.related.label}</Link>
+            </p>
+          )}
         </div>
       </section>
     );

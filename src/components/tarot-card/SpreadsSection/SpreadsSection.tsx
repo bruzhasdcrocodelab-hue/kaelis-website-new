@@ -13,10 +13,9 @@ export function CardSpreadsSection({
   cards,
 }: SectionProps & { cards: TarotGuideCard[] }) {
   const example = content.example;
-  const otherSlugs = ["five-of-swords", "page-of-cups", "four-of-swords"];
-  const first = otherSlugs.includes(card.slug) ? "the-magician" : card.slug;
-  const spread = [first, ...otherSlugs].flatMap((slug) => {
-    const entry = slug === card.slug ? card : cards.find((c) => c.slug === slug);
+  const spread = [card.slug, ...example.cards].flatMap((slug) => {
+    const entry =
+      slug === card.slug ? card : cards.find((c) => c.slug === slug);
     return entry ? [entry] : [];
   });
   return (

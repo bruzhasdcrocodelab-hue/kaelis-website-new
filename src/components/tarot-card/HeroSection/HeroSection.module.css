@@ -45,7 +45,7 @@
 }
 .title {
   font-size: min(clamp(5.5rem, 7.8vw, 7.8rem), 165cqw / var(--word-length));
-  line-height: 1.06;
+  line-height: 1.2;
   letter-spacing: -0.04em;
   width: fit-content;
   background: var(--gradient-pink);

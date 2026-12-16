@@ -24,7 +24,7 @@ export function CardMeaningSection({ locale, card, content }: SectionProps) {
                 />
                 <div>
                   <h3>{t[position]}</h3>
-                  <span>{content[position].keywords}</span>
+                  <span>{content[position].keywords.join(", ")}</span>
                 </div>
               </div>
               <p>{content[position].text}</p>
@@ -33,23 +33,24 @@ export function CardMeaningSection({ locale, card, content }: SectionProps) {
           ))}
         </div>
       </section>
-      <div className={layout.light}>
-        <section className={`${layout.block} ${layout.twin}`}>
-          {(["yes", "day"] as const).map((id) => (
-            <div key={id} id={id}>
-              <div className={styles.themed}>
-                <CardIcon name={id === "yes" ? "yes" : "sun"} />
-                <h2>{content[id].heading}</h2>
+      {content.complete && (
+        <div className={layout.light}>
+          <section className={`${layout.block} ${layout.twin}`}>
+            {(["yes", "day"] as const).map((id) => (
+              <div key={id} id={id}>
+                <div className={styles.themed}>
+                  <CardIcon name={id === "yes" ? "yes" : "sun"} />
+                  <h2>{content[id].heading}</h2>
+                </div>
+                <p>
+                  <strong>{content[id].answer}</strong> {content[id].text}
+                </p>
+                <p>{content[id].note}</p>
               </div>
-              <p>
-                <strong>{content[id].answer}</strong>
-                {content[id].text}
-              </p>
-              <p>{content[id].note}</p>
-            </div>
-          ))}
-        </section>
-      </div>
+            ))}
+          </section>
+        </div>
+      )}
     </>
   );
 }

@@ -15,15 +15,12 @@ export function CardCombinationsSection({
 }: SectionProps & { cards: TarotGuideCard[] }) {
   const pairs = content.pairs;
   const items = pairs.items.flatMap((item) => {
-    // Keep the sample pair when viewing its second card.
-    const swap = item.slug === card.slug;
-    const slug = swap ? "the-magician" : item.slug;
-    const other = cards.find((entry) => entry.slug === slug);
+    const other = cards.find((entry) => entry.slug === item.slug);
     if (!other) return [];
     const name = other.name[locale];
     return [
       {
-        id: `pair-${swap ? "magician" : item.id}`,
+        id: `pair-${item.slug}`,
         name,
         body: (
           <>

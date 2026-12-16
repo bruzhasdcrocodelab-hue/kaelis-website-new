@@ -1,23 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import CardIcon, { type IconName } from "../CardIcon";
+import CardIcon from "../CardIcon";
 import type { CardContent } from "../content";
 import layout from "./TarotCardPageView.module.css";
 import styles from "./SectionNavigation.module.css";
-
-const icons = {
-  meaning: "book",
-  yes: "yes",
-  day: "sun",
-  love: "heart",
-  work: "work",
-  pairs: "cards",
-  example: "star",
-  faq: "faq",
-} satisfies Record<keyof CardContent["nav"], IconName>;
-
-const ids = Object.keys(icons) as (keyof typeof icons)[];
 
 export default function SectionNavigation({
   label,
@@ -30,7 +17,7 @@ export default function SectionNavigation({
   const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const targets = ids.map((id) => document.getElementById(id));
+    const targets = items.map(({ id }) => document.getElementById(id));
     const navigation = nav.current;
     const mobile = window.matchMedia("(max-width: 720px)");
     let requested = "";
@@ -103,19 +90,19 @@ export default function SectionNavigation({
       window.removeEventListener("resize", update);
       window.removeEventListener("hashchange", followHash);
     };
-  }, []);
+  }, [items]);
 
   return (
     <nav ref={nav} className={styles.jump} aria-label={label}>
       <div className={layout.wrap}>
-        {ids.map((id) => (
+        {items.map(({ id, icon, label }) => (
           <a
             key={id}
             href={`#${id}`}
             aria-current={active === id ? "location" : undefined}
           >
-            <CardIcon name={icons[id]} />
-            {items[id]}
+            <CardIcon name={icon} />
+            {label}
           </a>
         ))}
       </div>

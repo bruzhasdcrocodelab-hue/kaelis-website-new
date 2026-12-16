@@ -17,6 +17,8 @@ import { tarotGuideCards } from "@/lib/tarotCards";
 import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
 import { ogImagePath, siteOrigin } from "@/lib/seo";
 
+export const revalidate = 3600;
+
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 function openGraphImageUrl(source: string) {
@@ -24,7 +26,9 @@ function openGraphImageUrl(source: string) {
   if (image.hostname === "cdn.sanity.io") {
     image.searchParams.set("w", "1200");
     image.searchParams.set("h", "630");
-    image.searchParams.set("fit", "crop");
+    image.searchParams.set("fit", "fill");
+    // Sanity needs an explicit transparent background to pad portrait artwork.
+    image.searchParams.set("bg", "00000000");
     image.searchParams.set("auto", "format");
   }
   return image.toString();
@@ -61,13 +65,20 @@ const resolveCard = cache(async (language: Locale, slug: string) => {
   const card = getCard(slug);
   if (!card) return null;
   const page = await getTarotCardPage(language, slug);
-  const name = page?.content.hero.h1 || card.name[language];
+  if (
+    !page?.content.hero?.h1 ||
+    !page.content.meaning?.upright ||
+    !page.content.meaning.reversed
+  )
+    return null;
+  const name = page.content.hero.h1;
   const path = `/tarot/cards/${slug}`;
   return {
     card,
     name,
     path,
-    hero: page?.content.hero,
+    hero: page.content.hero,
+    editorial: page.content,
     seo: page?.seo,
     title: page?.seo?.title || seoCopy[language].title(name),
     description: page?.seo?.description || seoCopy[language].description(name),
@@ -116,7 +127,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: image,
           width: 1200,
           height: 630,
-          alt: seo?.image?.alt ?? name,
+          alt: seo?.image?.alt ?? hero?.image?.alt ?? name,
         },
       ],
     },
@@ -149,7 +160,7 @@ export default async function TarotCardPage({ params }: Props) {
     { label: name },
   ];
   const url = new URL(canonical, siteOrigin).toString();
-  const content = getCardContent(language, name);
+  const content = getCardContent(language, name, data.editorial);
   return (
     <>
       <RouteAnalytics pathname={canonical} pageTitle={title} />
@@ -170,20 +181,22 @@ export default async function TarotCardPage({ params }: Props) {
           },
         }}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: content.faq.map((item) => ({
-            "@type": "Question",
-            name: faqTextToPlainText(item.question),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faqTextToPlainText(item.answer),
-            },
-          })),
-        }}
-      />
+      {content.complete && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: content.faq.map((item) => ({
+              "@type": "Question",
+              name: faqTextToPlainText(item.question),
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faqTextToPlainText(item.answer),
+              },
+            })),
+          }}
+        />
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -202,7 +215,12 @@ export default async function TarotCardPage({ params }: Props) {
       <TarotCardPageView
         dictionary={dictionary}
         locale={language}
-        card={{ ...card, image, name: { ...card.name, [language]: name } }}
+        card={{
+          ...card,
+          image,
+          alt: hero?.image?.alt,
+          name: { ...card.name, [language]: name },
+        }}
         breadcrumbs={breadcrumbs}
         previous={cards[index - 1]}
         next={cards[index + 1]}
