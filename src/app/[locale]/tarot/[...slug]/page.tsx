@@ -3,6 +3,7 @@ import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
 import RouteAnalytics from "@/components/RouteAnalytics";
 import CatalogProvider from "@/components/categories/CatalogProvider";
 import CategoryPageView from "@/components/categories-page/CategoryPageView";
+import ArticleSection from "@/components/article/ArticleSection/ArticleSection";
 import { dictionaries } from "@/lang";
 import { defaultSpreadSlug, resolveCatalogPath } from "@/lib/categories/catalog";
 import { loadPublicCategories, loadPublicSpreads } from "@/lib/categories/server";
@@ -91,6 +92,8 @@ export default async function Category({ params }: Props) {
       content={content}
       faqHeading={faqPageContent[language].heading}
       spreadCards={spreadCards}
-    />
+    >
+      <ArticleSection locale={language} pageId={content.id} />
+    </CategoryPageView>
   </CatalogProvider>;
 }

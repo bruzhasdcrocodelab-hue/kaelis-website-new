@@ -22,7 +22,7 @@
 .content h2 {
   margin-top: 48px;
   font-size: var(--text-3xl);
-  letter-spacing: var(--tracking-bona-3xl);
+  letter-spacing: var(--tracking-bona-2xl);
 }
 
 .content h3 {
@@ -61,9 +61,9 @@
 }
 
 .content a {
-  color: var(--color-black);
+  color: var(--color-pink);
   text-decoration: underline;
-  text-decoration-color: var(--color-gold);
+  text-decoration-color: var(--color-pink);
   text-underline-offset: 3px;
 }
 

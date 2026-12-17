@@ -140,6 +140,10 @@ const en = {
     eyebrow: "Legal Agreement",
   },
   articles: {
+    latest: "Latest articles",
+    recommended: "Further reading",
+    read: "Read article",
+    all: "All articles",
     title: "Articles",
     description: "Explore mystical practices and expand your knowledge with our expert materials",
     searchPlaceholder: "Search articles...",

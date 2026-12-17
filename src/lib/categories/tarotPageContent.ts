@@ -39,6 +39,7 @@ const imageProjection = `{
 }`;
 
 const tarotPageProjection = `{
+  "id": _id,
   hero,
   spreadsSection,
   learning,
@@ -91,6 +92,7 @@ function mapFaqItem(item: NonNullable<RawTarotPage["faq"]>[number]): TarotPageCo
 function mapTarotPage(page: RawTarotPage | null): TarotPageContent | null {
   if (!page?.hero?.h1 || !page.hero.shortDescription || !page.hero.description || !page.learning?.content?.length || !page.seo?.title || !page.seo.description) return null;
   return {
+    id: page.id,
     hero: page.hero,
     spreadsSection: page.spreadsSection,
     learning: page.learning,

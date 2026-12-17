@@ -3,6 +3,7 @@ import ReadingNavigationProvider from "@/components/reading/ReadingNavigationPro
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
 import HomeReading from "@/components/main-page/HomeReading/HomeReading";
+import ArticleSection from "@/components/article/ArticleSection/ArticleSection";
 import type { Dictionary, Locale } from "@/lang";
 import styles from "@/app/page.module.css";
 
@@ -18,7 +19,9 @@ export default function HomePageView({ locale, dictionary }: { locale: Locale; d
       <ReadingNavigationProvider dictionary={dictionary.readingConfirmation}>
         <div className={styles.content}>
           <Header dictionary={dictionary.header} locale={locale} />
-          <HomeReading locale={locale} dictionary={dictionary} />
+          <HomeReading locale={locale} dictionary={dictionary}>
+            <ArticleSection locale={locale} />
+          </HomeReading>
           <Footer dictionary={dictionary.footer} locale={locale} />
         </div>
       </ReadingNavigationProvider>
