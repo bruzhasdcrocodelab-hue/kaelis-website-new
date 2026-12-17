@@ -1,12 +1,8 @@
+import {cardText} from '../../objects/templates/tarotCardPageSections'
 import {MasterDetailIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {tarotDeck} from '../../../../../src/lib/tarotDeck'
-
-const languages = [
-  {title: 'English', value: 'en'},
-  {title: 'Русский', value: 'ru'},
-  {title: 'Українська', value: 'ua'},
-]
+import {documentLanguages} from '../../../documentLanguages'
 
 export default defineType({
   name: 'tarotCardPage',
@@ -22,7 +18,6 @@ export default defineType({
     {name: 'symbols', title: 'Symbols'},
     {name: 'combinations', title: 'Combinations'},
     {name: 'faq', title: 'FAQ'},
-    {name: 'action', title: 'Action'},
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
@@ -31,7 +26,7 @@ export default defineType({
       title: 'Language',
       type: 'string',
       group: 'identity',
-      options: {list: languages, layout: 'radio'},
+      options: {list: documentLanguages, layout: 'radio'},
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -40,17 +35,113 @@ export default defineType({
       type: 'string',
       group: 'identity',
       options: {list: tarotDeck.map((card) => ({title: card.name.en, value: card.slug}))},
-      validation: (Rule) => Rule.required().custom((value) => tarotDeck.some((card) => card.slug === value) || 'Select a card from the deck.'),
+      validation: (Rule) =>
+        Rule.required().custom(
+          (value) =>
+            tarotDeck.some((card) => card.slug === value) || 'Select a card from the deck.',
+        ),
     }),
-    defineField({name: 'hero', title: 'Hero', type: 'tarotCardHero', group: 'hero', validation: (Rule) => Rule.required()}),
-    defineField({name: 'meaning', title: 'Meaning', type: 'tarotCardMeaning', group: 'meaning', validation: (Rule) => Rule.required()}),
-    defineField({name: 'topics', title: 'Topics', type: 'tarotCardTopicsSection', group: 'topics', validation: (Rule) => Rule.required()}),
-    defineField({name: 'spreads', title: 'Spreads', type: 'tarotCardSpreadsSection', group: 'spreads', validation: (Rule) => Rule.required()}),
-    defineField({name: 'symbols', title: 'Symbols', type: 'tarotCardSymbolsSection', group: 'symbols', validation: (Rule) => Rule.required()}),
-    defineField({name: 'combinations', title: 'Combinations', type: 'tarotCardCombinationsSection', group: 'combinations', validation: (Rule) => Rule.required()}),
-    defineField({name: 'faq', title: 'FAQ', type: 'tarotCardFaqSection', group: 'faq', validation: (Rule) => Rule.required()}),
-    defineField({name: 'action', title: 'Action', type: 'tarotCardAction', group: 'action', validation: (Rule) => Rule.required()}),
-    defineField({name: 'seo', title: 'SEO', type: 'tarotPageSeo', group: 'seo', validation: (Rule) => Rule.required()}),
+    defineField({
+      name: 'hero',
+      type: 'tarotCardHero',
+      group: 'hero',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'meaning',
+      type: 'tarotCardMeaning',
+      group: 'meaning',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'yes',
+      title: 'Yes or no',
+      type: 'tarotCardAnswer',
+      group: 'meaning',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'day',
+      title: 'Card of the day',
+      type: 'tarotCardAnswer',
+      group: 'meaning',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'contexts',
+      title: 'Topics in page order',
+      type: 'array',
+      group: 'topics',
+      of: [{type: 'tarotCardTopic'}],
+      validation: (r) =>
+        r
+          .required()
+          .length(2)
+          .custom((values) => {
+            const anchors = values?.map((item) => (item as {anchor?: string}).anchor)
+            return new Set(anchors).size === 2 || 'Choose two different topics.'
+          }),
+    }),
+    defineField({
+      name: 'related',
+      type: 'tarotCardLink',
+      // Older published pages still use this field.
+      hidden: true,
+      readOnly: true,
+    }),
+    defineField({
+      name: 'example',
+      type: 'tarotCardReading',
+      group: 'spreads',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'symbols',
+      type: 'tarotCardSymbols',
+      group: 'symbols',
+      validation: (r) => r.required(),
+    }),
+    cardText('person', 900, 12, 'symbols'),
+    cardText('advice', 900, 12, 'symbols'),
+    defineField({
+      name: 'pairs',
+      type: 'array',
+      group: 'combinations',
+      of: [{type: 'tarotCardPair'}],
+      validation: (r) =>
+        r
+          .required()
+          .min(2)
+          .max(8)
+          .custom((values) => {
+            const slugs = values?.map((item) => (item as {slug?: string}).slug)
+            return new Set(slugs).size === slugs?.length || 'Choose distinct cards.'
+          }),
+    }),
+    defineField({
+      name: 'faq',
+      type: 'array',
+      group: 'faq',
+      of: [{type: 'tarotCardQuestion'}],
+      validation: (r) => r.required().min(2).max(10).unique(),
+    }),
+    defineField({
+      name: 'seo',
+      title: 'SEO',
+      type: 'tarotPageSeo',
+      group: 'seo',
+      validation: (r) =>
+        r.required().custom((value) => {
+          const seo = value as {title?: string; description?: string}
+          return (
+            (!!seo?.title &&
+              seo.title.length <= 60 &&
+              !!seo.description &&
+              seo.description.length <= 160) ||
+            'Provide title (up to 60 characters) and description (up to 160).'
+          )
+        }),
+    }),
   ],
   preview: {
     select: {cardSlug: 'cardSlug', language: 'language', title: 'hero.h1'},

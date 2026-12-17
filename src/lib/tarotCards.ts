@@ -9,6 +9,7 @@ export const isLocalTarotCardImage = (src: string) =>
 export interface TarotGuideCard {
   slug: string;
   image: string;
+  alt?: string;
   name: Record<Locale, string>;
   section: TarotCardSection;
   keywords: string[];

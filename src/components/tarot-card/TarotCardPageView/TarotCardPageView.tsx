@@ -1,120 +1,81 @@
+import Header from "@/components/global/Header/Header";
 import Footer from "@/components/global/Footer/Footer";
-import type { Dictionary, Locale } from "@/lang";
-import type { TarotGuideCard } from "@/lib/tarotCards";
+import FaqSection from "@/components/faq/FaqSection";
 import { cardPageCopy } from "@/lib/tarotCardPage";
-import { getDefaultTarotCardPageContent } from "../tarotCardPageDefaults";
-import type { TarotCardEditorialContent, TarotDeckInfo } from "@/lib/tarotCardPages";
-import styles from "./TarotCardPageView.module.css";
+import type { CardPageProps } from "../TarotCardPageTypes";
+import { ArtworkProvider } from "../CardArtwork/CardArtwork";
 import HeroSection from "../HeroSection";
+import CardIcon from "../CardIcon";
+import SectionNavigation from "./SectionNavigation";
 import { CardMeaningSection } from "../MeaningSection";
 import { CardTopicsSection } from "../TopicsSection";
+import { CardCombinationsSection } from "../CombinationsSection";
 import { CardSpreadsSection } from "../SpreadsSection";
 import { CardSymbolsSection } from "../SymbolsSection";
-import { CardCombinationsSection } from "../CombinationsSection";
-import { CardFaqSection } from "../FaqSection";
 import { CardActionSection } from "../ActionSection";
+import styles from "./TarotCardPageView.module.css";
 
-export default function TarotCardPageView({
-  dictionary,
-  locale,
-  card,
-  previous,
-  next,
-  cards = [],
-  pageContent,
-  deckInfo,
-}: {
-  dictionary: Dictionary;
-  locale: Locale;
-  card: TarotGuideCard;
-  previous?: TarotGuideCard;
-  next?: TarotGuideCard;
-  cards?: TarotGuideCard[];
-  pageContent?: TarotCardEditorialContent;
-  deckInfo?: TarotDeckInfo;
-}) {
+export default function TarotCardPageView(props: CardPageProps) {
+  const { dictionary, locale, card, content, cards, previous, next } = props;
   const t = cardPageCopy(locale);
-  const d = pageContent ?? getDefaultTarotCardPageContent(locale, card);
-  const name = d.hero.h1 || card.name[locale];
-  const major = card.section === "major";
-  const sectionName = deckInfo?.categories[card.section] || (major
-    ? locale === "ru" ? "Старшие арканы" : locale === "uk" ? "Старші аркани" : "Major Arcana"
-    : card.section);
-  const legacyViewData = {
-    ...d,
-    roman: d.hero.roman,
-    deck: deckInfo?.deckName ?? (locale === "ru" ? "Колода Райдера — Уэйта — Смит" : locale === "uk" ? "Колода Райдера — Вейта — Сміт" : "Rider–Waite–Smith deck"),
-    sections: [d.topics.heading, d.spreads.heading, d.symbols.heading, d.combinations.heading],
-    topics: d.topics.items.map((item) => item.title),
-    topicText: d.topics.items.map((item) => item.uprightText),
-    topicCards: d.topics.items,
-    topicsHeading: d.topics.heading,
-    spreadIntro: d.spreads.description,
-    tripletQuestion: d.spreads.cards[0]?.question ?? "",
-    celticQuestion: d.spreads.cards[1]?.question ?? "",
-    positionText: d.spreads.cards.flatMap((spread) => spread.positions.map((position) => position.text)),
-    positions: d.spreads.cards.flatMap((spread) => spread.positions.map((position) => position.title)),
-    readingLinks: d.spreads.relatedLinks?.map((link) => link.label) ?? [],
-    readingLinkItems: d.spreads.relatedLinks ?? [],
-    symbols: d.symbols.items.map((item) => item.title),
-    symbolText: d.symbols.items.map((item) => item.text),
-    symbolNote: d.symbols.note,
-    symbolDescription: d.symbols.description,
-    symbolItems: d.symbols.items,
-    symbolsHeading: d.symbols.heading,
-    symbolsDescription: d.symbols.description,
-    comboNames: d.combinations.items.map((item) => item.title),
-    comboText: d.combinations.items.map((item) => item.text),
-    combinationIntro: d.combinations.description,
-    combinationsHeading: d.combinations.heading,
-    combinationItems: d.combinations.items,
-    faqHeading: d.faq.heading,
-    ctaTitle: d.action.heading,
-    ctaBody: d.action.description,
-    actionLink: d.action.link,
-    example: d.spreads.example,
-    spreadCards: d.spreads.cards,
+  const section = { card, locale, content };
+  const labels = {
+    zoom: t.enlarge,
+    close: t.close,
+    flip: content.hero.flip,
+    reversed: t.reversed,
   };
-  const faqItems = d.faq.items.map((item) => ({
-    _key: item._key,
-    question: item.question,
-    answer: item.answer,
-  }));
-  const sectionProps = {
-    locale,
-    card,
-    previous,
-    next,
-    cards,
-    d: legacyViewData,
-    t,
-    name,
-    title: name,
-    isHermit: card.slug === "the-hermit",
-    faqItems,
-    positionLabels: legacyViewData.positions,
-  };
-
   return (
     <div className={styles.page}>
-      <a className={styles.skip} href="#content">
-        {locale === "ru" ? "Перейти к содержанию" : locale === "uk" ? "Перейти до змісту" : "Skip to content"}
+      <a className={styles.skip} href="#main">
+        {content.skip}
       </a>
-      <div className={styles.shell}>
-        <HeroSection dictionary={dictionary} locale={locale} card={card} d={legacyViewData} t={t} name={name} sectionName={sectionName} major={major} deckName={legacyViewData.deck} />
-        <main id="content" className={styles.content}>
-          <article className={`${styles.wrap} ${styles.sections}`}>
-            <CardMeaningSection {...sectionProps} />
-            <CardTopicsSection {...sectionProps} />
-            <CardSpreadsSection {...sectionProps} />
-            <CardSymbolsSection {...sectionProps} />
-            <CardCombinationsSection {...sectionProps} />
-            <CardFaqSection {...sectionProps} />
-            <CardActionSection {...sectionProps} />
+      <ArtworkProvider
+        key={card.slug}
+        src={card.image}
+        name={card.alt || card.name[locale]}
+        labels={labels}
+      >
+        <div className={styles.sky}>
+          <Header dictionary={dictionary.header} locale={locale} />
+          <HeroSection {...props} />
+        </div>
+        <main id="main">
+          {content.complete && (
+            <SectionNavigation label={content.navigation} items={content.nav} />
+          )}
+          <article aria-label={content.meaning}>
+            <CardMeaningSection {...section} />
+            {content.complete && (
+              <>
+                <CardTopicsSection content={content} />
+                <CardCombinationsSection {...section} cards={cards} />
+                <CardSpreadsSection {...section} cards={cards} />
+                <CardSymbolsSection content={content} />
+                <div className={styles.light} id="faq">
+                  <div className={styles.block}>
+                    <div className={styles.orn}>
+                      <CardIcon name="star" filled />
+                    </div>
+                    <FaqSection
+                      className={styles.faq}
+                      heading={t.faq}
+                      items={content.faq}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
+            <CardActionSection
+              locale={locale}
+              previous={previous}
+              next={next}
+              pager={content.pager}
+            />
           </article>
-          <Footer dictionary={dictionary.footer} locale={locale} />
         </main>
-      </div>
+      </ArtworkProvider>
+      <Footer dictionary={dictionary.footer} locale={locale} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import {MasterDetailIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
+import {tarotDocumentLanguages} from '../../../documentLanguages'
 
 export default defineType({
   name: 'tarotDeckInfo',
@@ -11,11 +12,10 @@ export default defineType({
       name: 'language',
       title: 'Language',
       type: 'string',
-      options: {list: [
-        {title: 'English', value: 'en'},
-        {title: 'Русский', value: 'ru'},
-        {title: 'Українська', value: 'ua'},
-      ], layout: 'radio'},
+      options: {
+        list: tarotDocumentLanguages,
+        layout: 'radio',
+      },
       validation: (Rule) => Rule.required(),
     }),
     defineField({name: 'deckName', title: 'Deck name', type: 'string', validation: (Rule) => Rule.required()}),

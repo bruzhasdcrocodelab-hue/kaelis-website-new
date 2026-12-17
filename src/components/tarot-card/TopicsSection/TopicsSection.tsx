@@ -1,32 +1,64 @@
+import CardText from "../CardText";
+import { Fragment } from "react";
+import MainButton from "@/components/global/MainButton/MainButton";
 import Link from "@/components/reading/ReadingLink";
-import type { CSSProperties } from "react";
-import ArrowIcon from "../TarotArrowIcon";
-import type { TarotCardSectionProps } from "../TarotCardPageTypes";
+import CardIcon from "../CardIcon";
+import type { CardContent } from "../content";
+import layout from "../TarotCardPageView/TarotCardPageView.module.css";
 import styles from "./TopicsSection.module.css";
 
-export function CardTopicsSection({ locale, d, t, title, isHermit }: TarotCardSectionProps) {
-  const topicCards = d.topicCards as Array<{title: string; iconPath?: string; uprightText?: string; reversedText?: string; link?: {label: string; href: string}}> | undefined;
-  const topics: Array<{title: string; iconPath?: string; uprightText?: string; reversedText?: string; link?: {label: string; href: string}}> = topicCards?.length ? topicCards : (d.topics as string[]).map((topic: string, index: number) => ({title: topic, uprightText: d.topicText[index], reversedText: t.reversedText}));
-  const iconPaths = ["/icons/spreads/love/between-us.svg", "/icons/spreads/work/career.svg", "/icons/spreads/money/purchase.svg", "/icons/spreads/family/my-family.svg"];
-  const links = ["/tarot/love/between-us", "/tarot/work/career", "/tarot/money/purchase", "/tarot/family/my-family"];
-  return (
-    <section id="topics" className={styles.section}>
-      <div className={styles.sectionHead}><div><h2>{topicCards?.length ? d.topicsHeading : (isHermit ? d.sections[0] : title)}</h2></div></div>
-      <div className={styles.topics}>
-        {topics.map((topic, index) => (
-          <section className={`${styles.panel} ${styles.topic}`} key={topic.title}>
-            <h3 className={styles.topicTitle}>
-              <span className={styles.icon} aria-hidden><span className={styles.iconGlyph} style={{"--spread-icon": `url("${topic.iconPath || iconPaths[index] || ""}")`} as CSSProperties} /></span>
-              <span>{topic.title}</span>
-            </h3>
-            <p><strong>{t.upright}.</strong> {topic.uprightText}</p>
-            <p><strong>{t.reversed}.</strong> {topic.reversedText}</p>
-            <Link className={styles.textLink} href={topic.link?.href || links[index] || "/tarot"}>
-              {topic.link?.label || (locale === "ru" ? "Подходящий расклад" : locale === "uk" ? "Відповідний розклад" : "Explore a related spread")} <ArrowIcon className={styles.diagonalArrow} />
-            </Link>
-          </section>
-        ))}
-      </div>
-    </section>
-  );
+export function CardTopicsSection({
+  content,
+}: {
+  content: Pick<CardContent, "contexts" | "related">;
+}) {
+  return content.contexts.map((topic, index) => {
+    const second = index === 1;
+    const id = topic.anchor;
+    return (
+      <section
+        id={id}
+        key={id}
+        className={`${layout.block} ${layout.split} ${index > 0 ? layout.rule : ""}`}
+      >
+        <div>
+          <div className={layout.eyebrow}>
+            <CardIcon name={topic.icon} />
+            <CardText value={topic.label} />
+          </div>
+          <h2>{topic.heading}</h2>
+          <p className={styles.story}>
+            <CardText value={topic.question} />
+          </p>
+          <MainButton variant="gradient" href={topic.href}>
+            {topic.action}
+          </MainButton>
+        </div>
+        <div className={styles.lines}>
+          {topic.sections.map((item) => (
+            <Fragment key={item.title}>
+              <h3>{item.title}</h3>
+              {(typeof item.text === "string" ? [item.text] : item.text).map(
+                (paragraph, index) => (
+                  <p
+                    key={typeof paragraph === "string" ? index : paragraph._key ?? index}
+                  >
+                    <CardText
+                      value={typeof paragraph === "string" ? paragraph : [paragraph]}
+                    />
+                  </p>
+                ),
+              )}
+            </Fragment>
+          ))}
+          {second && content.related && (
+            <p>
+              <CardText value={content.related.text} />{" "}
+              <Link href={content.related.href}>{content.related.label}</Link>
+            </p>
+          )}
+        </div>
+      </section>
+    );
+  });
 }

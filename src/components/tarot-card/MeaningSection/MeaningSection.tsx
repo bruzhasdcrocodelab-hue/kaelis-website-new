@@ -1,112 +1,75 @@
-import ArrowIcon from "../TarotArrowIcon";
-import type { TarotCardSectionProps } from "../TarotCardPageTypes";
+import { Fragment } from "react";
+import { keywordText } from "@/lib/tarotCardText";
+import CardText from "../CardText";
+import { cardPageCopy } from "@/lib/tarotCardPage";
+import CardIcon from "../CardIcon";
+import CardImage from "../CardImage";
+import type { SectionProps } from "../TarotCardPageTypes";
+import layout from "../TarotCardPageView/TarotCardPageView.module.css";
 import styles from "./MeaningSection.module.css";
 
-export function CardMeaningSection(props: TarotCardSectionProps) {
-  const { locale, card, d, t, name, isHermit } = props;
+export function CardMeaningSection({ locale, card, content }: SectionProps) {
+  const t = cardPageCopy(locale);
   return (
-    <section
-      id="meaning"
-      className={styles.section}
-      aria-labelledby="meaning-title"
-    >
-      <div className={styles.sectionHead}>
-        <div>
-          <h2 id="meaning-title">
-            {d.meaning?.heading || d.meaningHeading || (isHermit
-              ? locale === "ru"
-                ? "Значение Отшельника"
-                : locale === "uk"
-                  ? "Значення Самітника"
-                  : "The Hermit meaning"
-              : locale === "ru"
-                ? `Значение карты «${name}»`
-                : locale === "uk"
-                  ? `Значення карти «${name}»`
-                  : `${name} Tarot meaning`)}
-          </h2>
-          <p>
-            {d.meaning?.introduction || (isHermit
-              ? locale === "ru"
-                ? "Посмотрите, помогает ли вам уединение разобраться в ситуации или уже мешает сделать следующий шаг."
-                : locale === "uk"
-                  ? "Подумайте, чи допомагає усамітнення зрозуміти ситуацію, чи вже заважає зробити наступний крок."
-                  : "Consider whether solitude is helping you understand the situation or keeping you from taking the next step."
-                  : t.readingText)}
-          </p>
+    <>
+      <section id="meaning" className={layout.block}>
+        <div className={layout.orn}>
+          <CardIcon name="star" filled />
         </div>
-      </div>
-      <div className={styles.meanings}>
-        <section id="upright" className={`${styles.panel} ${styles.meaning}`}>
-          <h3>
-            <span className={styles.meaningIcon} aria-hidden="true">
-              <ArrowIcon className={styles.upArrow} />
-            </span>
-            {t.upright}
-          </h3>
-          <ul className={styles.keywords}>
-            {(d.meaning?.upright?.keywords?.length ? d.meaning.upright.keywords : card.meanings[locale].upright.split(", ")).map((keyword: string) => <li key={keyword}>{keyword}</li>)}
-            {!d.meaning?.upright?.keywords?.length && <li>
-              {locale === "ru"
-                ? "Самостоятельный поиск"
-                : locale === "uk"
-                  ? "Самостійний пошук"
-                  : "Independent search"}
-            </li>}
-          </ul>
-          <p>{d.meaning?.upright?.text || t.uprightText}</p>
-          <p className={styles.prompt}>
-            <strong>
-              {locale === "ru"
-                ? "Спросите себя."
-                : locale === "uk"
-                  ? "Запитайте себе."
-                  : "Ask yourself."}
-            </strong>{" "}
-            {d.meaning?.upright?.selfPrompt || (locale === "ru"
-              ? "Что я увижу яснее, если на время отложу чужие мнения?"
-              : locale === "uk"
-                ? "Що я побачу ясніше, якщо на певний час відкладу чужі думки?"
-                : "What might become clearer if I set other people's opinions aside for a while?")}
-          </p>
-        </section>
-        <section
-          id="reversed"
-          className={`${styles.panel} ${styles.meaning} ${styles.reversed}`}
-        >
-          <h3>
-            <span className={styles.meaningIcon} aria-hidden="true">
-              <ArrowIcon className={styles.downArrow} />
-            </span>
-            {t.reversed}
-          </h3>
-          <ul className={styles.keywords}>
-            {(d.meaning?.reversed?.keywords?.length ? d.meaning.reversed.keywords : card.meanings[locale].reversed.split(", ")).map((keyword: string) => <li key={keyword}>{keyword}</li>)}
-            {!d.meaning?.reversed?.keywords?.length && <li>
-              {locale === "ru"
-                ? "Возвращение к общению"
-                : locale === "uk"
-                  ? "Повернення до спілкування"
-                  : "Reconnect with others"}
-            </li>}
-          </ul>
-          <p>{d.meaning?.reversed?.text || t.reversedText}</p>
-          <p className={styles.prompt}>
-            <strong>
-              {locale === "ru"
-                ? "Спросите себя."
-                : locale === "uk"
-                  ? "Запитайте себе."
-                  : "Ask yourself."}
-            </strong>{" "}
-            {d.meaning?.reversed?.selfPrompt || (locale === "ru"
-              ? "Какой вопрос я уже могу задать вслух и кому?"
-              : locale === "uk"
-                ? "Яке запитання я вже можу поставити вголос і кому?"
-                : "What question could I ask aloud, and who could I ask?")}
-          </p>
-        </section>
-      </div>
-    </section>
+        <h2 className={layout.center}>{content.meaning}</h2>
+        <div className={styles.halves}>
+          {(["upright", "reversed"] as const).map((position) => (
+            <div key={position} id={position}>
+              <div className={styles.mini}>
+                <CardImage
+                  src={card.image}
+                  alt={`${card.name[locale]} — ${t[position]}`}
+                />
+                <div>
+                  <h3>{t[position]}</h3>
+                  <span>
+                    {content[position].keywords.map((keyword, index) => (
+                      <Fragment key={index}>
+                        {index > 0 && ", "}
+                        <CardText value={keywordText(keyword)} />
+                      </Fragment>
+                    ))}
+                  </span>
+                </div>
+              </div>
+              <p>
+                <CardText value={content[position].text} />
+              </p>
+              <p>
+                <CardText value={content[position].example} />
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+      {content.complete && (
+        <div className={layout.light}>
+          <section className={`${layout.block} ${layout.twin}`}>
+            {(["yes", "day"] as const).map((id) => (
+              <div key={id} id={id}>
+                <div className={styles.themed}>
+                  <CardIcon name={id === "yes" ? "yes" : "sun"} />
+                  <h2>{content[id].heading}</h2>
+                </div>
+                <p>
+                  <strong>
+                    <CardText value={content[id].answer} />
+                  </strong>{" "}
+                  <CardText value={content[id].text} />
+                </p>
+                <p>
+                  <CardText value={content[id].note} />
+                </p>
+              </div>
+            ))}
+          </section>
+        </div>
+      )}
+    </>
   );
 }

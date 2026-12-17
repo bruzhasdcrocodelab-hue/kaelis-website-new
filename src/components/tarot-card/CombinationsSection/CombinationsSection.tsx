@@ -1,15 +1,63 @@
-import type { TarotCardSectionProps } from "../TarotCardPageTypes";
+import CardText from "../CardText";
+import Link from "@/components/reading/ReadingLink";
+import type { TarotGuideCard } from "@/lib/tarotCards";
+import CardIcon from "../CardIcon";
+import CardImage from "../CardImage";
+import type { SectionProps } from "../TarotCardPageTypes";
+import PairSelector from "./PairSelector";
+import layout from "../TarotCardPageView/TarotCardPageView.module.css";
 import styles from "./CombinationsSection.module.css";
 
-export function CardCombinationsSection({ locale, d }: TarotCardSectionProps) {
-  const items = d.combinationItems as Array<{title: string; text: string}> | undefined;
+export function CardCombinationsSection({
+  locale,
+  card,
+  cards,
+  content,
+}: SectionProps & { cards: TarotGuideCard[] }) {
+  const pairs = content.pairs;
+  const items = pairs.items.flatMap((item) => {
+    const other = cards.find((entry) => entry.slug === item.slug);
+    if (!other) return [];
+    const name = other.name[locale];
+    return [
+      {
+        id: `pair-${item.slug}`,
+        name,
+        body: (
+          <>
+            <div className={styles.duo}>
+              <CardImage src={card.image} alt={card.name[locale]} />
+              <CardImage src={other.image} alt={name} />
+            </div>
+            <div>
+              <h3>
+                {card.name[locale]} {pairs.and} {name}
+              </h3>
+              <p className={styles.question}>
+                <CardText value={item.question} />
+              </p>
+              <p>
+                <CardText value={item.text} />
+              </p>
+              <Link className={layout.link} href={`/tarot/cards/${other.slug}`}>
+                {pairs.link(name)}
+              </Link>
+            </div>
+          </>
+        ),
+      },
+    ];
+  });
   return (
-    <section id="combinations" className={styles.section}>
-      <div className={styles.sectionHead}><div>
-        <h2>{items?.length ? d.combinationsHeading : d.sections[3]}</h2>
-        <p>{items?.length ? d.combinationIntro : locale === "ru" ? "Три примера для карт в прямом положении. Начните с вопроса и роли каждой карты в раскладе." : locale === "uk" ? "Три приклади для карт у прямому положенні. Почніть із запитання та ролі кожної карти в розкладі." : "Three examples with upright cards. Start with your question and each card's role in the spread."}</p>
-      </div></div>
-      <div className={styles.comboList}>{items?.length ? items.map((item) => <section className={styles.combo} key={item.title}><h3>{item.title}</h3><p>{item.text}</p></section>) : d.comboNames.map((label: string, index: number) => <section className={styles.combo} key={label}><h3>{label}</h3><p>{d.comboText[index]}</p></section>)}</div>
+    <section id="pairs" className={layout.light}>
+      <div className={layout.block}>
+        <div className={layout.orn}>
+          <CardIcon name="star" filled />
+        </div>
+        <h2 className={layout.center}>{pairs.heading}</h2>
+        <p className={layout.center}>{pairs.intro}</p>
+        <PairSelector items={items} label={pairs.label} />
+      </div>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import {MasterDetailIcon} from '@sanity/icons'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {tarotDocumentLanguages} from '../../../documentLanguages'
 
 const slugRule = (label: string) => (value: string | undefined) => {
   if (!value) return `${label} is required.`
@@ -21,11 +22,7 @@ export default defineType({
       title: 'Language',
       type: 'string',
       options: {
-        list: [
-          {title: 'English', value: 'en'},
-          {title: 'Русский', value: 'ru'},
-          {title: 'Українська', value: 'ua'},
-        ],
+        list: tarotDocumentLanguages,
         layout: 'radio',
       },
       validation: (Rule) => Rule.required(),

@@ -1,81 +1,154 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import Image from "next/image";
-import { isLocalTarotCardImage } from "@/lib/tarotCards";
+import {
+  createContext,
+  useContext,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import CardIcon from "../CardIcon";
+import CardImage from "../CardImage";
 import styles from "./CardArtwork.module.css";
 
-export default function CardArtwork({
-  src,
-  alt,
-  label,
-  closeLabel,
-}: {
+type Artwork = {
   src: string;
-  alt: string;
-  label: string;
-  closeLabel: string;
-}) {
-  const [open, setOpen] = useState(false);
+  name: string;
+  labels: { zoom: string; close: string; flip: string; reversed: string };
+};
 
-  useEffect(() => {
-    if (!open) return;
+const ArtworkContext = createContext<
+  | (Artwork & {
+      turned: boolean;
+      flip: () => void;
+      zoom: (reset?: boolean) => void;
+    })
+  | null
+>(null);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
+function useArtwork() {
+  const value = useContext(ArtworkContext);
+  if (!value) throw new Error("Missing ArtworkProvider");
+  return value;
+}
 
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
+function FlipButton() {
+  const { labels, turned, flip } = useArtwork();
   return (
-    <>
-      <button
-        className={styles.cardImageButton}
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={label}
+    <button
+      type="button"
+      className={styles.round}
+      aria-label={labels.flip}
+      title={labels.flip}
+      aria-pressed={turned}
+      onClick={flip}
+    >
+      <CardIcon name="rotate" />
+    </button>
+  );
+}
+
+function FullCard({ preload = false }: { preload?: boolean }) {
+  const { src, name, turned, labels } = useArtwork();
+  return (
+    <CardImage
+      src={src}
+      alt={turned ? `${name} — ${labels.reversed}` : name}
+      preload={preload}
+    />
+  );
+}
+
+export function ArtworkProvider({
+  children,
+  ...artwork
+}: Artwork & { children: ReactNode }) {
+  const [turned, setTurned] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  function zoom(reset = false) {
+    if (reset) setTurned(false);
+    dialog.current?.showModal();
+  }
+  return (
+    <ArtworkContext.Provider
+      value={{
+        ...artwork,
+        turned,
+        zoom,
+        flip: () => setTurned((value) => !value),
+      }}
+    >
+      {children}
+      <dialog
+        ref={dialog}
+        className={styles.dialog}
+        data-turned={turned || undefined}
+        aria-label={artwork.name}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
       >
-        <Image src={src} alt={alt} width={480} height={800} priority unoptimized={isLocalTarotCardImage(src)} />
-        <span>{label}</span>
-      </button>
-      {open &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            className={styles.imageModal}
-            role="dialog"
-            aria-modal="true"
-            aria-label={alt}
-            onClick={() => setOpen(false)}
+        <FullCard />
+        <div>
+          <FlipButton />
+          <button
+            type="button"
+            className={styles.round}
+            aria-label={artwork.labels.close}
+            autoFocus
+            onClick={() => dialog.current?.close()}
           >
-            <button
-              type="button"
-              className={styles.imageModalClose}
-              onClick={() => setOpen(false)}
-              aria-label={closeLabel}
-            >
-              ×
-            </button>
-            <Image
-              className={styles.modalImage}
-              src={src}
-              alt={alt}
-              width={900}
-              height={1500}
-              unoptimized={isLocalTarotCardImage(src)}
-              onClick={(event) => event.stopPropagation()}
-            />
-          </div>,
-          document.body,
-        )}
-    </>
+            <CardIcon name="close" />
+          </button>
+        </div>
+      </dialog>
+    </ArtworkContext.Provider>
+  );
+}
+
+export default function CardArtwork({ caption }: { caption: string }) {
+  const { zoom, labels, turned } = useArtwork();
+  return (
+    <figure className={styles.stage}>
+      <div className={styles.cardBox}>
+        <button
+          className={styles.bigcard}
+          type="button"
+          data-turned={turned || undefined}
+          aria-label={labels.zoom}
+          onClick={() => zoom()}
+        >
+          <FullCard preload />
+        </button>
+        <div className={styles.control}>
+          <button
+            type="button"
+            className={styles.round}
+            aria-label={labels.zoom}
+            title={labels.zoom}
+            onClick={() => zoom()}
+          >
+            <CardIcon name="zoom" />
+          </button>
+          <FlipButton />
+        </div>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+export function CardDetail({ positionY }: { positionY?: number }) {
+  const { src, zoom, labels } = useArtwork();
+  return (
+    <button
+      className={styles.crop}
+      type="button"
+      aria-label={labels.zoom}
+      onClick={() => zoom(true)}
+    >
+      <CardImage src={src} positionY={positionY} />
+      <CardIcon name="zoom" />
+    </button>
   );
 }
