@@ -175,7 +175,7 @@
 .tag:hover,
 .tagActive:hover,
 .empty button:hover {
-  border-color: #C88EC6;
+  border-color: var(--color-pink);
 }
 
 .tagActive {

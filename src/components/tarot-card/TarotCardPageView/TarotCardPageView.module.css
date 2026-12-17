@@ -1,6 +1,6 @@
 .page {
   --line: #ded9e9;
-  --accent: #c88ec6;
+  --accent: var(--color-pink);
   --lavender: #efedf8;
   --column-gap: clamp(54px, 7vw, 104px);
   --section-space: 72px;

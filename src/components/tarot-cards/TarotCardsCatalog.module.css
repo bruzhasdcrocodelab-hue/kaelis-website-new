@@ -88,7 +88,7 @@
 }
 
 .filter:hover {
-  border-color: #C88EC6;
+  border-color: var(--color-pink);
 }
 
 .filterActive {
@@ -227,7 +227,7 @@
 }
 
 .meaning b {
-  color: #C88EC6;
+  color: var(--color-pink);
   font-weight: 700;
 }
 

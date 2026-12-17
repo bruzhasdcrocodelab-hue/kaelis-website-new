@@ -16,7 +16,7 @@
 
 .related {
   width: min(1176px, calc(100% - 64px));
-  margin: 64px 0 24px;
+  margin: 64px 0;
 }
 
 .heading {
@@ -32,23 +32,15 @@
   letter-spacing: var(--tracking-bona-2xl);
 }
 
-.all,
 .read {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  color: var(--color-neutral-900);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 400;
 }
 
-.all {
-  min-height: 44px;
-  padding: 0 15px 0 20px;
-  border: 1px solid var(--color-black-15);
-  border-radius: 999px;
-}
-
-.all::after,
 .read::after {
   content: "";
   width: 24px;
@@ -79,7 +71,6 @@
   box-shadow: var(--shadow-default);
 }
 
-.all:focus-visible,
 .link:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
@@ -103,15 +94,19 @@
   overflow-wrap: anywhere;
 }
 
-.body time {
-  color: var(--color-muted);
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  color: var(--color-black-50);
   font-size: var(--text-xs);
 }
 
 .body h3 {
+  color: var(--color-neutral-900);
   line-height: 1.12;
   letter-spacing: var(--tracking-bona-xl);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .body p {
@@ -119,7 +114,7 @@
   overflow: hidden;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
-  color: var(--color-muted);
+  color: var(--color-black-60);
   font-size: var(--text-sm);
   line-height: 1.5;
 }
@@ -129,12 +124,13 @@
   padding-top: 6px;
 }
 
-@media (hover: hover) {
-  .all:hover {
-    background: var(--gradient-pink);
-    border-color: transparent;
-  }
+.button{
+  border: 4px solid var(--color-white);
+  border-radius: 30px;
+  box-shadow: var(--shadow-medium);
+}
 
+@media (hover: hover) {
   .link:hover .read {
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -181,7 +177,7 @@
 
   .related {
     width: calc(100% - 40px);
-    margin: 40px 0 12px;
+    margin: 40px 0;
   }
 
   .latest,
@@ -193,12 +189,6 @@
     font-size: var(--text-3xl);
   }
 
-  .all {
-    gap: 2px;
-    padding: 0 8px 0 12px;
-    font-size: var(--text-xs);
-  }
-
   .grid {
     gap: 12px;
   }
@@ -207,17 +197,6 @@
 @media (max-width: 600px) {
   .heading {
     flex-wrap: nowrap;
-  }
-
-  .all {
-    flex-shrink: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .all:hover {
-    background: none;
-    text-decoration: underline;
   }
 
   .grid {
@@ -252,7 +231,7 @@
     display: none;
   }
 
-  .body time,
+  .meta,
   .read {
     font-size: var(--text-xxs);
   }

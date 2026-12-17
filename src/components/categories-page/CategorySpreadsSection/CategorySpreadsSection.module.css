@@ -220,12 +220,14 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 768px) {
   .section {
     width: calc(100% - 40px);
     padding: 40px 0;
   }
+}
 
+@media (max-width: 520px) {
   .head {
     text-align: center;
   }

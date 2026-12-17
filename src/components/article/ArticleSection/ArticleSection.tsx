@@ -1,4 +1,5 @@
 import SanityImage from "@/components/article/SanityImage";
+import MainButton from "@/components/global/MainButton";
 import ReadingLink from "@/components/reading/ReadingLink";
 import { dictionaries, htmlLang, type Locale } from "@/lang";
 import { getRecommendedArticles } from "@/lib/articles/content";
@@ -33,9 +34,16 @@ export default async function ArticleSection({ locale, pageId }: Props) {
         <h2 id="articles-heading" className="font-bona-4xl">
           {pageId ? labels.recommended : labels.latest}
         </h2>
-        <ReadingLink href="/articles" className={styles.all}>
-          {labels.all}
-        </ReadingLink>
+        <div className={styles.button}>
+          <MainButton
+            href="/articles"
+            variant="gradient"
+            size="small"
+            icon="/icons/right-arrow.svg"
+          >
+            {labels.all}
+          </MainButton>
+        </div>
       </div>
       <div className={styles.grid}>
         {articles.map((article) => (
@@ -54,7 +62,14 @@ export default async function ArticleSection({ locale, pageId }: Props) {
                 />
               )}
               <div className={styles.body}>
-                <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
+                <div className={styles.meta}>
+                  <time dateTime={article.date}>
+                    {dateFormat.format(new Date(article.date))}
+                  </time>
+                  {article.categories.length > 0 && (
+                    <span>{article.categories.map((category) => category.title).join(" · ")}</span>
+                  )}
+                </div>
                 <h3 id={`title-${article.id}`} className="font-bona-2xl">
                   {article.title}
                 </h3>

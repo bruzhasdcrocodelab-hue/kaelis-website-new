@@ -126,17 +126,23 @@ export const getArticles = fetchArticles;
 export async function getRecommendedArticles(locale: Locale, pageId?: string) {
   const language = locale === "uk" ? "ua" : locale;
   // Share one cached pool per language across all pages. Selection stays server-side.
-  const articles = await sanityClient.fetch<Array<RawPreview & { tarotPageIds?: string[] | null }>>(
-    `*[_type == "articlesItem" && language == $language && defined(date) && defined(slug.current)]
-      | order(date desc, _id asc) {
-        ${previewProjection},
-        "tarotPageIds": tarotPages[]._ref
-      }`,
+  const { articles, categories } = await sanityClient.fetch<{
+    articles: Array<RawPreview & { tarotPageIds?: string[] | null }>;
+    categories: RawCategory[];
+  }>(
+    `{
+      "articles": *[_type == "articlesItem" && language == $language && defined(date) && defined(slug.current)]
+        | order(date desc, _id asc) {
+          ${articleProjection},
+          "tarotPageIds": tarotPages[]._ref
+        },
+      "categories": *[_type == "blogCategory" && language == $language]{ _id, title }
+    }`,
     { language },
     { next: { revalidate: 3600 } },
   );
   const candidates = articles.flatMap((article) => {
-    const preview = mapPreview(article, []);
+    const preview = mapPreview(article, categories);
     if (!preview || !/^[a-z0-9][a-z0-9-]*$/.test(preview.slug) || !preview.slug.endsWith(`-${language}`)) return [];
     return [{ ...preview, tarotPageIds: article.tarotPageIds }];
   });
