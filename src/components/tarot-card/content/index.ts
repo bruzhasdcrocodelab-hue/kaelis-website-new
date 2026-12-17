@@ -49,7 +49,6 @@ export function getCardContent(
       page.day &&
       contexts.length === 2 &&
       contexts.every((t) => t.sections?.length) &&
-      page.related &&
       page.pairs?.length &&
       page.example?.cards?.length === 3 &&
       page.symbols?.items?.length &&

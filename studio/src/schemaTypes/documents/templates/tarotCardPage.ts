@@ -2,7 +2,7 @@ import {cardText} from '../../objects/templates/tarotCardPageSections'
 import {MasterDetailIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {tarotDeck} from '../../../../../src/lib/tarotDeck'
-import {tarotDocumentLanguages} from '../../../documentLanguages'
+import {documentLanguages} from '../../../documentLanguages'
 
 export default defineType({
   name: 'tarotCardPage',
@@ -26,7 +26,7 @@ export default defineType({
       title: 'Language',
       type: 'string',
       group: 'identity',
-      options: {list: tarotDocumentLanguages, layout: 'radio'},
+      options: {list: documentLanguages, layout: 'radio'},
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -84,10 +84,10 @@ export default defineType({
     }),
     defineField({
       name: 'related',
-      title: 'Related reading after the second topic',
       type: 'tarotCardLink',
-      group: 'topics',
-      validation: (r) => r.required(),
+      // Older published pages still use this field.
+      hidden: true,
+      readOnly: true,
     }),
     defineField({
       name: 'example',

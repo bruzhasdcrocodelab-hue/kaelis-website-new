@@ -225,7 +225,10 @@ export const tarotCardPageSectionTypes = [
       cardText('question', 250, 2),
       line('action', 80),
       path,
-      list('sections', 'tarotCardParagraph', 2, 5),
+      {
+        ...list('sections', 'tarotCardParagraph', 2, 5),
+        description: 'Press Enter in the section text to add a paragraph. Select text to add an internal link.',
+      },
     ],
   }),
   defineType({

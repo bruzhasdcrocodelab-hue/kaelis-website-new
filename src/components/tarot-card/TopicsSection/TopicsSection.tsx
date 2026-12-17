@@ -7,7 +7,11 @@ import type { CardContent } from "../content";
 import layout from "../TarotCardPageView/TarotCardPageView.module.css";
 import styles from "./TopicsSection.module.css";
 
-export function CardTopicsSection({ content }: { content: CardContent }) {
+export function CardTopicsSection({
+  content,
+}: {
+  content: Pick<CardContent, "contexts" | "related">;
+}) {
   return content.contexts.map((topic, index) => {
     const second = index === 1;
     const id = topic.anchor;
@@ -34,12 +38,20 @@ export function CardTopicsSection({ content }: { content: CardContent }) {
           {topic.sections.map((item) => (
             <Fragment key={item.title}>
               <h3>{item.title}</h3>
-              <p>
-                <CardText value={item.text} />
-              </p>
+              {(typeof item.text === "string" ? [item.text] : item.text).map(
+                (paragraph, index) => (
+                  <p
+                    key={typeof paragraph === "string" ? index : paragraph._key ?? index}
+                  >
+                    <CardText
+                      value={typeof paragraph === "string" ? paragraph : [paragraph]}
+                    />
+                  </p>
+                ),
+              )}
             </Fragment>
           ))}
-          {second && (
+          {second && content.related && (
             <p>
               <CardText value={content.related.text} />{" "}
               <Link href={content.related.href}>{content.related.label}</Link>

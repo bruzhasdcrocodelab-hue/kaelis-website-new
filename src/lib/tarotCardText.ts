@@ -1,4 +1,5 @@
 type CardBlock = {
+  _key?: string;
   children: { text: string; marks?: string[] }[];
   markDefs?: { _key: string; _type: string; href?: string }[];
 };

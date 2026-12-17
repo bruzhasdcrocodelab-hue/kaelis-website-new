@@ -51,7 +51,7 @@ export type TarotCardEditorialContent = {
   yes: Answer;
   day: Answer;
   contexts: Topic[];
-  related: { text: CardText; label: string; href: string };
+  related?: { text: CardText; label: string; href: string } | null;
   pairs: Array<{ slug: string; question: CardText; text: CardText }>;
   example: {
     heading: string;
