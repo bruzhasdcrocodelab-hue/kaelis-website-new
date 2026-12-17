@@ -1,0 +1,231 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  border: 10px solid var(--color-greyish-blue);
+  border-radius: var(--radius-page);
+  overflow: clip;
+  background: var(--color-greyish-blue);
+}
+
+.hero {
+  width: 100%;
+  padding-bottom: 132px;
+  background:
+    url("/images/backgrounds/pattern-article.svg") center top / 1440px auto no-repeat,
+    var(--gradient-terms-hero-bg);
+}
+
+.title {
+  margin-top: 24px;
+  background: var(--gradient-pink);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(56px, 6vw, 80px);
+  line-height: var(--leading-heading);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.main {
+  width: min(940px, 100%);
+  padding: 0 32px 64px;
+  margin-top: -80px;
+}
+
+.card {
+  padding: 32px;
+  border: 1px solid var(--color-black-7);
+  border-radius: var(--radius-panel-mobile);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.switcher {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 4px;
+  border-radius: var(--radius-panel);
+  background: var(--color-black-7);
+}
+
+.mode {
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: inherit;
+  color: var(--color-muted);
+  line-height: var(--leading-interface);
+  cursor: pointer;
+}
+
+.mode[aria-pressed="true"] {
+  color: var(--color-white);
+  background-image: var(--gradient-pink);
+}
+
+.mode:disabled {
+  cursor: default;
+}
+
+.mode:focus-visible,
+.input:focus-visible {
+  outline: 2px solid var(--color-muted);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .mode[aria-pressed="false"]:enabled:hover {
+    color: var(--color-heading);
+    background: var(--color-white-60);
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.heading {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--color-heading);
+  letter-spacing: var(--tracking-bona-2xl);
+  line-height: 1.1;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.list li::before {
+  content: "";
+  flex: 0 0 12px;
+  height: 14px;
+  background: var(--color-muted);
+  mask: url("/icons/filled-main-star.svg") center / contain no-repeat;
+  align-self: center;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--color-black-15);
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  margin: 20px 0 16px;
+  padding: 0 20px;
+  border: 1px solid var(--color-black-30);
+  border-radius: var(--radius-panel);
+  color: var(--color-black);
+  font-size: var(--text-base);
+}
+
+.input::placeholder {
+  color: var(--color-black-60);
+}
+
+.feedback {
+  margin-top: 12px;
+  color: var(--color-heading);
+  text-align: center;
+}
+
+.feedback:empty {
+  margin-top: 0;
+}
+
+.error {
+  color: #a52949;
+}
+
+@media (max-width: 880px) {
+  .columns {
+    gap: 20px;
+  }
+
+  .fields {
+    padding-left: 20px;
+  }
+
+  .heading {
+    font-size: var(--text-3xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    border: none;
+    border-radius: 0;
+  }
+
+  .hero {
+    padding-bottom: 80px;
+    background-size: 790px auto, cover;
+  }
+
+  .title {
+    margin-top: 12px;
+    font-size: clamp(40px, 11vw, 56px);
+    letter-spacing: var(--tracking-bona-2xl);
+  }
+
+  .main {
+    width: min(560px, 100%);
+    padding: 0 16px 32px;
+    margin-top: -48px;
+  }
+
+  .card {
+    padding: 20px 16px;
+    font-size: var(--text-sm);
+  }
+
+  .mode {
+    min-height: 44px;
+    padding: 4px 8px;
+    font-size: var(--text-sm);
+    text-wrap: balance;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+
+  .heading {
+    margin-bottom: 12px;
+  }
+
+  .list {
+    gap: 6px;
+  }
+
+  .fields {
+    padding: 16px 0 0;
+    border-top: 1px solid var(--color-black-15);
+    border-left: none;
+  }
+
+  .input {
+    margin: 16px 0 12px;
+  }
+}
