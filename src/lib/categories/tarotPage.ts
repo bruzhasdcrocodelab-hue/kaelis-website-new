@@ -27,6 +27,7 @@ export interface TarotPageExample {
 }
 
 export interface TarotPageContent {
+  id: string;
   hero: TarotPageHero;
   spreadsSection?: {
     heading?: string;

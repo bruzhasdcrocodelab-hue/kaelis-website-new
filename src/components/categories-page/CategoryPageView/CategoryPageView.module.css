@@ -154,6 +154,10 @@
   margin: 64px 0;
 }
 
+.faqWrap + section {
+  margin-top: 0;
+}
+
 @media (max-width: 768px) {
   .page {
     border: none;

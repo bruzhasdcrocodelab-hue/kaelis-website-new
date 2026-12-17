@@ -1,5 +1,6 @@
 import type { Locale } from "@/lang";
 import { sanityClient } from "./client";
+import { selectArticles } from "./recommendations";
 import type { ArticleCategory, ArticleDocument, ArticleImage, ArticlePreview, ArticleSlug } from "./types";
 
 const imageProjection = `{
@@ -14,15 +15,18 @@ const imageProjection = `{
   }
 }`;
 
-const articleProjection = `
+const previewProjection = `
   _id,
   title,
   "description": desc,
   "slug": slug.current,
   date,
-  _updatedAt,
-  "categoryIds": category[]._ref,
   "cover": coverImage ${imageProjection}`;
+
+const articleProjection = `
+  ${previewProjection},
+  _updatedAt,
+  "categoryIds": category[]._ref`;
 
 type RawImage = {
   alt?: string;
@@ -33,15 +37,18 @@ type RawImage = {
   };
 };
 
-type RawArticle = {
+type RawPreview = {
   _id: string;
   title: string;
   description?: string;
   slug?: string;
   date?: string;
-  _updatedAt: string;
   categoryIds?: string[];
   cover?: RawImage;
+};
+
+type RawArticle = RawPreview & {
+  _updatedAt: string;
   content?: ArticleDocument["content"];
   seo?: {
     title?: string;
@@ -82,7 +89,7 @@ function mapCategories(ids: string[] | undefined, categories: RawCategory[]): Ar
   });
 }
 
-function mapPreview(article: RawArticle, categories: RawCategory[]): ArticlePreview | null {
+function mapPreview(article: RawPreview, categories: RawCategory[]): ArticlePreview | null {
   if (!article.slug || !article.title || !article.date) return null;
   return {
     id: article._id,
@@ -115,6 +122,26 @@ async function fetchArticles(locale: Locale) {
 }
 
 export const getArticles = fetchArticles;
+
+export async function getRecommendedArticles(locale: Locale, pageId?: string) {
+  const language = locale === "uk" ? "ua" : locale;
+  // Share one cached pool per language across all pages. Selection stays server-side.
+  const articles = await sanityClient.fetch<Array<RawPreview & { tarotPageIds?: string[] | null }>>(
+    `*[_type == "articlesItem" && language == $language && defined(date) && defined(slug.current)]
+      | order(date desc, _id asc) {
+        ${previewProjection},
+        "tarotPageIds": tarotPages[]._ref
+      }`,
+    { language },
+    { next: { revalidate: 3600 } },
+  );
+  const candidates = articles.flatMap((article) => {
+    const preview = mapPreview(article, []);
+    if (!preview || !/^[a-z0-9][a-z0-9-]*$/.test(preview.slug) || !preview.slug.endsWith(`-${language}`)) return [];
+    return [{ ...preview, tarotPageIds: article.tarotPageIds }];
+  });
+  return selectArticles(candidates, pageId);
+}
 
 async function fetchArticle(locale: Locale, slug: string): Promise<ArticleDocument | null> {
   const sanityLocale = locale === "uk" ? "ua" : locale;

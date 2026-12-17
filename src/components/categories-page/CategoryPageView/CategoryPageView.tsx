@@ -24,6 +24,7 @@ import type { TarotPageContent } from "@/lib/categories/tarotPage";
 import styles from "./CategoryPageView.module.css";
 
 export interface CategoryPageViewProps {
+  children: React.ReactNode;
   dictionary: Dictionary;
   locale: Locale;
   path: string[];
@@ -50,6 +51,7 @@ export default function CategoryPageView(props: CategoryPageViewProps) {
 }
 
 function CategoryPageContent({
+  children,
   dictionary,
   locale,
   path,
@@ -178,6 +180,7 @@ function CategoryPageContent({
             <FaqSection heading={faqHeading} items={content.faq} responsiveVariant="category" />
           </div>
         )}
+        {!status && current && children}
         <Footer dictionary={dictionary.footer} locale={locale} />
       </div>
     </div>

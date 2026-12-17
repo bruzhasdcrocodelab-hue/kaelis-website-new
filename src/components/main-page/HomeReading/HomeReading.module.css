@@ -22,10 +22,6 @@
   width: 100%;
 }
 
-.promo .topBlock {
-  margin-top: 0;
-}
-
 @media (max-width: 768px) {
   .panels {
     display: grid;
@@ -55,4 +51,8 @@
     align-self: start;
   }
 
+  .promo[inert] {
+    max-height: 520px;
+    overflow: clip;
+  }
 }
