@@ -10,7 +10,10 @@ export function CardSymbolsSection({ content }: { content: CardContent }) {
   const symbols = content.symbols;
   return (
     <>
-      <section id="symbols" className={`${layout.block} ${layout.split}`}>
+      <section
+        id="symbols"
+        className={`${layout.block} ${layout.split} ${styles.section}`}
+      >
         <div>
           <div className={layout.eyebrow}>
             <CardIcon name="moon" />
@@ -38,7 +41,9 @@ export function CardSymbolsSection({ content }: { content: CardContent }) {
           </dl>
         </div>
       </section>
-      <section className={`${layout.block} ${layout.twin} ${layout.rule}`}>
+      <section
+        className={`${layout.block} ${layout.twin} ${layout.rule} ${styles.section}`}
+      >
         {[content.person, content.advice].map((item) => (
           <div key={item.heading}>
             <h2>{item.heading}</h2>
