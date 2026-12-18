@@ -62,12 +62,13 @@
   max-width: 510px;
   letter-spacing: -0.015em;
   text-wrap: balance;
+  color: var(--color-white-80);
 }
 .intro {
   max-width: 530px;
   font-size: 1.08rem;
   line-height: 1.66;
-  color: var(--color-white-80);
+  color: var(--color-white-75);
   margin: 19px 0 31px;
 }
 .actions,
@@ -102,7 +103,7 @@
   transform: rotate(180deg);
 }
 .actions svg {
-  color: var(--sky-gold);
+  color: var(--color-gold-light);
   font-size: 1.04rem;
 }
 @media (max-width: 1180px) {
@@ -179,15 +180,15 @@
     font-size: 1.3rem;
   }
   .title {
-    font-size: clamp(1.45rem, 170cqw / var(--word-length), 4.7rem);
+    font-size: clamp(25px, 170cqw / var(--word-length), 44px);
     margin-block: 4px 12px;
   }
   .lead {
-    font-size: clamp(1.47rem, 5vw, 1.88rem);
+    font-size: clamp(16px, 5vw, 23px);
     overflow-wrap: anywhere;
     line-height: 1.13;
     text-wrap: pretty;
-    min-height: clamp(110px, calc(50vw - 83px), 159px);
+    /* min-height: clamp(110px, calc(50vw - 83px), 159px); */
   }
   .intro {
     position: relative;

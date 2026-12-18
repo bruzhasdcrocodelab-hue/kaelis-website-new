@@ -7,8 +7,12 @@ import { connectReadingSocket, type AnswerEvent } from "./socket";
 import { readingMessages } from "./messages";
 import { useTarotStyle } from "@/components/TarotStyleProvider";
 import { resolveSpeakerId } from "./styleStore";
-import { clearReadingSession, completeLocaleSwitch, getReadingSession, hasReadingOwners, isReadingOwnerHandedOff, isLocaleSwitchPending, registerReadingOwner, resetReadingSession, setReadingSession, subscribeReadingSession, unregisterReadingOwner, updateReadingSession } from "./readingSession";
-import { CONSENT_KEY, readConsent } from "@/lib/consent";
+import {
+  clearReadingSession, completeLocaleSwitch, getReadingSession, hasReadingOwners,
+  isReadingOwnerHandedOff, isLocaleSwitchPending, registerReadingOwner, resetReadingSession,
+  setReadingSession, subscribeReadingSession, unregisterReadingOwner, updateReadingSession,
+  type ReadingSnapshot,
+} from "./readingSession";
 import { startReading, type OnVisible } from "@/lib/kaelis-ga4";
 
 type ActiveReading = {
@@ -21,6 +25,7 @@ type ActiveReading = {
 
 const activeReadings = new Map<string, ActiveReading>();
 const resultVisibility = new Map<string, { readingId: string; onVisible: OnVisible }>();
+let lastAttemptId = 0;
 
 export function useReading(locale: Locale, categoryId: string, spreadId: string, enabled = true, sessionKey = 0) {
   const key = `reading:${sessionKey}`;
@@ -34,10 +39,11 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
   const [error, setErrorState] = useState("");
   const [speakerError, setSpeakerErrorState] = useState(false);
   const [firstCycleComplete, setFirstCycleCompleteState] = useState(false);
+  const [attemptId, setAttemptId] = useState<number>();
   const [speakerAttempt, setSpeakerAttempt] = useState(0);
   const owner = useRef<string | null>(null);
   const text = readingMessages[locale];
-  const snapshot = useRef({ question, draftQuestion, reading, busy, error, speakerError, firstCycleComplete, speakers });
+  const snapshot = useRef<ReadingSnapshot>({ question, draftQuestion, reading, busy, error, speakerError, firstCycleComplete, speakers });
   const save = () => setReadingSession(key, snapshot.current);
   const setQuestion = (value: string) => {
     snapshot.current.question = value;
@@ -64,15 +70,17 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
     setReadingSession(key, snapshot.current);
     setSpeakerErrorState(value);
   }, [key]);
-  const setFirstCycleComplete = (value: boolean) => {
-    snapshot.current.firstCycleComplete = value;
-    save();
-    setFirstCycleCompleteState(value);
-  };
+  const completeFirstCycle = useCallback((completedAttemptId: number | undefined) => {
+    updateReadingSession(key, state => {
+      if (state.attemptId !== completedAttemptId || state.firstCycleComplete) return state;
+      return { ...state, firstCycleComplete: true };
+    });
+  }, [key]);
 
   useEffect(() => {
     const restored = getReadingSession(key);
     if (!restored) return;
+    lastAttemptId = Math.max(lastAttemptId, restored.attemptId ?? 0);
     let active = true;
     queueMicrotask(() => {
       if (!active) return;
@@ -84,6 +92,7 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       setErrorState(restored.error);
       setSpeakerErrorState(restored.speakerError);
       setFirstCycleCompleteState(restored.firstCycleComplete);
+      setAttemptId(restored.attemptId);
       setSpeakersState(restored.speakers ?? []);
     });
     return () => { active = false; };
@@ -126,6 +135,7 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
     setErrorState(state.error);
     setSpeakerErrorState(state.speakerError);
     setFirstCycleCompleteState(state.firstCycleComplete);
+    setAttemptId(state.attemptId);
     setSpeakersState(state.speakers ?? []);
   }), [key]);
   // Exit animations may keep the old panel mounted; stop its flow immediately.
@@ -146,17 +156,27 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
     resetReadingSession(key, snapshot.current);
     setQuestionState(""); setDraftQuestionState(""); setReadingState(null); setErrorState(""); setBusyState(false);
     setSpeakerErrorState(false); setFirstCycleCompleteState(false);
+    setAttemptId(undefined);
   }, [key]);
 
   async function submit(value = question) {
     const submittedQuestion = value.trim();
     if (!enabled || activeReadings.has(key) || !submittedQuestion || !speakers.some(s => s.id === speakerId)) return;
-    if (submittedQuestion !== question) setQuestion(submittedQuestion);
     const controller = new AbortController();
     const task: ActiveReading = { controller, current: null, retry: async () => {} };
     activeReadings.set(key, task);
     const { signal } = controller;
-    updateReadingSession(key, state => ({ ...state, busy: true, error: "" }));
+    snapshot.current = {
+      ...(getReadingSession(key) ?? snapshot.current),
+      attemptId: ++lastAttemptId,
+      question: submittedQuestion,
+      reading: null,
+      busy: true,
+      error: "",
+      firstCycleComplete: false,
+      ui: undefined,
+    };
+    save();
     let closeSocket: (() => void) | undefined;
     let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
     let watchdog: ReturnType<typeof setTimeout> | undefined;
@@ -164,11 +184,17 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
     let fallback = false;
     let deadline = Date.now() + READING_TIMEOUT_MS;
     const queued: AnswerEvent[] = [];
-    const clean = () => { closeSocket?.(); clearTimeout(fallbackTimer); clearTimeout(watchdog); };
+    const stopPolling = () => {
+      clearTimeout(fallbackTimer);
+      clearTimeout(watchdog);
+    };
+    const clean = () => {
+      stopPolling();
+      closeSocket?.();
+    };
     signal.addEventListener("abort", clean, { once: true });
     const publish = (next: Reading) => {
-      if (signal.aborted || next.id !== task.current?.id) return;
-      if (task.current.reading && !next.reading) return;
+      if (signal.aborted || next.id !== task.current?.id || task.current.reading) return;
       next = { ...next, question: getReadingSession(key)?.question ?? task.current.question, cards: task.current.cards };
       task.current = next;
       if (next.reading && task.analytics && !task.analyticsCompleted) {
@@ -188,18 +214,24 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       catch (cause) { report(cause); }
       finally { checking = false; }
     };
-    const poll = async () => {
-      await check();
-      if (signal.aborted || task.current?.reading) return;
-      if (Date.now() >= deadline) { clean(); updateReadingSession(key, state => ({ ...state, error: text.waiting })); return; }
+    const schedulePoll = () => {
+      if (signal.aborted || !task.current || task.current.reading) return;
+      if (Date.now() >= deadline) {
+        // A late answer can still arrive on the existing subscription.
+        stopPolling();
+        updateReadingSession(key, state => state.error === text.waiting ? state : { ...state, error: text.waiting });
+        return;
+      }
       clearTimeout(fallbackTimer);
       fallbackTimer = setTimeout(poll, READING_POLL_INTERVAL_MS);
     };
+    async function poll() {
+      await check();
+      schedulePoll();
+    }
     const startFallback = () => {
       fallback = true;
-      if (!signal.aborted && task.current && !task.current.reading) {
-        clearTimeout(fallbackTimer); fallbackTimer = setTimeout(poll, READING_POLL_INTERVAL_MS);
-      }
+      schedulePoll();
     };
     const answer = async (event: AnswerEvent) => {
       if (signal.aborted || event.sender_type !== "tarot") return;
@@ -225,10 +257,7 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       try { closeSocket = await connectReadingSocket(locale, signal, event => { void answer(event); }, () => { void check(); }, startFallback); }
       catch { signal.throwIfAborted(); fallback = true; }
       const payload = readingPayload(submittedQuestion, categoryId, spreadId, speakerId);
-      task.analytics = startReading(
-        { category_id: categoryId, spread_id: spreadId, locale },
-        () => readConsent(localStorage.getItem(CONSENT_KEY)) === "granted",
-      );
+      task.analytics = startReading({ category_id: categoryId, spread_id: spreadId, locale });
       const next = await createReading(payload, locale, signal);
       if (signal.aborted) return;
       task.current = next;
@@ -251,7 +280,7 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
   }
   const errorKey = (["error", "waiting", "unavailable"] as const).find(key =>
     Object.values(readingMessages).some(messages => messages[key] === error));
-  return { speakers, speakerId, setSpeakerId, question, draftQuestion, firstCycleComplete, setFirstCycleComplete,
+  return { speakers, speakerId, setSpeakerId, question, draftQuestion, attemptId, firstCycleComplete, completeFirstCycle,
     setQuestion: (value: string) => { setQuestion(value); setError(""); }, reading, busy, error: errorKey ? text[errorKey] : error,
     onResultVisible: reading?.reading && resultVisibility.get(key)?.readingId === reading.id
       ? resultVisibility.get(key)?.onVisible : undefined,

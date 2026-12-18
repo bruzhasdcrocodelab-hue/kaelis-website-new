@@ -16,6 +16,22 @@ new Function("require", "module", "exports", outputText)(
   loaded.exports,
 );
 
+test("events queued before Google tag setup are sent once when the tag is ready", () => {
+  const previousWindow = globalThis.window;
+  const events = [];
+  globalThis.window = {};
+  try {
+    loaded.exports.sendAnalyticsEvent("view_tarot_catalog", { locale: "en" });
+    loaded.exports.flushAnalyticsEvents();
+    window.gtag = (...args) => events.push(args);
+    loaded.exports.flushAnalyticsEvents();
+    loaded.exports.flushAnalyticsEvents();
+    assert.deepEqual(events, [["event", "view_tarot_catalog", { locale: "en" }]]);
+  } finally {
+    globalThis.window = previousWindow;
+  }
+});
+
 test("route analytics keeps tarot events without manually duplicating page views", () => {
   const calls = [];
   const previousWindow = globalThis.window;

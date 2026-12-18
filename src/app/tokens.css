@@ -40,6 +40,8 @@
   /* ---- Colors: Gold ---- */
   --color-gold: #f5d0b0;
   --color-gold-light: #ffd8a2;
+  /* ---- Colors: Links and Accent ---- */
+  --color-pink: #C88EC6;
   /* ---- Gradients ---- */
   --gradient-pink: linear-gradient(180deg, #d3aced 0.16%, rgba(216, 168, 233, 0) 64.63%),
     linear-gradient(270deg, #e78fe3 0%, #ffbdd0 100%);

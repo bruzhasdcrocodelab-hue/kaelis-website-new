@@ -100,7 +100,7 @@
 }
 
 .textLink {
-  color: #c88ec6;
+  color: var(--color-pink);
 }
 
 .cardPageLink {

@@ -16,6 +16,7 @@ export interface ChooseCardsStepProps {
   locale: Locale;
   categoryLabel: string;
   error: string;
+  answerReady: boolean;
   onRetry: () => void;
   onFirstCycleComplete: () => void;
   completedCycles?: number;
@@ -69,16 +70,20 @@ function StaticProgress({ time, tracks }: { time: number; tracks: Tracks }) {
   return <div className={styles.progress} aria-hidden><div className={styles.track} /><div className={styles.fill} style={{ width, opacity }} /></div>;
 }
 
-export default function ChooseCardsStep({ dictionary, locale, categoryLabel, error, onRetry, onFirstCycleComplete, completedCycles: restoredCycles = 0, onProgressChange }: ChooseCardsStepProps) {
+export default function ChooseCardsStep({
+  dictionary, locale, categoryLabel, error, answerReady, onRetry, onFirstCycleComplete,
+  completedCycles: restoredCycles = 0, onProgressChange,
+}: ChooseCardsStepProps) {
   const progress = useMotionValue(restoredCycles % 1);
   const [isMobile, setIsMobile] = useState(false);
   const reducedMotion = useReducedMotion();
+  const staticScene = Boolean(reducedMotion || error);
   const visibleProgress = useTransform(progress, time => reducedMotion ? (isMobile ? MOBILE_REST_PROGRESS : 0.2656) : time);
   const lastFrame = useRef<number | null>(null);
   const completedCycles = useRef(restoredCycles);
   const cycleDuration = useRef(CYCLE_MS);
   const [assetsReady, setAssetsReady] = useState(false);
-  const firstCycleComplete = useRef(restoredCycles >= 1);
+  const firstCycleComplete = useRef(false);
   const text = readingMessages[locale];
 
   useEffect(() => {
@@ -86,9 +91,19 @@ export default function ChooseCardsStep({ dictionary, locale, categoryLabel, err
       completedCycles.current = restoredCycles;
       progress.set(restoredCycles % 1);
     }
-    if (restoredCycles >= 1) firstCycleComplete.current = true;
-  }, [progress, restoredCycles]);
+    if (restoredCycles >= 1 && !firstCycleComplete.current) {
+      firstCycleComplete.current = true;
+      onFirstCycleComplete();
+    }
+  }, [onFirstCycleComplete, progress, restoredCycles]);
   useEffect(() => () => onProgressChange(completedCycles.current), [onProgressChange]);
+
+  useEffect(() => {
+    if (!answerReady) return;
+    // Missing artwork or paused animation frames must not hide a ready answer.
+    const timeout = setTimeout(onFirstCycleComplete, Math.max(CYCLE_MS, MOBILE_CYCLE_MS));
+    return () => clearTimeout(timeout);
+  }, [answerReady, onFirstCycleComplete]);
 
   useEffect(() => {
     const query = window.matchMedia("(max-width: 768px)");
@@ -115,7 +130,7 @@ export default function ChooseCardsStep({ dictionary, locale, categoryLabel, err
   }, []);
 
   useAnimationFrame(time => {
-    if (!assetsReady) {
+    if (!assetsReady || error) {
       lastFrame.current = null;
       return;
     }
@@ -133,7 +148,7 @@ export default function ChooseCardsStep({ dictionary, locale, categoryLabel, err
     <div className={styles.loading} data-reading-loading lang={locale} aria-busy={!error}>
       {!isMobile && <div className={styles.scene} data-loading-scene="desktop" aria-hidden>
         <div className={styles.fanPosition}>
-          {reducedMotion
+          {staticScene
             ? <StaticLayer time={0.2656} tracks={fanTracks} className={styles.fan}>
             {loadingCards.map(card => (
               <StaticLayer key={card.id} time={0.2656} tracks={card.tracks} className={styles.card} left={card.left} top={card.top}>
@@ -152,7 +167,7 @@ export default function ChooseCardsStep({ dictionary, locale, categoryLabel, err
       </div>}
       {isMobile && <div className={styles.mobileScene} data-loading-scene="mobile" aria-hidden>
         <div className={styles.mobileFanPosition} style={{ width: MOBILE_FAN_WIDTH, height: MOBILE_FAN_HEIGHT }}>
-          {reducedMotion
+          {staticScene
             ? <StaticLayer time={MOBILE_REST_PROGRESS} tracks={mobileFanTracks} className={styles.fan}>
               {mobileLoadingCards.map(card => (
                 <StaticLayer key={card.id} time={MOBILE_REST_PROGRESS} tracks={card.tracks} className={styles.mobileCard} left={card.left} top={card.top}>
@@ -178,7 +193,7 @@ export default function ChooseCardsStep({ dictionary, locale, categoryLabel, err
         </div>
         <div className={styles.messages} aria-hidden>
           {dictionary.loadingMessages.map((message, index) => (
-            reducedMotion
+            staticScene
               ? <StaticLayer key={index} time={isMobile ? MOBILE_REST_PROGRESS : 0.2656} tracks={(isMobile ? mobileTextTracks : textTracks)[index]} className={styles.message}>
                 <p className={`font-bona-topblock-title ${styles.title}`}>{message.title}</p>
                 <p className={`font-instrument-xs ${styles.description}`}>{message.description}</p>
@@ -189,8 +204,8 @@ export default function ChooseCardsStep({ dictionary, locale, categoryLabel, err
             </AnimatedLayer>
           ))}
         </div>
-        <span className={styles.srOnly} role="status">{text.generating}</span>
-        {reducedMotion
+        {!error && <span className={styles.srOnly} role="status">{text.generating}</span>}
+        {staticScene
           ? <StaticProgress time={isMobile ? MOBILE_REST_PROGRESS : 0.2656} tracks={isMobile ? mobileProgressTracks : progressTracks} />
           : <Progress progress={visibleProgress} tracks={isMobile ? mobileProgressTracks : progressTracks} />}
         {error && <div className={styles.error} role="alert">{error} <button type="button" onClick={onRetry}>{text.retry}</button></div>}

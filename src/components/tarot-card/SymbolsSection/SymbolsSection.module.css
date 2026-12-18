@@ -1,3 +1,7 @@
+.section > div > h2 + p {
+  color: var(--color-black-75);
+}
+
 .symbols {
   display: grid;
   grid-template-columns: auto 1fr;

@@ -7,7 +7,6 @@ import { useAllSpreads, useCategories, useSpreads } from "@/components/categorie
 import CategoryTopBlock, { type CategoryTopBlockProps } from "@/components/categories-page/CategoryTopBlock";
 import { useReadingNavigation } from "@/components/reading/ReadingNavigationProvider";
 import HeroCardsSection from "@/components/main-page/HeroCardsSection";
-import TopBlockSection from "@/components/main-page/TopBlockSection";
 import { cardCount, type CatalogState } from "@/lib/categories/catalog";
 import { HOME_CARDS, type HomeCardSlug } from "@/lib/tarot/homeCards";
 import styles from "./HomeReading.module.css";
@@ -101,7 +100,11 @@ function ReadingPanel({ selection, dictionary, locale, mobile, effectsActive, on
   );
 }
 
-export default function HomeReading({ dictionary, locale }: { dictionary: Dictionary; locale: Locale }) {
+export default function HomeReading({ dictionary, locale, children }: {
+  dictionary: Dictionary;
+  locale: Locale;
+  children: React.ReactNode;
+}) {
   const restored = getHomeSession();
   const [selection, setSelection] = useState<Selection | null>(restored ? {
     slug: restored.slug,
@@ -199,8 +202,8 @@ export default function HomeReading({ dictionary, locale }: { dictionary: Dictio
           {selection && <ReadingPanel key={selection.opening} selection={selection} dictionary={dictionary} locale={locale} mobile={mobile} effectsActive={entranceComplete}
             onExpanded={() => activeScroll.current?.finish()} onEntranceComplete={() => setEntranceComplete(true)} />}
         </AnimatePresence>
-        <div className={styles.promo} data-home-promo inert={mobile && open}>
-          <TopBlockSection dictionary={dictionary.topBlock} className={styles.topBlock} />
+        <div id="top-block" className={styles.promo} data-home-promo inert={mobile && open}>
+          {children}
         </div>
       </div>
     </>

@@ -1,5 +1,5 @@
 import { MasterDetailIcon } from '@sanity/icons'
-import { defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 import {documentLanguages} from '../../../documentLanguages'
 
 export default defineType({
@@ -112,6 +112,27 @@ export default defineType({
       ],
       validation: (Rule) =>
         Rule.unique().error('Нельзя выбирать одинаковые категории'),
+    }),
+
+    defineField({
+      name: 'tarotPages',
+      title: 'Tarot categories and spreads',
+      type: 'array',
+      description: 'Выберите страницы категорий и раскладов на языке статьи. Каждая страница выбирается отдельно.',
+      of: [
+        defineArrayMember({
+          type: 'reference',
+          to: [{ type: 'tarotPage' }],
+          options: {
+            disableNew: true,
+            filter: ({ document }) => ({
+              filter: 'language == $language',
+              params: { language: document.language ?? null },
+            }),
+          },
+        }),
+      ],
+      validation: (Rule) => Rule.required().min(1).unique(),
     }),
 
     defineField({

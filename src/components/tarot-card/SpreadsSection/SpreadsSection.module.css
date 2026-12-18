@@ -5,7 +5,7 @@ section.reading {
 }
 .reading > div > div:first-child {
   justify-content: center;
-  color: var(--sky-gold);
+  color: var(--color-gold-light);
 }
 .reading h2 {
   max-width: 800px;
@@ -14,7 +14,7 @@ section.reading {
 }
 .reading > div > a {
   margin: auto;
-  background: #ffe0c0;
+  background: var(--color-gold-light);
   color: var(--color-black);
 }
 .reading > div > a:hover {
@@ -62,11 +62,11 @@ section.reading {
 }
 .spread small {
   display: block;
-  color: var(--sky-gold);
+  color: var(--color-gold-light);
   font-size: 0.86rem;
 }
 .reading h3 {
-  color: var(--sky-gold);
+  color: var(--color-gold-light);
 }
 .interpret {
   display: grid;

@@ -81,7 +81,7 @@
 .description {
   width: min(390px, 100%);
   margin: 0;
-  color: var(--color-white-60);
+  color: var(--color-white-75);
   text-align: left;
   line-height: 1.5;
   font-size: var(--text-lg);
@@ -150,7 +150,7 @@
 
   .description {
     padding-inline: 4px;
-    line-height: 1.15;
+    line-height: normal;
     font-size: var(--text-sm);
   }
 
