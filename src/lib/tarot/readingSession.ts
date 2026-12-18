@@ -3,6 +3,7 @@ import type { HomeCardSlug } from "./homeCards";
 import type { Speaker } from "./reading";
 
 export type ReadingSnapshot = {
+  attemptId?: number;
   question: string;
   draftQuestion: string;
   reading: Reading | null;
@@ -104,7 +105,7 @@ export function getReadingSession(key: string) {
 
 export function setReadingSession(key: string, state: ReadingSnapshot) {
   const existing = readings.get(key);
-  if (existing?.ui && !state.ui) state.ui = existing.ui;
+  if (existing?.ui && existing.attemptId === state.attemptId && !state.ui) state.ui = existing.ui;
   readings.set(key, state);
   write(READING_KEY + key, state);
   publish(key, state);
@@ -113,7 +114,8 @@ export function setReadingSession(key: string, state: ReadingSnapshot) {
 export function updateReadingSession(key: string, update: (state: ReadingSnapshot) => ReadingSnapshot) {
   const state = getReadingSession(key);
   if (!state) return;
-  setReadingSession(key, update(state));
+  const next = update(state);
+  if (next !== state) setReadingSession(key, next);
 }
 
 export function clearReadingSession(key: string) {

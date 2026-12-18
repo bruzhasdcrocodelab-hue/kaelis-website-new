@@ -82,8 +82,10 @@ export default function RevealCardsStep(props: RevealCardsStepProps) {
 }
 
 function RevealSession({ dictionary, locale, reading, onResultVisible, error, onRetry, onStartOver, sessionActive = true, sessionKey }: RevealCardsStepProps) {
-  const savedReveal = getReadingUi(sessionKey)?.reveal;
-  const restored = savedReveal?.readingId === reading.id ? savedReveal : undefined;
+  const [restored] = useState(() => {
+    const saved = getReadingUi(sessionKey)?.reveal;
+    return saved?.readingId === reading.id ? saved : undefined;
+  });
   const cards = useMemo(() => presentCards(reading, locale), [reading, locale]);
   const text = readingMessages[locale];
   const labels = revealMessages[locale];
@@ -93,9 +95,9 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
   const viewportApi = useRef<SpreadViewportHandle | null>(null);
   const [metrics, setMetrics] = useState<RevealMetrics | null>(null);
   const [origin, setOrigin] = useState<Point | null>(restored ? { x: 0, y: 0 } : null);
-  const [phase, setPhase] = useState<Phase>(restored?.phase === "ready" ? "ready" : restored ? "ready" : "preparing");
+  const [phase, setPhase] = useState<Phase>(restored ? "ready" : "preparing");
   const [selectedPosition, setSelectedPosition] = useState<string | null>(restored?.selectedPosition ?? null);
-  const [answerVisible, setAnswerVisible] = useState(restored?.answerVisible ?? false);
+  const answerVisible = phase === "ready";
   const [isMobile, setIsMobile] = useState(false);
   const [answerGlowPaused, setAnswerGlowPaused] = useState(false);
   const [sheet, setSheet] = useState<"card" | "answer" | null>(restored?.sheet ?? null);
@@ -171,14 +173,21 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
   const firstY = geometry?.positions[0]?.y;
   useEffect(() => {
     if (phase !== "focusing" || !metrics || firstX == null || firstY == null) return;
-    return viewportApi.current?.focus({
+    const duration = reduced ? 0 : metrics.focus;
+    const completeFocus = () => {
+      if (!window.matchMedia("(max-width: 768px)").matches) setSelectedPosition(firstPosition);
+      setPhase("ready");
+    };
+    // An interrupted viewport animation must still allow the answer to open.
+    const timeout = setTimeout(completeFocus, duration * 1000 + 100);
+    const cancelFocus = viewportApi.current?.focus({
       x: firstX + metrics.cardWidth / 2,
       y: firstY + metrics.labelHeight + metrics.gap + metrics.cardHeight / 2,
-    }, reduced ? 0 : metrics.focus, () => {
-      if (!window.matchMedia("(max-width: 768px)").matches) setSelectedPosition(firstPosition);
-      setAnswerVisible(true);
-      setPhase("ready");
-    });
+    }, duration, completeFocus);
+    return () => {
+      clearTimeout(timeout);
+      cancelFocus?.();
+    };
   }, [phase, metrics, firstPosition, firstX, firstY, reduced]);
 
   useEffect(() => {

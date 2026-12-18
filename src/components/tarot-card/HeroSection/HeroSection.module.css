@@ -62,12 +62,13 @@
   max-width: 510px;
   letter-spacing: -0.015em;
   text-wrap: balance;
+  color: var(--color-white-80);
 }
 .intro {
   max-width: 530px;
   font-size: 1.08rem;
   line-height: 1.66;
-  color: var(--color-white-80);
+  color: var(--color-white-75);
   margin: 19px 0 31px;
 }
 .actions,
@@ -102,7 +103,7 @@
   transform: rotate(180deg);
 }
 .actions svg {
-  color: var(--sky-gold);
+  color: var(--color-gold-light);
   font-size: 1.04rem;
 }
 @media (max-width: 1180px) {

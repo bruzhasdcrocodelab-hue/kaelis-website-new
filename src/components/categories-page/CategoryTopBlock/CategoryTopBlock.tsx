@@ -84,11 +84,31 @@ export default function CategoryTopBlock(props: CategoryTopBlockProps) {
           ? <WavesLineFrame className={styles.wavesLine} style={{ filter: showEffects ? undefined : "none", zIndex: 2 }} />
           : <GradientWavesLineFrame className={styles.wavesLine} style={{ zIndex: -2 }} />}
         <AnimatePresence mode="wait">
-          <SessionContent key={String(sessionKey)} {...props} panelRef={panelRef} onAppearance={setAppearance}
+          <SessionTransition key={sessionKey} {...props} panelRef={panelRef} onAppearance={setAppearance}
             initialVisible={sessionKey === firstSession} />
         </AnimatePresence>
       </div>
     </section>
+  );
+}
+
+type SessionProps = CategoryTopBlockProps & {
+  panelRef: RefObject<HTMLDivElement | null>;
+  onAppearance: (value: Appearance) => void;
+};
+
+function SessionTransition({ initialVisible, ...props }: SessionProps & { initialVisible: boolean }) {
+  const present = useIsPresent();
+  const reduced = useReducedMotion();
+  return (
+    <motion.div className={styles.content} data-reading-content inert={!present} aria-hidden={!present}
+      initial={{ opacity: initialVisible ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      transition={{ duration: reduced ? 0 : 0.16, ease: [0.4, 0, 0.2, 1] }}>
+      {/* Step changes can mount animations while this session is exiting. Only the wrapper controls when it is removed. */}
+      <AnimatePresence>
+        <SessionContent {...props} present={present} />
+      </AnimatePresence>
+    </motion.div>
   );
 }
 
@@ -97,31 +117,31 @@ function SessionContent({
   locale,
   categoryLabel,
   categoryId, spreadId, sessionActive: active = true, sessionKey = 0, embedded = false, catalogStatus, resumeReading = false, suppressRestoreScroll = false, onRestart,
-  panelRef, onAppearance, initialVisible,
-}: CategoryTopBlockProps & {
-  panelRef: RefObject<HTMLDivElement | null>;
-  onAppearance: (value: Appearance) => void;
-  initialVisible: boolean;
-}) {
-  const present = useIsPresent();
+  panelRef, onAppearance, present,
+}: SessionProps & { present: boolean }) {
   const sessionActive = active && present;
-  const reduced = useReducedMotion();
   const navigation = useReadingNavigation();
   const currentFlow = useReading(locale, categoryId, spreadId, sessionActive, sessionKey);
   const readingKey = `reading:${sessionKey}`;
-  const [restoredUi, setRestoredUi] = useState<ReturnType<typeof getReadingUi>>();
   const [preservedPresentation, setPreservedPresentation] = useState<ReturnType<typeof getReadingSession>>();
   const text = readingMessages[locale];
   const flow = sessionActive || !preservedPresentation ? currentFlow : { ...currentFlow, ...preservedPresentation };
+  const { attemptId, completeFirstCycle } = flow;
+  const restoredCycles = preservedPresentation?.attemptId === attemptId
+    ? preservedPresentation?.ui?.choose?.completedCycles
+    : undefined;
   useEffect(() => {
     queueMicrotask(() => {
-      setRestoredUi(getReadingUi(readingKey));
       setPreservedPresentation(getReadingSession(readingKey));
     });
   }, [readingKey]);
-  const completeFirstCycle = useCallback(() => {
-    currentFlow.setFirstCycleComplete(true);
-  }, [currentFlow]);
+  const finishLoadingCycle = useCallback(() => completeFirstCycle(attemptId), [attemptId, completeFirstCycle]);
+  const saveLoadingProgress = useCallback((completedCycles: number) => {
+    const session = getReadingSession(readingKey);
+    if (session && session.attemptId === attemptId) {
+      setReadingUi(readingKey, { ...getReadingUi(readingKey), choose: { completedCycles } });
+    }
+  }, [attemptId, readingKey]);
   // Receiving cards alone does not mean the AI interpretation is ready.
   const step: Step = flow.reading?.reading && flow.firstCycleComplete
     ? "reveal"
@@ -221,9 +241,7 @@ function SessionContent({
   };
 
   return (
-    <motion.div className={styles.content} data-reading-content inert={!present} aria-hidden={!present}
-      initial={{ opacity: initialVisible ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      transition={{ duration: reduced ? 0 : 0.16, ease: [0.4, 0, 0.2, 1] }}>
+    <>
         {!loadingStatus && step === "ask" && (
           <div className={styles.triggerMobile}>
             {/* {step === "reveal" && (
@@ -256,11 +274,18 @@ function SessionContent({
           </div>
         ) : <>
         {step === "choose" ? (
-          <ChooseCardsStep dictionary={dictionary} locale={locale} categoryLabel={categoryLabel}
-            error={flow.error} onRetry={flow.retry} onFirstCycleComplete={completeFirstCycle}
-            completedCycles={restoredUi?.choose?.completedCycles} onProgressChange={completedCycles => setReadingUi(readingKey, {
-              ...getReadingUi(readingKey), choose: { completedCycles },
-            })} />
+          <ChooseCardsStep
+            key={attemptId}
+            dictionary={dictionary}
+            locale={locale}
+            categoryLabel={categoryLabel}
+            error={flow.error}
+            answerReady={Boolean(flow.reading?.reading)}
+            onRetry={flow.retry}
+            onFirstCycleComplete={finishLoadingCycle}
+            completedCycles={restoredCycles}
+            onProgressChange={saveLoadingProgress}
+          />
         ) : <div className={styles.row}>
           <div className={styles.side}>
             {/* {step === "reveal" && (
@@ -314,10 +339,7 @@ function SessionContent({
         {step === "ask" && (
           <AskQuestionStep dictionary={dictionary} question={flow.question} onChange={flow.setQuestion}
             disabled={flow.busy || !flow.speakerId} loading={flow.busy} loadingLabel={text.loading}
-            embedded={embedded} error={flow.error} onContinue={() => {
-              flow.setFirstCycleComplete(false);
-              void flow.submit();
-            }} />
+            embedded={embedded} error={flow.error} onContinue={() => { void flow.submit(); }} />
         )}
         {step === "reveal" && flow.reading && (
           <RevealCardsStep
@@ -345,6 +367,6 @@ function SessionContent({
         selectedValue={flow.speakerId}
         onSelect={flow.setSpeakerId}
       />
-    </motion.div>
+    </>
   );
 }

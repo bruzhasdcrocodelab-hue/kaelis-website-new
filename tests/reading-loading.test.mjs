@@ -42,19 +42,20 @@ function find(node, type) {
 
 async function mountParent() {
   const state = hooks();
-  let session;
+  let session, present = true;
   const flow = {
     reading: null, busy: false, error: "", speakers: [{ id: "1" }], speakerId: "1", question: "Question", firstCycleComplete: false,
-    submit() { this.busy = true; this.error = ""; },
+    attemptId: 0,
+    submit() { this.attemptId++; this.firstCycleComplete = false; this.busy = true; this.error = ""; },
     reset() { this.question = ""; this.reading = null; this.busy = false; this.error = ""; this.firstCycleComplete = false; },
-    setFirstCycleComplete(value) { this.firstCycleComplete = value; },
+    completeFirstCycle: attemptId => { if (attemptId === flow.attemptId) flow.firstCycleComplete = true; },
     retry() {}, setQuestion(value) { this.question = value; },
   };
   const marker = name => name.split("/").at(-1);
-  const { SessionContent: Parent } = await load(base + "CategoryTopBlock.tsx", name => {
+  const { SessionContent: Parent, SessionTransition } = await load(base + "CategoryTopBlock.tsx", name => {
     if (name === "react") return { ...state.react, useEffect() {}, useLayoutEffect: effect => effect() };
     if (name === "react/jsx-runtime") return require(name);
-    if (name === "motion/react") return { motion: { div: "div" }, useIsPresent: () => true, useReducedMotion: () => false };
+    if (name === "motion/react") return { AnimatePresence: "AnimatePresence", motion: { div: "div" }, useIsPresent: () => present, useReducedMotion: () => false };
     if (name === "@/lib/tarot/useReading") return { useReading: () => flow };
     if (name === "@/lib/analytics") return { trackEvent() {} };
     if (name === "@/components/reading/ReadingNavigationProvider") return {
@@ -66,11 +67,15 @@ async function mountParent() {
     if (name.endsWith(".css")) return {};
     if (name.endsWith("TriggerButton")) return { default: marker(name), GUIDE_ICON: {} };
     return marker(name);
-  }, "\nexport { SessionContent };");
-  const props = { dictionary: { guideDescriptions: {} }, locale: "en", categoryLabel: "Family", categoryId: "1", spreadId: "1", maxSelectableCards: 3, panelRef: { current: null }, onAppearance() {}, initialVisible: true };
-  const render = () => { state.begin(); return Parent(props); };
+  }, "\nexport { SessionContent, SessionTransition };");
+  const props = { dictionary: { guideDescriptions: {} }, locale: "en", categoryLabel: "Family", categoryId: "1", spreadId: "1", maxSelectableCards: 3, panelRef: { current: null }, onAppearance() {} };
+  const render = () => { state.begin(); return Parent({ ...props, present }); };
   const start = () => { find(render(), "AskQuestionStep").props.onContinue(); return render(); };
-  return { flow, render, start, props, get session() { return session; } };
+  return {
+    flow, render, start, props,
+    transition(visible) { present = visible; return SessionTransition({ ...props, initialVisible: true }); },
+    get session() { return session; },
+  };
 }
 const ready = { id: "10", question: "Question", cards: [{ position: "0" }], reading: { sections: [{ text: "Interpretation" }] } };
 
@@ -118,6 +123,34 @@ test("cards without interpretation keep loading; a later interpretation transiti
   assert.ok(find(app.render(), "ChooseCardsStep"));
   app.flow.reading = ready;
   assert.ok(find(app.render(), "RevealCardsStep"));
+});
+
+test("switching while a category is still choosing mounts a fresh loading animation", async () => {
+  const app = await mountParent();
+  app.props.resumeReading = true;
+  app.flow.submit();
+  const original = find(app.render(), "ChooseCardsStep");
+  original.props.onFirstCycleComplete();
+  app.session.reset();
+  app.flow.submit();
+  const replacement = find(app.render(), "ChooseCardsStep");
+  assert.notEqual(replacement.key, original.key);
+  original.props.onFirstCycleComplete();
+  app.flow.reading = ready;
+  assert.ok(find(app.render(), "ChooseCardsStep"));
+  replacement.props.onFirstCycleComplete();
+  assert.ok(find(app.render(), "RevealCardsStep"));
+});
+
+test("the exiting home panel is inert and its step animations have their own presence boundary", async () => {
+  const app = await mountParent();
+  const outgoing = app.transition(false);
+  assert.equal(outgoing.props.inert, true);
+  assert.equal(outgoing.props.exit.opacity, 0);
+  const boundary = outgoing.props.children;
+  assert.equal(boundary.type, "AnimatePresence");
+  assert.equal(boundary.props.children.props.present, false);
+  assert.equal(app.transition(true).props.inert, false);
 });
 
 test("creation error restores the form; interpretation error uses the existing retry", async () => {
