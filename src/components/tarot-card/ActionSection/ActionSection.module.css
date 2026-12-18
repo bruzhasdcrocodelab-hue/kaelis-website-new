@@ -9,6 +9,7 @@
   align-items: center;
   gap: 16px;
   font: 1.7rem/1.12 var(--font-cormorant-garamond);
+  color: var(--color-black);
   overflow-wrap: anywhere;
 }
 .next {
