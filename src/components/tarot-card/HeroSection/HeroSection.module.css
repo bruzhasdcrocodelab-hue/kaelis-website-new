@@ -179,15 +179,15 @@
     font-size: 1.3rem;
   }
   .title {
-    font-size: clamp(1.45rem, 170cqw / var(--word-length), 4.7rem);
+    font-size: clamp(25px, 170cqw / var(--word-length), 44px);
     margin-block: 4px 12px;
   }
   .lead {
-    font-size: clamp(1.47rem, 5vw, 1.88rem);
+    font-size: clamp(16px, 5vw, 23px);
     overflow-wrap: anywhere;
     line-height: 1.13;
     text-wrap: pretty;
-    min-height: clamp(110px, calc(50vw - 83px), 159px);
+    /* min-height: clamp(110px, calc(50vw - 83px), 159px); */
   }
   .intro {
     position: relative;
