@@ -2,6 +2,7 @@ import { routeFromPath } from "./routing";
 
 type AnalyticsParameter = string | number | boolean;
 type AnalyticsParameters = Record<string, AnalyticsParameter>;
+const pendingEvents: [name: string, parameters: AnalyticsParameters][] = [];
 const ATTRIBUTION_PARAMETERS = new Set([
   "utm_id",
   "utm_source",
@@ -22,11 +23,20 @@ declare global {
   }
 }
 
-function send(...args: unknown[]) {
+export function sendAnalyticsEvent(name: string, parameters: AnalyticsParameters) {
   if (typeof window === "undefined") return;
-  window.dataLayer ??= [];
-  if (window.gtag) window.gtag(...args);
-  else window.dataLayer.push(args);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, parameters);
+  } else {
+    pendingEvents.push([name, parameters]);
+  }
+}
+
+export function flushAnalyticsEvents() {
+  if (typeof window.gtag !== "function") return;
+  for (const [name, parameters] of pendingEvents.splice(0)) {
+    window.gtag("event", name, parameters);
+  }
 }
 
 function safePageLocation(pathname = window.location.pathname) {
@@ -40,7 +50,7 @@ function safePageLocation(pathname = window.location.pathname) {
 
 export function trackEvent(name: string, parameters: AnalyticsParameters = {}) {
   if (typeof window === "undefined") return;
-  send("event", name, { ...parameters, page_location: safePageLocation() });
+  sendAnalyticsEvent(name, { ...parameters, page_location: safePageLocation() });
 }
 
 export function trackRoute(pathname: string) {
