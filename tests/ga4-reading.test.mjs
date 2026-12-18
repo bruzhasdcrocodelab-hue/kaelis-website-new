@@ -12,7 +12,14 @@ async function load(search = "") {
   const events = [];
   globalThis.window = { location: { search }, gtag: (...args) => events.push(args) };
   const exports = {};
-  new Function("exports", outputText)(exports);
+  new Function("exports", "require", outputText)(exports, name => {
+    assert.equal(name, "./analytics");
+    return {
+      sendAnalyticsEvent(event, params) {
+        window.gtag("event", event, params);
+      },
+    };
+  });
   return { ...exports, events };
 }
 
@@ -20,7 +27,7 @@ const metadata = { category_id: 9, spread_id: "38", locale: "ru", question: "pri
 
 test("one submit, completion, and visible result per reading attempt", async () => {
   const api = await load("?kaelis_debug=1");
-  const attempt = api.startReading(metadata, () => true);
+  const attempt = api.startReading(metadata);
   const onVisible = attempt.complete();
   attempt.complete();
   onVisible();
@@ -34,22 +41,18 @@ test("one submit, completion, and visible result per reading attempt", async () 
   assert.equal(JSON.stringify(api.events).includes("private"), false);
 });
 
-test("debug mode and event dispatch require explicit analytics consent", async () => {
-  const api = await load("?kaelis_debug=1");
-  api.startReading(metadata, () => false).complete()();
-  assert.deepEqual(api.events, []);
+test("reading events are sent without an explicit analytics consent and debug is opt-in", async () => {
   const normal = await load();
-  normal.startReading(metadata, () => true);
+  normal.startReading(metadata);
+  assert.equal(normal.events[0][1], "tarot_question_submit");
   assert.equal("debug_mode" in normal.events[0][2], false);
 });
 
-test("invalid identifiers, unavailable gtag, and analytics errors do not break readings", async () => {
+test("invalid identifiers and analytics errors do not break readings", async () => {
   const api = await load();
-  api.startReading({ ...metadata, category_id: "personal" }, () => true);
-  delete window.gtag;
-  api.startReading(metadata, () => true).complete()();
+  api.startReading({ ...metadata, category_id: "personal" });
   window.gtag = () => { throw new Error("offline"); };
-  assert.doesNotThrow(() => api.startReading(metadata, () => true).complete()());
+  assert.doesNotThrow(() => api.startReading(metadata).complete()());
   assert.deepEqual(api.events, []);
 });
 
@@ -65,7 +68,7 @@ test("result visibility waits for a visible heading in the active tab", async ()
     observe() {}
     disconnect() { disconnected = true; }
   };
-  const onVisible = api.startReading(metadata, () => true).complete();
+  const onVisible = api.startReading(metadata).complete();
   api.observeResult({}, onVisible);
   observe([{ isIntersecting: true, intersectionRatio: 1 }]);
   assert.deepEqual(api.events.map(event => event[1]), ["tarot_question_submit", "tarot_reading_complete"]);

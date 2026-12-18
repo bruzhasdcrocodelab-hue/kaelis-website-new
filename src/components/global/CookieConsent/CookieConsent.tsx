@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import type { Dictionary, Locale } from "@/lang";
+import { trackEvent } from "@/lib/analytics";
 import { CONSENT_KEY, readConsent, saveConsent, type AnalyticsConsent } from "@/lib/consent";
 import { policyHref } from "@/lib/policies/catalog";
 import MainButton from "@/components/global/MainButton";
@@ -27,6 +28,10 @@ export default function CookieConsent({ dictionary, locale }: { dictionary: Dict
   function choose(choice: AnalyticsConsent) {
     saveConsent(choice);
     setDismissed(true);
+    trackEvent("cookie_consent_choice", {
+      cookie_choice: choice === "granted" ? "accept" : "reject",
+      locale,
+    });
   }
   if (!needsChoice || dismissed) return null;
   return <section className={styles.panel} aria-label={dictionary.title}>

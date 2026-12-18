@@ -27,32 +27,21 @@ test("consent validates records and expires both choices", () => {
   }
 });
 
-test("stored consent restores before config without a page view", () => {
+test("saving either banner choice stores the record without changing GA consent", () => {
   calls.length = 0;
-  exports.saveConsent("granted");
-  assert.equal(JSON.parse(storage.get(exports.CONSENT_KEY)).choice, "granted");
-  calls.length = 0;
-  vm.runInContext(`window.gtag('consent', 'default', {analytics_storage:'denied'});${exports.consentBootstrap()}window.gtag('config', 'G-B6EK9NFKV5', {send_page_view:false});`, context);
-  assert.deepEqual(calls.map(args => args.slice(0, 2)), [["consent", "default"], ["consent", "update"], ["config", "G-B6EK9NFKV5"]]);
-  assert.equal(calls[1][2].analytics_storage, "granted");
+  for (const choice of ["granted", "denied"]) {
+    exports.saveConsent(choice);
+    assert.equal(exports.readConsent(storage.get(exports.CONSENT_KEY)), choice);
+  }
+  assert.deepEqual(calls, []);
 });
 
-test("debug config gate accepts only a current granted consent record", () => {
-  exports.saveConsent("granted");
-  assert.equal(vm.runInContext(exports.consentGrantedBootstrap(), context), true);
-  exports.saveConsent("denied");
-  assert.equal(vm.runInContext(exports.consentGrantedBootstrap(), context), false);
-  storage.set(exports.CONSENT_KEY, "broken");
-  assert.equal(vm.runInContext(exports.consentGrantedBootstrap(), context), false);
-});
-
-test("storage failure does not prevent applying a choice", () => {
+test("storage failure does not throw when saving a choice", () => {
   const previous = context.localStorage;
-  context.localStorage = { getItem() { throw Error("blocked"); }, setItem() { throw Error("blocked"); } };
-  calls.length = 0;
-  assert.doesNotThrow(() => vm.runInContext(exports.consentBootstrap(), context));
-  exports.saveConsent("denied");
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0][2].analytics_storage, "denied");
-  context.localStorage = previous;
+  context.localStorage = { setItem() { throw Error("blocked"); } };
+  try {
+    assert.doesNotThrow(() => exports.saveConsent("denied"));
+  } finally {
+    context.localStorage = previous;
+  }
 });

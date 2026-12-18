@@ -13,7 +13,6 @@ import {
   setReadingSession, subscribeReadingSession, unregisterReadingOwner, updateReadingSession,
   type ReadingSnapshot,
 } from "./readingSession";
-import { CONSENT_KEY, readConsent } from "@/lib/consent";
 import { startReading, type OnVisible } from "@/lib/kaelis-ga4";
 
 type ActiveReading = {
@@ -258,10 +257,7 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       try { closeSocket = await connectReadingSocket(locale, signal, event => { void answer(event); }, () => { void check(); }, startFallback); }
       catch { signal.throwIfAborted(); fallback = true; }
       const payload = readingPayload(submittedQuestion, categoryId, spreadId, speakerId);
-      task.analytics = startReading(
-        { category_id: categoryId, spread_id: spreadId, locale },
-        () => readConsent(localStorage.getItem(CONSENT_KEY)) === "granted",
-      );
+      task.analytics = startReading({ category_id: categoryId, spread_id: spreadId, locale });
       const next = await createReading(payload, locale, signal);
       if (signal.aborted) return;
       task.current = next;
