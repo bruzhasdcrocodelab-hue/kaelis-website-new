@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { isLocalTarotCardImage } from "@/lib/tarotCards";
+import TarotCardImage from "./TarotCardImage";
 
 export default function CardImage({
   src,
@@ -13,7 +12,7 @@ export default function CardImage({
   positionY?: number;
 }) {
   return (
-    <Image
+    <TarotCardImage
       src={src}
       alt={alt}
       width={392}
@@ -22,7 +21,6 @@ export default function CardImage({
         positionY == null ? undefined : { objectPosition: `50% ${positionY}%` }
       }
       preload={preload}
-      unoptimized={isLocalTarotCardImage(src)}
     />
   );
 }
