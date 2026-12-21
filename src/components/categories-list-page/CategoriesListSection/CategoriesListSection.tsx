@@ -9,6 +9,7 @@ export interface CategoriesListSectionProps {
   dictionary: Dictionary["categoriesList"];
   locale: Locale;
   categories: TarotCategory[];
+  publishedSlugs: string[];
   categoryCards: Record<string, Pick<TarotPageContent["hero"], "shortDescription">>;
 }
 
@@ -17,11 +18,14 @@ export default function CategoriesListSection({
   locale,
   categories,
   categoryCards,
+  publishedSlugs,
 }: CategoriesListSectionProps) {
   const title = getSeo(locale, "/tarot")?.h1 ?? dictionary.title;
   const formattedTitle = locale === "en"
     ? title.replace(" Reading", "\nReading")
-    : title.replace(" ", "\n").replace(" на ", "\nна ");
+    : locale === "ru" || locale === "uk"
+      ? title.replace(" ", "\n").replace(" на ", "\nна ")
+      : title;
 
   return (
     <section className={styles.section}>
@@ -50,6 +54,7 @@ export default function CategoriesListSection({
             >
               <CategoryCard
                 href={categoryHref(category.slug, locale)}
+              hasPage={publishedSlugs.includes(category.slug)}
                 title={category.name}
                 description={categoryCards[category.slug]?.shortDescription || category.site_description}
                 locale={locale}

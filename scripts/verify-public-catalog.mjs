@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const REQUEST_TIMEOUT_MS = 30000;
-const LOCALES = ["en", "ru", "uk"];
+const LOCALES = ["en", "ru", "uk", "es", "pl", "de", "fr"];
 
 function isObject(value) {
   return value !== null && typeof value === "object";

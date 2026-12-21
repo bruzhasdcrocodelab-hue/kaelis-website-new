@@ -6,6 +6,7 @@ import styles from "./CategoryCard.module.css";
 
 export interface CategoryCardProps {
   href: string;
+  hasPage: boolean;
   title: string;
   description: string;
   locale: Locale;
@@ -19,6 +20,7 @@ export interface CategoryCardProps {
 
 export default function CategoryCard({
   href,
+  hasPage,
   title,
   description,
   locale,
@@ -38,18 +40,16 @@ export default function CategoryCard({
     .filter(Boolean)
     .join(" ");
 
-  return (
-    <Link
-      href={href}
-      className={styles.card}
-      lang={htmlLang[locale]}
-      style={{
-        // Inline so the build's CSS pipeline doesn't drop the unprefixed property.
-        // --category-card-backdrop-filter is none on desktop and blur(--blur-default) on mobile.
-        backdropFilter: "var(--category-card-backdrop-filter)",
-        WebkitBackdropFilter: "var(--category-card-backdrop-filter)",
-      }}
-    >
+  const cardProps = {
+    className: styles.card,
+    lang: htmlLang[locale],
+    style: {
+      backdropFilter: "var(--category-card-backdrop-filter)",
+      WebkitBackdropFilter: "var(--category-card-backdrop-filter)",
+    },
+  };
+  const content = (
+    <>
       <svg className={borderClassName} preserveAspectRatio="none" aria-hidden focusable="false">
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -77,6 +77,7 @@ export default function CategoryCard({
         style={{ "--star-delay": `${starDelay}s` } as CSSProperties}
         aria-hidden
       />
-    </Link>
+    </>
   );
+  return hasPage ? <Link {...cardProps} href={href}>{content}</Link> : <div {...cardProps}>{content}</div>;
 }

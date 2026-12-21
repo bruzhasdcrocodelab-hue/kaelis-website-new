@@ -52,9 +52,9 @@ export default function HeroSection({ dictionary, isCardHovered = false }: HeroS
               <span className={`font-bona-hero-emphasized ${styles.titleHighlight}`}>
                 {dictionary.titleHighlight}
               </span>{" "}
-              <span className={`font-bona-3xl-emphasized ${styles.titleWord}`} style={{marginLeft: 16}}>
+              {dictionary.titleWorld && <span className={`font-bona-3xl-emphasized ${styles.titleWord}`} style={{marginLeft: 16}}>
                 {dictionary.titleWorld}
-              </span>
+              </span>}
             </span>
           </h1>
           <p className={`font-instrument-sm ${styles.description}`}>{dictionary.description}</p>

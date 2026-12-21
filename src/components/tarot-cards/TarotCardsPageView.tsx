@@ -40,6 +40,130 @@ export const tarotCardsCopy = {
     skip: "Перейти до карт",
     facts: [["Старші аркани", "22 карти від Блазня до Світу."], ["Жезли", "Ініціатива, творчість і дія."], ["Кубки", "Почуття, стосунки та інтуїція."], ["Мечі", "Думки, спілкування та рішення."], ["Пентаклі", "Праця, гроші та ресурси."]],
   },
+  es: {
+    title: "Significado de las cartas del tarot",
+    description: "Explora las 78 cartas de KaelisAI y compara sus significados al derecho y al revés.",
+    guideTitle: "Cómo se organiza la baraja",
+    guideText: "Los arcanos mayores reflejan grandes temas y cambios. Los menores muestran cómo aparecen en la vida cotidiana. Interpreta cada carta a partir de la pregunta, su posición y las cartas que la rodean.",
+    explore: "Explorar las cartas",
+    button: "Preguntar a las cartas",
+    skip: "Saltar a las cartas",
+    facts: [
+      [
+        "Arcanos mayores",
+        "22 cartas, de El Loco a El Mundo."
+      ],
+      [
+        "Bastos",
+        "Iniciativa, creatividad y acción."
+      ],
+      [
+        "Copas",
+        "Sentimientos, relaciones e intuición."
+      ],
+      [
+        "Espadas",
+        "Ideas, comunicación y decisiones."
+      ],
+      [
+        "Oros",
+        "Trabajo, dinero y recursos."
+      ]
+    ]
+  },
+  pl: {
+    title: "Znaczenie kart tarota",
+    description: "Odkryj wszystkie 78 kart talii KaelisAI i porównaj ich znaczenie w pozycji prostej i odwróconej.",
+    guideTitle: "Jak zbudowana jest talia tarota",
+    guideText: "Wielkie Arkana opisują ważne tematy i zmiany w życiu. Małe Arkana pokazują, jak przejawiają się one na co dzień. Znaczenie karty zależy od pytania, pozycji w rozkładzie i sąsiednich kart.",
+    explore: "Poznaj karty tarota",
+    button: "Zapytaj karty",
+    skip: "Przejdź do kart",
+    facts: [
+      [
+        "Wielkie Arkana",
+        "22 karty od Głupca do Świata."
+      ],
+      [
+        "Buławy",
+        "Inicjatywa, kreatywność i działanie."
+      ],
+      [
+        "Kielichy",
+        "Uczucia, relacje i intuicja."
+      ],
+      [
+        "Miecze",
+        "Myślenie, komunikacja i decyzje."
+      ],
+      [
+        "Denary",
+        "Praca, pieniądze i zasoby."
+      ]
+    ]
+  },
+  de: {
+    title: "Bedeutung der Tarotkarten",
+    description: "Entdecke alle 78 Karten des KaelisAI-Decks und vergleiche ihre aufrechte und umgekehrte Bedeutung.",
+    guideTitle: "So ist das Tarotdeck aufgebaut",
+    guideText: "Die Großen Arkana stehen für zentrale Themen und Veränderungen im Leben. Die Kleinen Arkana zeigen, wie sie sich im Alltag äußern. Frage, Position und benachbarte Karten beeinflussen die Deutung.",
+    explore: "Tarotkarten entdecken",
+    button: "Die Karten fragen",
+    skip: "Zu den Karten springen",
+    facts: [
+      [
+        "Große Arkana",
+        "22 Karten vom Narren bis zur Welt."
+      ],
+      [
+        "Stäbe",
+        "Initiative, Kreativität und Tatkraft."
+      ],
+      [
+        "Kelche",
+        "Gefühle, Beziehungen und Intuition."
+      ],
+      [
+        "Schwerter",
+        "Denken, Kommunikation und Entscheidungen."
+      ],
+      [
+        "Münzen",
+        "Arbeit, Geld und Ressourcen."
+      ]
+    ]
+  },
+  fr: {
+    title: "Signification des cartes du tarot",
+    description: "Découvrez les 78 cartes du jeu KaelisAI et comparez leur sens à l’endroit et à l’envers.",
+    guideTitle: "Comment se compose un jeu de tarot",
+    guideText: "Les arcanes majeurs évoquent les grands thèmes et changements de la vie. Les arcanes mineurs montrent comment ils se manifestent au quotidien. Le sens d’une carte dépend de la question, de sa position et des cartes voisines.",
+    explore: "Explorer les cartes du tarot",
+    button: "Interroger les cartes",
+    skip: "Aller aux cartes",
+    facts: [
+      [
+        "Arcanes majeurs",
+        "22 cartes, du Mat au Monde."
+      ],
+      [
+        "Bâtons",
+        "Initiative, créativité et action."
+      ],
+      [
+        "Coupes",
+        "Sentiments, relations et intuition."
+      ],
+      [
+        "Épées",
+        "Pensée, communication et décisions."
+      ],
+      [
+        "Deniers",
+        "Travail, argent et ressources."
+      ]
+    ]
+  },
 } as const;
 
 export default function TarotCardsPageView({ dictionary, locale, cards }: { dictionary: Dictionary; locale: Locale; cards: TarotGuideCard[] }) {

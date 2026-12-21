@@ -1,3 +1,4 @@
+import { htmlLang } from "@/lang/locales";
 import Image from "next/image";
 import AdaptiveHeroTitle from "@/components/global/AdaptiveHeroTitle/AdaptiveHeroTitle";
 import Header from "@/components/global/Header";
@@ -9,10 +10,9 @@ import type { Dictionary, Locale } from "@/lang";
 import type { ArticleDocument } from "@/lib/articles/types";
 import styles from "./ArticlePageView.module.css";
 
-const dateLocales: Record<Locale, string> = { en: "en-US", ru: "ru-RU", uk: "uk-UA" };
 
 function formatDate(value: string, locale: Locale) {
-  return new Intl.DateTimeFormat(dateLocales[locale], { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${value}T00:00:00Z`));
+  return new Intl.DateTimeFormat(htmlLang[locale], { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${value}T00:00:00Z`));
 }
 
 export default function ArticlePageView({ dictionary, locale, article }: {

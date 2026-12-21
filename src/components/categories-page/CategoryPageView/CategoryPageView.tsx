@@ -149,7 +149,7 @@ function CategoryPageContent({
                     returnHref={returnHref}
                     returnLabel={returnLabel}
                     hero={content.hero}
-                    exploreLabel={resolved ? locale === "en" ? `Explore ${resolved.category.name} Tarot Spreads` : locale === "ru" ? `Изучить расклады Таро: ${resolved.category.name}` : `Переглянути розклади Таро: ${resolved.category.name}` : undefined}
+                    exploreLabel={resolved ? dictionary.categoryCopy.explore.replace("{name}", resolved.category.name) : undefined}
                     scrollTargetId={hasMultipleSpreads ? "category-spreads" : "category-learning"}
                   />
                 </div>

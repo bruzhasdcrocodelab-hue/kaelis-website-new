@@ -24,7 +24,7 @@ export function proxy(request: NextRequest) {
     url.pathname = redirect.destination;
     return NextResponse.redirect(url, redirect.status);
   }
-  if (/^\/(?:en|ru|ua)\/tarot\/(?:dreams\/dream|hidden\/secret)$/.test(pathname)) {
+  if (isUrlLocale(prefix) && /^\/[a-z]{2}\/tarot\/(?:dreams\/dream|hidden\/secret)$/.test(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.replace(/\/(?:dream|secret)$/, "");
     return NextResponse.redirect(url, 301);

@@ -6,8 +6,8 @@ import TarotCardsPageView, {
   tarotCardsCopy,
 } from "@/components/tarot-cards/TarotCardsPageView";
 import { dictionaries } from "@/lang";
-import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
-import { ogImagePath, siteOrigin } from "@/lib/seo";
+import { isUrlLocale, languageAlternates, localizedHref, toLocale } from "@/lib/routing";
+import { ogImagePath, openGraphLocale, siteOrigin } from "@/lib/seo";
 import { getTarotGuideCards } from "@/lib/tarotCardPages";
 
 export const revalidate = 3600;
@@ -30,6 +30,22 @@ const seo = {
     description:
       "Дізнайтеся значення всіх 78 карт Таро. Шукайте карти за назвою, переглядайте аркани й масті, читайте значення у прямому та перевернутому положенні.",
   },
+  es: {
+    title: "Significado de las 78 cartas del tarot – Kaelis",
+    description: "Explora los arcanos mayores y los cuatro palos. Busca una carta y descubre su significado al derecho y al revés."
+  },
+  pl: {
+    title: "Znaczenie 78 kart tarota – Kaelis",
+    description: "Poznaj Wielkie Arkana i cztery kolory. Wyszukaj kartę i sprawdź jej znaczenie w pozycji prostej i odwróconej."
+  },
+  de: {
+    title: "Bedeutung aller 78 Tarotkarten – Kaelis",
+    description: "Erkunde die Großen Arkana und die vier Farben. Finde heraus, was jede Karte aufrecht und umgekehrt bedeutet."
+  },
+  fr: {
+    title: "Signification des 78 cartes du tarot – Kaelis",
+    description: "Explorez les arcanes majeurs et les quatre suites. Cherchez une carte et découvrez son sens à l’endroit et à l’envers."
+  },
 } as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -44,20 +60,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: entry.description,
     alternates: {
       canonical,
-      languages: {
-        en: localizedHref("en", "/tarot/cards"),
-        ru: localizedHref("ru", "/tarot/cards"),
-        uk: localizedHref("uk", "/tarot/cards"),
-        "x-default": localizedHref("en", "/tarot/cards"),
-      },
+      languages: languageAlternates(() => "/tarot/cards"),
     },
     openGraph: {
       type: "website",
       title: entry.title,
       description: entry.description,
       url: canonical,
-      locale:
-        language === "uk" ? "uk_UA" : language === "ru" ? "ru_RU" : "en_US",
+      locale: openGraphLocale(language),
       images: [
         { url: ogImagePath, width: 1200, height: 630, alt: entry.title },
       ],
@@ -77,6 +87,7 @@ export default async function TarotCardsPage({ params }: Props) {
   const language = toLocale(locale);
   const title = seo[language].title;
   const cards = await getTarotGuideCards(language);
+  const publishedCards = cards.filter(card => card.hasPage);
   return (
     <>
       <RouteAnalytics pathname={`/${locale}/tarot/cards`} pageTitle={title} />
@@ -92,8 +103,8 @@ export default async function TarotCardsPage({ params }: Props) {
           ).toString(),
           mainEntity: {
             "@type": "ItemList",
-            numberOfItems: cards.length,
-            itemListElement: cards.map((card, index) => ({
+            numberOfItems: publishedCards.length,
+            itemListElement: publishedCards.map((card, index) => ({
               "@type": "ListItem",
               position: index + 1,
               name: card.name[language],

@@ -1,5 +1,3 @@
-import type { Locale } from "@/lang";
-
 export const tarotCardPageContent = {
   en: {
     roman: "IX",
@@ -242,7 +240,7 @@ export const tarotCardPageContent = {
   },
 } as const;
 
-export type TarotCardPageCopy = (typeof tarotCardPageContent)[Locale] & {
+export type TarotCardPageCopy = (typeof tarotCardPageContent)[keyof typeof tarotCardPageContent] & {
   meaningHeading?: string;
   faqHeading?: string;
   combinationIntro?: string;

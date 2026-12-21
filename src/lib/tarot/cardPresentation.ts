@@ -1,4 +1,4 @@
-import type { Locale } from "@/lang";
+import { locales, type Locale } from "../../lang/locales";
 import { tarotDeck, type TarotCard } from "../tarotDeck";
 import type { Reading } from "./reading";
 
@@ -29,7 +29,7 @@ export function presentCards(reading: Reading, locale: Locale): PresentedCard[] 
     const art = artFromImage(card.image) ?? artByName.get(key) ?? artByName.get(normalize(aliases[key] ?? ""));
     const name = card.name ?? art?.name[locale] ?? card.position;
     const [x, y] = reading.tarot.matrix[card.position];
-    return { slug: card.position, position: card.position, name: { en: name, ru: name, uk: name },
+    return { slug: card.position, position: card.position, name: Object.fromEntries(locales.map(language => [language, name])) as Record<Locale, string>,
       image: art?.image ?? "/images/cards/default-card.png",
       missingArt: !art,
       description: [card.description, reading.reading?.cards.find(c => c.position === card.position)?.text].filter(Boolean).join("\n\n"),

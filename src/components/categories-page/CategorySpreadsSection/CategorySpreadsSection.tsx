@@ -1,3 +1,4 @@
+import { dictionaries } from "@/lang";
 import Link from "@/components/reading/ReadingLink";
 import type { Locale } from "@/lang";
 import type { CSSProperties } from "react";
@@ -7,8 +8,8 @@ import type { TarotPageContent } from "@/lib/categories/tarotPage";
 import styles from "./CategorySpreadsSection.module.css";
 
 export default function CategorySpreadsSection({ locale, categorySlug, categoryName, spreads, currentSlug, section, cards }: { locale: Locale; categorySlug: string; categoryName: string; spreads: TarotSpread[]; currentSlug?: string; section?: TarotPageContent["spreadsSection"]; cards: Record<string, Pick<TarotPageContent["hero"], "shortDescription" | "iconPath">> }) {
-  const heading = section?.heading || (locale === "en" ? `Choose a ${categoryName} Tarot Spread` : locale === "ru" ? `Выберите расклад Таро: ${categoryName}` : `Оберіть розклад Таро: ${categoryName}`);
-  const description = section?.description || (locale === "en" ? "Find a spread for the question you want to explore." : locale === "ru" ? "Найдите расклад для вопроса, который хотите исследовать." : "Знайдіть розклад для питання, яке хочете дослідити.");
+  const heading = section?.heading || dictionaries[locale].categoryCopy.spreadsHeading.replace("{name}", categoryName);
+  const description = section?.description || dictionaries[locale].categoryCopy.spreadsDescription;
   return (
     <section id="category-spreads" className={styles.section}>
       <div className={styles.head}>

@@ -1186,5 +1186,133 @@
       "title": "Kaelis",
       "description": "Kaelis helps you understand yourself through astrology and Tarot: natal chart, destiny matrix, affirmations, and personalized daily recommendations."
     }
+  },
+  "es": {
+    "/": {
+      "title": "Tarot con IA en línea – Kaelis",
+      "description": "Explora las tiradas de tarot con IA de Kaelis. Elige un tema, formula tu pregunta y encuentra nuevas perspectivas.",
+      "image": {
+        "alt": "Una mujer saca una carta de tarot junto a una ventana al atardecer.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "/tarot": {
+      "title": "Tiradas de tarot gratis en línea – Kaelis",
+      "description": "Elige una tirada de tarot con IA sobre amor, trabajo, familia o una decisión. Escribe tu pregunta y explora lo que sugieren las cartas.",
+      "image": {
+        "alt": "Una mujer estudia varias tiradas de tarot sobre una mesa, vistas desde arriba.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "/faq": {
+      "title": "Preguntas frecuentes sobre Kaelis y el tarot",
+      "description": "Respuestas a las preguntas más frecuentes sobre Kaelis, el tarot con IA y el funcionamiento del sitio.",
+      "image": {
+        "alt": "Una mujer señala el esquema de una tirada en un libro abierto junto a varias cartas.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/72ea0604405f1b5e5fc5b720184a85863c6c500f-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  "pl": {
+    "/": {
+      "title": "Tarot z AI online – Kaelis",
+      "description": "Poznaj rozkłady tarota z AI w Kaelis. Wybierz temat, zadaj pytanie i spójrz na swoją sytuację z nowej perspektywy.",
+      "image": {
+        "alt": "Kobieta losuje kartę tarota przy oknie o zachodzie słońca.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "/tarot": {
+      "title": "Darmowe rozkłady tarota online – Kaelis",
+      "description": "Wybierz rozkład tarota z AI na miłość, pracę, rodzinę lub trudną decyzję. Zadaj pytanie i odkryj, co podpowiadają karty.",
+      "image": {
+        "alt": "Kobieta przygląda się kilku rozkładom kart na stole, widok z góry.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "/faq": {
+      "title": "Pytania o Kaelis i rozkłady tarota",
+      "description": "Odpowiedzi na najczęściej zadawane pytania o Kaelis, rozkłady tarota z AI i korzystanie z witryny.",
+      "image": {
+        "alt": "Kobieta wskazuje schemat rozkładu w otwartej książce obok kart tarota.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/72ea0604405f1b5e5fc5b720184a85863c6c500f-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  "de": {
+    "/": {
+      "title": "Tarot online mit KI – Kaelis",
+      "description": "Entdecke Tarot-Legungen mit KI auf Kaelis. Wähle ein Thema, stell eine Frage und gewinne neue Perspektiven.",
+      "image": {
+        "alt": "Eine Frau zieht am Fenster bei Sonnenuntergang eine Tarotkarte.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "/tarot": {
+      "title": "Kostenlose Online-Tarot-Legungen – Kaelis",
+      "description": "Wähle eine Tarot-Legung mit KI zu Liebe, Beruf, Familie oder einer Entscheidung. Stell deine Frage und erkunde die Karten.",
+      "image": {
+        "alt": "Blick von oben auf eine Frau, die mehrere Tarot-Legungen am Tisch betrachtet.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "/faq": {
+      "title": "Häufige Fragen zu Kaelis und Tarot",
+      "description": "Antworten auf häufige Fragen zu Kaelis, Tarot-Legungen mit KI und zur Nutzung der Website.",
+      "image": {
+        "alt": "Eine Frau zeigt in einem Buch neben Tarotkarten auf das Schema einer Legung.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/72ea0604405f1b5e5fc5b720184a85863c6c500f-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  "fr": {
+    "/": {
+      "title": "Tarot en ligne avec l’IA – Kaelis",
+      "description": "Découvrez les tirages de tarot avec l’IA de Kaelis. Choisissez un thème, posez une question et explorez de nouvelles perspectives.",
+      "image": {
+        "alt": "Une femme tire une carte de tarot près d’une fenêtre au coucher du soleil.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "/tarot": {
+      "title": "Tirages de tarot gratuits en ligne – Kaelis",
+      "description": "Choisissez un tirage de tarot avec l’IA sur l’amour, le travail, la famille ou une décision. Posez votre question et explorez les cartes.",
+      "image": {
+        "alt": "Vue de dessus d’une femme qui étudie plusieurs tirages de tarot sur une table.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "/faq": {
+      "title": "Questions fréquentes sur Kaelis et le tarot",
+      "description": "Les réponses à vos questions sur Kaelis, les tirages de tarot avec l’IA et l’utilisation du site.",
+      "image": {
+        "alt": "Une femme montre le schéma d’un tirage dans un livre ouvert à côté de cartes de tarot.",
+        "url": "https://cdn.sanity.io/images/jcsmje02/production/72ea0604405f1b5e5fc5b720184a85863c6c500f-1200x630.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    }
   }
 }

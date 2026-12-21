@@ -20,6 +20,7 @@ export interface CategoriesListViewProps {
   dictionary: Dictionary;
   locale: Locale;
   children?: ReactNode;
+  publishedSlugs: string[];
   categoryCards: Record<string, Pick<TarotPageContent["hero"], "shortDescription">>;
 }
 
@@ -28,6 +29,7 @@ export default function CategoriesListView({
   locale,
   children,
   categoryCards,
+  publishedSlugs,
 }: CategoriesListViewProps) {
   const { state, retry } = useCategories();
   return (
@@ -66,6 +68,7 @@ export default function CategoriesListView({
           locale={locale}
           categories={state.data}
           categoryCards={categoryCards}
+          publishedSlugs={publishedSlugs}
         />}
         {state.status !== "success" && <div className={styles.pending}><CatalogStatus locale={locale} status={state.status} retry={retry} /></div>}
         {state.status === "success" && state.data.length === 0 && <CatalogStatus locale={locale} status="empty" />}
