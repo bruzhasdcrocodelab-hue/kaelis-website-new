@@ -46,7 +46,8 @@
   padding-right: 20px;
   margin-left: 20px;
   font-size: clamp(var(--text-4xl), 4.381vw + 22.91px, 86px);
-  letter-spacing: clamp(-3px, 0.286vw - 4.11px, 0px);
+  letter-spacing: clamp(-2px, 0.286vw - 4.11px, 0px);
+  /* letter-spacing: clamp(-3px, 0.286vw - 4.11px, 0px); */
 }
 
 .description {

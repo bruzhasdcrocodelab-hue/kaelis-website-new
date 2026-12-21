@@ -28,6 +28,7 @@
 .content h3 {
   margin-top: 36px;
   font-size: var(--text-2xl);
+  letter-spacing: -1px;
 }
 
 .content h4,
@@ -42,7 +43,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 0;
   padding-left: 24px;
 }
 
@@ -81,5 +81,6 @@
   .content h2 {
     margin-top: 36px;
     font-size: var(--text-2xl);
+    letter-spacing: -1px;
   }
 }

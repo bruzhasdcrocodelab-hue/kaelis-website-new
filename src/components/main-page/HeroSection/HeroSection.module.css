@@ -64,7 +64,8 @@
     1.502vw + 26.37px,
     48px
   );
-  letter-spacing: clamp(-3px, 0.01127vw - 3.042px, -2.88px);
+  letter-spacing: clamp(-2px, 0.01127vw - 3.042px, -2.88px);
+  /* letter-spacing: clamp(-3px, 0.01127vw - 3.042px, -2.88px); */
 }
 
 .titleRow {
@@ -94,7 +95,7 @@
     6.385vw + 24.06px,
     116px
   );
-  letter-spacing: clamp(-11.6px, -0.8075vw + 0.028px, -3px);
+  letter-spacing: clamp(-11.6px, -0.8075vw + 0.028px, -2px);
 }
 
 .description {
