@@ -72,6 +72,7 @@ export default function LanguageSelector({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const queuedSelection = useRef<{ locale: Locale; pathname: string } | null>(null);
   const menuId = useId();
   const isClient = useIsClient();
   const isMobile = useMediaQuery(MOBILE_QUERY);
@@ -124,7 +125,25 @@ export default function LanguageSelector({
 
   function handleSelect(next: Locale) {
     setOpen(false);
-    if (next === locale || pending) return;
+    if (next === locale || pending || queuedSelection.current) return;
+
+    if (isMobile) {
+      queuedSelection.current = { locale: next, pathname };
+      return;
+    }
+
+    switchLocale(next);
+  }
+
+  function handleSheetExit() {
+    const selection = queuedSelection.current;
+    queuedSelection.current = null;
+    if (selection?.pathname === pathname) {
+      switchLocale(selection.locale);
+    }
+  }
+
+  function switchLocale(next: Locale) {
     setSwitchError(false);
     startTransition(async () => {
       try {
@@ -239,10 +258,11 @@ export default function LanguageSelector({
           document.body
         )}
 
-      {isMobile && (
+      {isClient && (
         <BottomSheetSelect<Locale>
-          open={open}
+          open={open && isMobile}
           onClose={() => setOpen(false)}
+          onExitComplete={handleSheetExit}
           options={LOCALE_ORDER.map((item) => ({
             value: item,
             label: languageNames[item],

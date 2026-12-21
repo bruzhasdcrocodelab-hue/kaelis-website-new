@@ -132,6 +132,23 @@
     rgb(227.2265, 146.5364, 247.3990) 55%,
     #f6f6fa 75%
   );
+  /* The mobile home background includes the glow in its color stops. */
+  --gradient-home-page-mobile: linear-gradient(
+    180deg,
+    #120e2b 0%,
+    #221649 10%,
+    #331e67 19.7%,
+    #523091 30%,
+    #643aa6 35.27%,
+    #7647b5 40%,
+    #9962d2 49.6%,
+    #b77ee1 60%,
+    #cc94eb 70%,
+    #daadf5 80%,
+    #e5bff6 85%,
+    #f0d4f9 90%,
+    #f2e1f9 100%
+  );
   --gradient-main-bg-mobile: linear-gradient(
     180deg,
     #110D2B 0%,

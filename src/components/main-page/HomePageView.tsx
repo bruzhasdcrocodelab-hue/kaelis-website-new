@@ -11,7 +11,6 @@ export default function HomePageView({ locale, dictionary }: { locale: Locale; d
 
   return (
     <div className={styles.page} data-home-page>
-      <div className={styles.backgroundGradientMobile} aria-hidden />
       <div className={styles.backgroundImage} aria-hidden>
         <div className={styles.backgroundGradientCanvas} />
       </div>
