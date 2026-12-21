@@ -229,8 +229,10 @@
   --text-xxxs: 10px;
   /* All type styles use 100% line-height and 400 weight unless noted. */
   /* Bona Nova SC — default (Regular) letter-spacing per size */
-  --tracking-bona-4xl: -3px;
-  --tracking-bona-3xl: -3px;
+  --tracking-bona-4xl: -2.5px;
+  /* --tracking-bona-4xl: -3px; */
+  --tracking-bona-3xl: -2px;
+  /* --tracking-bona-3xl: -3px; */
   --tracking-bona-2xl: -2px;
   --tracking-bona-xl: -1px;
   --tracking-bona-lg: 0px;

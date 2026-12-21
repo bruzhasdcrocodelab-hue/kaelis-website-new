@@ -109,7 +109,8 @@
 
   .title {
     font-size: clamp(56px, 5.5vw + 1rem, 80px);
-    letter-spacing: -3px;
+    letter-spacing: -2px;
+    /* letter-spacing: -3px; */
     line-height: var(--leading-heading);
     padding-inline: .15em;
   }

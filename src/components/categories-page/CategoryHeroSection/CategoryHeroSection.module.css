@@ -65,7 +65,8 @@
   overflow-wrap: anywhere;
   word-break: normal;
   font-size: clamp(56px, 3.75vw, 72px);
-  letter-spacing: -3px;
+  letter-spacing: -2px;
+  /* letter-spacing: -3px; */
 }
 
 .titleWord {
@@ -161,7 +162,7 @@
   .title {
     margin-bottom: 0;
     font-size: 48px;
-    letter-spacing: -3px;
+    letter-spacing: -2px;
   }
 
   .readingsButton {
