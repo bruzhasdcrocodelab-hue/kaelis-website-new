@@ -47,10 +47,6 @@
   filter: blur(13.770833cqw);
 }
 
-.backgroundGradientMobile {
-  display: none;
-}
-
 .patternCenter {
   position: absolute;
   top: 9.722vw;
@@ -124,26 +120,20 @@
   }
 }
 
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .page {
+    background-image: var(--gradient-home-page-mobile);
+  }
+
+  .backgroundImage {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .page {
     border-radius: 0;
     border: none;
-  }
-
-  /* .backgroundImage {
-    display: none;
-  } */
-
-  .backgroundGradientMobile {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 302.564vw;
-    background: var(--gradient-main-bg-mobile);
-    pointer-events: none;
-    z-index: 0;
   }
 
   .patternCenter,

@@ -15,6 +15,7 @@ export interface BottomSheetOption<T extends string> {
 export interface BottomSheetSelectProps<T extends string> {
   open: boolean;
   onClose: () => void;
+  onExitComplete?: () => void;
   options: BottomSheetOption<T>[];
   selectedValue: T;
   onSelect: (value: T) => void;
@@ -26,15 +27,27 @@ const SHEET_TRANSITION = { duration: 0.32, ease: [0.32, 0.72, 0, 1] as const };
 const DRAG_CLOSE_OFFSET = 90;
 const DRAG_CLOSE_VELOCITY = 500;
 
-export default function BottomSheetSelect<T extends string>({ open, ...props }: BottomSheetSelectProps<T>) {
+export default function BottomSheetSelect<T extends string>({
+  open,
+  onExitComplete,
+  ...props
+}: BottomSheetSelectProps<T>) {
   if (typeof document === "undefined") return null;
   return createPortal(
-    <AnimatePresence>{open && <SheetContent {...props} />}</AnimatePresence>,
+    <AnimatePresence onExitComplete={onExitComplete}>
+      {open && <SheetContent {...props} />}
+    </AnimatePresence>,
     document.body,
   );
 }
 
-function SheetContent<T extends string>({ onClose, options, selectedValue, onSelect, labelledBy }: Omit<BottomSheetSelectProps<T>, "open">) {
+function SheetContent<T extends string>({
+  onClose,
+  options,
+  selectedValue,
+  onSelect,
+  labelledBy,
+}: Omit<BottomSheetSelectProps<T>, "open" | "onExitComplete">) {
   const rootRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
@@ -129,6 +142,7 @@ function SheetContent<T extends string>({ onClose, options, selectedValue, onSel
                         hasDetail ? styles.optionDetail : ""
                       } ${isActive ? styles.optionActive : ""}`}
                       onClick={() => {
+                        if (!present) return;
                         onSelect(option.value);
                         onClose();
                       }}
