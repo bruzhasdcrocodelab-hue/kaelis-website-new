@@ -1,6 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-const faqTextField = (name: 'question' | 'answer', title: string) => defineField({
+export const linkedTextField = <Name extends string>(name: Name, title: string) => defineField({
   name,
   title,
   type: 'array',
@@ -43,8 +43,8 @@ export default defineType({
   title: 'FAQ item',
   type: 'object',
   fields: [
-    faqTextField('question', 'Question'),
-    faqTextField('answer', 'Answer'),
+    linkedTextField('question', 'Question'),
+    linkedTextField('answer', 'Answer'),
   ],
   preview: {
     select: {title: 'question'},

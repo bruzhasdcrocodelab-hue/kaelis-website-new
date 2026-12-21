@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {linkedTextField} from './tarotFaqItem'
 
 export default defineType({
   name: 'tarotPageHero',
@@ -24,11 +25,11 @@ export default defineType({
     }),
     defineField({
       name: 'description',
-      title: 'Hero description',
+      title: 'Legacy hero description',
       type: 'text',
-      rows: 5,
-      validation: (Rule) => Rule.required(),
+      hidden: true,
     }),
+    linkedTextField('descriptionContent', 'Hero description'),
     defineField({
       name: 'iconPath',
       title: 'Spread icon path',

@@ -4,7 +4,8 @@ import type {Locale} from "@/lang";
 export interface TarotPageHero {
   h1: string;
   shortDescription: string;
-  description: string;
+  description?: string;
+  descriptionContent?: PortableTextBlock[];
   iconPath?: string;
 }
 
