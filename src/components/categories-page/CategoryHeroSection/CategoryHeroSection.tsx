@@ -1,12 +1,43 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import Link from "@/components/reading/ReadingLink";
 import type { Dictionary, Locale } from "@/lang";
 import type { TarotCategory, TarotSpread } from "@/lib/categories/catalog";
 import SubcategoryRing from "@/components/categories-page/SubcategoryRing";
 import CategoryTitle from "./CategoryTitle";
 import type { TarotPageHero } from "@/lib/categories/tarotPage";
 import styles from "./CategoryHeroSection.module.css";
+
+const lilaHelpUrl = "https://lila.help/";
+const lilaHelpLink = /(https:\/\/lila\.help(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/?)(?![\w/?#-]|\.[\w-])/gi;
+
+const descriptionComponents: PortableTextComponents = {
+  block: {
+    normal: ({ children, index }) => <>{index > 0 && " "}{children}</>,
+  },
+  marks: {
+    link: ({ value, children }) => {
+      const href = typeof value?.href === "string" ? value.href.trim() : "";
+      if (/^\/(?![/\\])/.test(href)) {
+        return <Link className={styles.textLink} href={href}>{children}</Link>;
+      }
+      if (!/^https?:\/\//i.test(href)) return <>{children}</>;
+
+      return (
+        <a
+          className={styles.textLink}
+          href={href}
+          target={value?.openInNewTab ? "_blank" : undefined}
+          rel={value?.openInNewTab ? "noreferrer" : undefined}
+        >
+          {children}
+        </a>
+      );
+    },
+  },
+};
 
 export interface CategoryHeroSectionProps {
   dictionary: Dictionary["categoryPage"];
@@ -40,6 +71,7 @@ export default function CategoryHeroSection({
       ? "Задайте свой вопрос об отношениях или выберите расклад для вашей ситуации."
       : "Поставте своє питання про стосунки або виберіть розклад для своєї ситуації.";
   const router = useRouter();
+  const description = hero?.description || fallbackDescription;
 
   return (
     <section className={styles.section}>
@@ -50,7 +82,15 @@ export default function CategoryHeroSection({
             <div className={styles.titleWrap}>
               <CategoryTitle title={hero?.h1 || current.name} locale={locale} />
               <p className={`font-instrument-sm ${styles.description}`}>
-                {hero?.description || fallbackDescription}
+                {hero?.descriptionContent?.length ? (
+                  <PortableText value={hero.descriptionContent} components={descriptionComponents} />
+                ) : description.split(lilaHelpLink).map((part, index) =>
+                  index % 2 === 0 ? part : (
+                    <a key={index} className={styles.textLink} href={lilaHelpUrl}>
+                      {lilaHelpUrl}
+                    </a>
+                  ),
+                )}
               </p>
             </div>
           </div>
