@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { API_BASE } from "./src/lib/config/constants";
 import { BACKEND_ORIGIN } from "./src/lib/config/env";
+import { urlLocales } from "./src/lib/routing";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -19,6 +20,19 @@ const nextConfig: NextConfig = {
       { pathname: "/**", search: "" },
       { pathname: "/images/cards/deck/**", search: "?v=complete" },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: `/:locale(${urlLocales.join("|")})/:path*`,
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "Bingbot: ai-grounding:disallow",
+          },
+        ],
+      },
+    ];
   },
   async rewrites() {
     return [

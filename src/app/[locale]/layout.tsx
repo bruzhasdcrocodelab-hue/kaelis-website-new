@@ -43,6 +43,8 @@ export default async function LocaleLayout({ children, params }: {
   const url = new URL(localizedHref(language), siteOrigin).toString();
   return <html lang={htmlLang[language]} className={`${baskervvilleSc.variable} ${cormorantGaramond.variable} ${manrope.variable} h-full antialiased`}>
     <head>
+      {/* Keep the legacy Bing AI preference during Microsoft's transition. */}
+      <meta name="bingbot" content="noarchive" />
       <meta name="google-site-verification" content="g-jH6mhfzaLWhtC-UJdgtCxQA1kFZ06dp-Vqyn5w5zQ" />
       <meta name="p:domain_verify" content="b5232c348e81fab7431587158e2e07e5" />
     </head>
