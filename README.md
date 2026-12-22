@@ -73,11 +73,14 @@ spreads route, so the global spread list is assembled from category-specific
 responses. Speaker loading uses `/api/kaelis/v2/tarot/speakers` and normalizes
 the v2 SVG icon, image and access fields. Reading creation uses
 `/api/kaelis/v2/tarot/readings` with `category_id`, `spread_id` and `speaker_id`.
-Reading result retrieval still uses the separate v1 session
-(`kaelis.guest-session`) until that contract is migrated. A live check found
+After creation, `/api/kaelis/v2/tarot/readings/{id}/answer` starts generation;
+`GET /api/kaelis/v2/tarot/readings/{id}` retrieves and polls the result. The
+WebSocket config and authorization still use the separate v1 session
+(`kaelis.guest-session`). The v2 reading flow ignores message URLs in socket
+events and polls by the numeric reading ID. A live check found
 that the v2 guest currently receives `403 ONBOARDING_REQUIRED` for categories.
-The v2 catalog, speakers and creation contracts have mocked success tests, but
-must be retested against staging after backend access is changed. `apiFetch` continues
+The v2 catalog, speaker, creation and result flows have mocked response tests,
+but must be retested against staging after backend access is changed. `apiFetch` continues
 to use v1; `apiV2Fetch` uses v2. A 401 clears only the matching session, and
 requests are not automatically replayed.
 

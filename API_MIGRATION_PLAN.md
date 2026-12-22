@@ -73,10 +73,13 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 
 ### 5. Получение расклада и интерпретации
 
-- `GET /api/tarot/reading/{id}` — получение расклада и резервный опрос статуса.
-- `GET /api/chat/{chat_id}/message/{id}` — сообщение, адрес которого приходит в событии WebSocket.
+- v2: `GET /api/v2/tarot/readings/{id}` — получение расклада и резервный опрос статуса.
+- v2: `POST /api/v2/tarot/readings/{id}/answer` — начать генерацию трактовки после явного действия пользователя.
+- WebSocket событие сообщает об изменении; сайт повторно читает расклад по собственному числовому ID. Не загружать адрес сообщения из события.
 
-Сверить статусы готовности, поля расклада/карт/интерпретации, ошибки и правила формирования URL сообщения. Сохранить проверку, запрещающую отправлять токен на чужой origin или произвольный путь.
+Сверить статусы готовности (`locked`, `pending`, `ready`, `failed`), поля расклада/карт/интерпретации и тарифные ошибки. Общий путь ответа v2 возвращает расклад целиком; прежний v1 message URL больше не нужен, поэтому Bearer-токен не отправляется по адресу из события.
+
+Публичный доступ и ответ с готовой трактовкой пока не проверены live. Успешные ответы моделируются тестами, staging перепроверить после backend изменений.
 
 ### 6. WebSocket-конфигурация и авторизация канала
 
@@ -103,8 +106,8 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 | Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/spreads?category_id=…` | Расклады категории и агрегированный список | `src/lib/categories/catalog.ts`, `src/lib/categories/server.ts`, `scripts/verify-public-catalog.mjs` |
 | Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/speakers` | Ведущие: SVG иконка, изображение, доступ | `src/lib/tarot/reading.ts` |
 | Реализован по контракту; staging retest ждёт backend | v2 `POST /api/v2/tarot/readings` | Создание с `category_id`, `spread_id`, `speaker_id` | `src/lib/tarot/reading.ts` |
-| Ожидает сверки | `GET /api/tarot/reading/{id}` | Получение/проверка результата | `src/lib/tarot/reading.ts` |
-| Ожидает сверки | `GET /api/chat/{chat_id}/message/{id}` | Ответ по событию WebSocket | `src/lib/tarot/useReading.ts`, `src/lib/tarot/reading.ts` |
+| Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/readings/{id}` | Получение и polling результата | `src/lib/tarot/reading.ts`, `src/lib/tarot/useReading.ts` |
+| Реализован по контракту; staging retest ждёт backend | v2 `POST /api/v2/tarot/readings/{id}/answer` | Явный запуск генерации ответа | `src/lib/tarot/reading.ts`, `src/lib/tarot/useReading.ts` |
 | Ожидает сверки | `GET /api/configuration` | Параметры WebSocket | `src/lib/tarot/socket.ts` |
 | Ожидает сверки | `POST /broadcasting/auth` | Доступ к приватному каналу | `src/lib/tarot/socket.ts`, `next.config.ts` |
 
@@ -132,5 +135,9 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 - **Создание v2 — контракт:** `POST /tarot/readings` с `question`, `category_id`, `spread_id`, `speaker_id`; ответ содержит `spread`, `cards`, `chat_id`, `reading`.
 - **Создание v2 — реализация:** запрос и поля тела переведены на v2; ответ адаптируется в текущую модель сайта. Ошибки ответа сохраняются. Получение/опрос результата пока остаётся на v1.
 - **Создание v2 — тестовый статус:** успешный ответ и адаптация смоделированы тестом. Live доступ не проверен; возможны onboarding и тарифные ограничения.
-- **Обязательная перепроверка создания после backend изменения:** отправить реальный запрос по выбранным v2 ID; проверить новый расклад и затем совместимость его ID с текущим v1 polling/результатом.
-- **Следующий шаг миграции:** получение расклада и результата — `GET /api/tarot/reading/{id}` и обработка сообщения WebSocket, адрес которого приходит из события.
+- **Обязательная перепроверка создания после backend изменения:** отправить реальный запрос по выбранным v2 ID; проверить новый расклад и совместимость ID с последующим v2 answer/GET.
+- **Результат v2 — контракт:** `POST /tarot/readings/{id}/answer` запускает генерацию после действия пользователя; `GET /tarot/readings/{id}` возвращает текущий статус и расклад с трактовкой, когда она готова.
+- **Результат v2 — реализация:** после создания сайт запускает answer endpoint; polling читает v2 ресурс. Событие WebSocket инициирует GET по ID текущего расклада; URL сообщения из события больше не запрашивается.
+- **Результат v2 — тестовый статус:** моделируются create/answer/GET ответы и статусы; live доступ не подтверждён.
+- **Обязательная перепроверка результата после backend изменения:** создать расклад, запустить генерацию, получить `pending` → `ready` через событие/polling; проверить `failed` и `TAROT_PLAN_REQUIRED`.
+- **Следующий шаг миграции:** WebSocket-конфигурация, канал и форма события v2 (`GET /api/configuration`, `POST /broadcasting/auth` и realtime event контракт из рабочего приложения).

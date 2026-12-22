@@ -75,6 +75,22 @@ test("creation preserves onboarding failures from v2 without retrying on v1", as
   assert.equal(calls[0].path, "/tarot/readings");
   assert.equal(calls[0].version, 2);
 });
+test("answer generation uses the v2 answer action and polling reads the v2 resource", async () => {
+  calls = [];
+  globalThis.__tarotFetchV2 = async (path, init) => {
+    calls.push({ path, init, version: 2 });
+    return Response.json({ data: { ...v2ReadingFixture, answer_status: path.endsWith("/answer") ? "pending" : "ready" } });
+  };
+  const signal = new AbortController().signal;
+  const requested = await api.requestReadingAnswer("10", "en", signal);
+  const fetched = await api.fetchReading("10", "en", signal);
+  assert.equal(calls[0].path, "/tarot/readings/10/answer");
+  assert.equal(calls[0].init.method, "POST");
+  assert.equal(calls[1].path, "/tarot/readings/10");
+  assert.equal(calls[1].init.method, undefined);
+  assert.equal(requested.answerStatus, "pending");
+  assert.equal(fetched.answerStatus, "ready");
+});
 test("speaker 403 is an API failure and does not fall back to v1", async () => {
   calls = [];
   globalThis.__tarotFetchV2 = async (path, init) => {
@@ -149,9 +165,4 @@ test("rejects missing, duplicated and unmapped cards instead of inventing a layo
   assert.throws(() => api.normalizeReading({ ...fixture, cards: [fixture.cards[0]] }));
   assert.throws(() => api.normalizeReading({ ...fixture, cards: [fixture.cards[0], fixture.cards[0]] }));
   assert.throws(() => api.normalizeReading({ ...fixture, tarot: { id: 1, matrix: { 1: [0, NaN] } } }));
-});
-test("only accepts message URLs for this backend and this reading's chat", () => {
-  assert.equal(api.messagePath("https://stagtest.kaelisai.com/api/chat/20/message/3", "20"), "/chat/20/message/3");
-  assert.equal(api.messagePath("/chat/20/message/3", "20"), "/chat/20/message/3");
-  for (const path of ["https://evil.test/api/chat/20/message/3", "/chat/21/message/3", "/chat/20/message/3?next=bad", "/user"]) assert.equal(api.messagePath(path, "20"), null);
 });

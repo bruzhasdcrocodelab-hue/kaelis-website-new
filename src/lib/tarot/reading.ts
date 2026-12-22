@@ -1,7 +1,6 @@
 import type { Locale } from "@/lang";
 import { apiFetch, apiV2Fetch } from "../api";
 import { API_PLATFORM, REQUEST_TIMEOUT_MS } from "../config/constants";
-import { BACKEND_ORIGIN } from "../config/env";
 
 export type Speaker = {
   id: string;
@@ -22,6 +21,7 @@ export type Reading = {
   id: string; chat_id: string; question: string;
   tarot: { id: string; matrix: Record<string, [number, number]> };
   cards: ReadingCard[]; reading: Interpretation | null;
+  answerStatus?: string;
 };
 export class TarotError extends Error {
   constructor(message: string, public status = 0, public responseBody?: unknown) { super(message); }
@@ -79,7 +79,8 @@ export function normalizeReading(value: unknown): Reading {
 }
 export function normalizeV2Reading(value: unknown): Reading {
   const data = record(value), spread = record(data.spread);
-  return normalizeReading({
+  if (typeof data.answer_status !== "string") throw new TarotError("Invalid reading status");
+  const reading = normalizeReading({
     id: data.id,
     chat_id: data.chat_id,
     question: data.question,
@@ -87,6 +88,7 @@ export function normalizeV2Reading(value: unknown): Reading {
     cards: data.cards,
     reading: data.reading,
   });
+  return { ...reading, answerStatus: data.answer_status };
 }
 export async function tarotRequest(path: string, locale: Locale, init: RequestInit = {}): Promise<unknown> {
   const headers = new Headers(init.headers);
@@ -101,8 +103,9 @@ export async function tarotRequest(path: string, locale: Locale, init: RequestIn
   }
   return record(body).data;
 }
-async function v2TarotRequest(path: string, locale: Locale, signal: AbortSignal): Promise<unknown> {
+async function v2TarotRequest(path: string, locale: Locale, signal: AbortSignal, init: RequestInit = {}): Promise<unknown> {
   const response = await apiV2Fetch(path, {
+    ...init,
     headers: { "Accept-Language": locale },
     signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
   });
@@ -148,28 +151,14 @@ export function readingPayload(question: string, categoryId: string, spreadId: s
   };
 }
 export async function createReading(payload: ReturnType<typeof readingPayload>, locale: Locale, signal: AbortSignal) {
-  const response = await apiV2Fetch("/tarot/readings", {
+  return normalizeV2Reading(await v2TarotRequest("/tarot/readings", locale, signal, {
     method: "POST",
-    headers: { "Accept-Language": locale },
     body: JSON.stringify(payload),
-    signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
-  });
-  const body = await response.json().catch(() => null);
-  if (!response.ok) {
-    const errors = body?.errors && Object.values(body.errors).flat().filter((value) => typeof value === "string").join(" ");
-    throw new TarotError(errors || body?.message || `Request failed (${response.status})`, response.status, body);
-  }
-  return normalizeV2Reading(record(body).data);
+  }));
 }
 export async function fetchReading(id: string, locale: Locale, signal: AbortSignal) {
-  return normalizeReading(await tarotRequest(`/tarot/reading/${apiId(id)}`, locale, { signal }));
+  return normalizeV2Reading(await v2TarotRequest(`/tarot/readings/${apiId(id)}`, locale, signal));
 }
-/** Never forward authorization to a URL supplied by an event without validating it. */
-export function messagePath(value: unknown, chatId: string): string | null {
-  if (typeof value !== "string") return null;
-  let url: URL;
-  try { url = new URL(value, `${BACKEND_ORIGIN}/api/`); } catch { return null; }
-  if (url.origin !== BACKEND_ORIGIN || url.search || url.hash || url.username || url.password) return null;
-  const path = url.pathname.replace(/^\/api(?=\/)/, "");
-  return new RegExp(`^/chat/${apiId(chatId)}/message/\\d+$`).test(path) ? path : null;
+export async function requestReadingAnswer(id: string, locale: Locale, signal: AbortSignal) {
+  return normalizeV2Reading(await v2TarotRequest(`/tarot/readings/${apiId(id)}/answer`, locale, signal, { method: "POST" }));
 }

@@ -2,7 +2,7 @@
 import { READING_TIMEOUT_MS, READING_POLL_INTERVAL_MS, READING_WATCHDOG_MS } from "../config/constants";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lang";
-import { createReading, fetchReading, loadSpeakers, messagePath, normalizeInterpretation, readingPayload, record, tarotRequest, TarotError, type Reading, type Speaker } from "./reading";
+import { createReading, fetchReading, loadSpeakers, readingPayload, requestReadingAnswer, TarotError, type Reading, type Speaker } from "./reading";
 import { connectReadingSocket, type AnswerEvent } from "./socket";
 import { readingMessages } from "./messages";
 import { useTarotStyle } from "@/components/TarotStyleProvider";
@@ -192,6 +192,12 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       stopPolling();
       closeSocket?.();
     };
+    const failReading = () => {
+      task.current = null;
+      clean();
+      activeReadings.delete(key);
+      updateReadingSession(key, state => ({ ...state, error: text.error }));
+    };
     signal.addEventListener("abort", clean, { once: true });
     const publish = (next: Reading) => {
       if (signal.aborted || next.id !== task.current?.id || task.current.reading) return;
@@ -210,7 +216,15 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
     const check = async () => {
       if (checking || signal.aborted || !task.current || task.current.reading) return;
       checking = true;
-      try { publish(await fetchReading(task.current.id, locale, signal)); }
+      try {
+        const next = await fetchReading(task.current.id, locale, signal);
+        if (signal.aborted) return;
+        if (next.answerStatus === "failed") {
+          failReading();
+          return;
+        }
+        publish(next);
+      }
       catch (cause) { report(cause); }
       finally { checking = false; }
     };
@@ -235,18 +249,8 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
     };
     const answer = async (event: AnswerEvent) => {
       if (signal.aborted || event.sender_type !== "tarot") return;
-      const item = task.current;
-      if (!item) { queued.push(event); return; }
-      if (item.reading) return;
-      const path = messagePath(event.url_message, item.chat_id);
-      if (!path) return;
-      try {
-        const data = record(await tarotRequest(path, locale, { signal }));
-        if (data.sender !== "tarot") return;
-        const interpretation = normalizeInterpretation(data.message);
-        if (interpretation) publish({ ...item, reading: interpretation });
-        else await check();
-      } catch (cause) { report(cause); startFallback(); }
+      if (!task.current) { queued.push(event); return; }
+      if (!task.current.reading) await check();
     };
     task.retry = async () => {
       if (signal.aborted) return;
@@ -258,8 +262,15 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       catch { signal.throwIfAborted(); fallback = true; }
       const payload = readingPayload(submittedQuestion, categoryId, spreadId, speakerId);
       task.analytics = startReading({ category_id: categoryId, spread_id: spreadId, locale });
-      const next = await createReading(payload, locale, signal);
+      const created = await createReading(payload, locale, signal);
+      const next = created.answerStatus === "locked"
+        ? await requestReadingAnswer(created.id, locale, signal)
+        : created;
       if (signal.aborted) return;
+      if (next.answerStatus === "failed") {
+        failReading();
+        return;
+      }
       task.current = next;
       if (next.reading && task.analytics && !task.analyticsCompleted) {
         task.analyticsCompleted = true;

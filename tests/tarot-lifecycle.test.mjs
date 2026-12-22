@@ -7,7 +7,7 @@ import ts from "typescript";
 const source = await readFile(new URL("../src/lib/tarot/useReading.ts", import.meta.url), "utf8");
 const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
 const speakers = [{ id: "2", icon: "psychologist", name: "Psychologist" }];
-const reading = { id: "10", chat_id: "20", question: "Old question", cards: [], reading: null };
+const reading = { id: "10", chat_id: "20", question: "Old question", cards: [], reading: null, answerStatus: "locked" };
 const interpretation = { sections: [{ title: "", text: "Late answer" }], cards: [] };
 
 // Exercise the hook's request lifetime without adding a React test renderer dependency.
@@ -15,7 +15,7 @@ function mount({ delayed = false, live = true } = {}) {
   const state = [], effects = [], pending = [], timers = new Set();
   const checks = [];
   let index = 0, flow, signal, finishCreate, socketClosed = 0, saved, receiveAnswer;
-  let now = 0, creations = 0, answerReady = false;
+  let now = 0, creations = 0, answerRequests = 0, answerReady = false;
   const sessionListeners = new Set();
   const publishSession = value => sessionListeners.forEach(listener => listener(value));
   const react = {
@@ -66,14 +66,11 @@ function mount({ delayed = false, live = true } = {}) {
         signal = requestSignal;
         return delayed ? new Promise(resolve => { finishCreate = resolve; }) : reading;
       },
+      requestReadingAnswer: async () => { answerRequests++; return { ...reading, answerStatus: "pending" }; },
       fetchReading: async id => {
         checks.push(id);
         return { ...reading, reading: answerReady ? interpretation : null };
       },
-      messagePath: url => url,
-      record: value => value,
-      tarotRequest: async () => ({ sender: "tarot", message: interpretation }),
-      normalizeInterpretation: value => value,
       TarotError: class extends Error {},
     },
     "./socket": {
@@ -103,7 +100,7 @@ function mount({ delayed = false, live = true } = {}) {
   };
   return {
     render, timers, checks,
-    get creations() { return creations; },
+    get creations() { return creations; }, get answerRequests() { return answerRequests; },
     get signal() { return signal; }, get socketClosed() { return socketClosed; },
     finish() { finishCreate(reading); },
     async advanceTo(time) {
@@ -116,7 +113,8 @@ function mount({ delayed = false, live = true } = {}) {
       await new Promise(resolve => setImmediate(resolve));
     },
     async deliverAnswer() {
-      receiveAnswer({ sender_type: "tarot", url_message: "/chat/20/message/30" });
+      answerReady = true;
+      receiveAnswer({ sender_type: "tarot" });
       await new Promise(resolve => setImmediate(resolve));
     },
     makeAnswerReady() { answerReady = true; },
@@ -203,6 +201,7 @@ test("the wait limit stops polling and a late socket answer still completes the 
   assert.equal(instance.render().error, "Waiting");
   assert.equal(instance.timers.size, 0);
   assert.equal(instance.socketClosed, 0);
+  assert.equal(instance.answerRequests, 1);
   await instance.deliverAnswer();
   assert.equal(instance.render().error, "");
   assert.equal(instance.render().reading.reading, interpretation);

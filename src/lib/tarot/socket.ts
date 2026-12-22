@@ -6,7 +6,7 @@ import type { Locale } from "@/lang";
 import { getGuestSession } from "../api";
 import { record, tarotRequest, TarotError } from "./reading";
 
-export type AnswerEvent = { sender_type?: string; sender_id?: string | number; url_message?: string };
+export type AnswerEvent = { sender_type?: string };
 export async function connectReadingSocket(locale: Locale, signal: AbortSignal,
   onAnswer: (event: AnswerEvent) => void, onReconnect: () => void, onDisconnect: () => void,
 ): Promise<() => void> {
