@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { faq, routing, seo, seoContent } from "./routing-fixture.mjs";
 
 test("localized links preserve logical pages, query, hash and backend language", () => {
-  for (const [locale, prefix] of [["en", "en"], ["ru", "ru"], ["uk", "ua"]]) {
+  for (const [locale, prefix] of [["en", "en"], ["ru", "ru"], ["uk", "ua"], ["es", "es"], ["pl", "pl"], ["de", "de"], ["fr", "fr"]]) {
     assert.equal(routing.localizedHref(locale), `/${prefix}`);
     assert.equal(routing.localizedHref(locale, "/categories/personality/state?q=1#reading"), `/${prefix}/tarot/personality/state?q=1#reading`);
     assert.equal(routing.localizedHref(locale, "/en/policy/terms-of-use-en"), `/${prefix}/policy/terms-of-use-${prefix}`);
@@ -16,7 +16,7 @@ test("localized links preserve logical pages, query, hash and backend language",
 
 test("locale detection follows the reference cookie, weighted header, then English default", () => {
   assert.equal(routing.negotiateLocale("ua", "ru,en;q=0.8"), "ua");
-  assert.equal(routing.negotiateLocale(undefined, "fr;q=1,ru-RU;q=0.9,en;q=0.8"), "ru");
+  assert.equal(routing.negotiateLocale(undefined, "fr;q=1,ru-RU;q=0.9,en;q=0.8"), "fr");
   assert.equal(routing.negotiateLocale(undefined, "uk-UA,ru;q=0.8"), "ua");
   assert.equal(routing.negotiateLocale(undefined, "ru;q=0.9,uk;q=0.8"), "ru");
   assert.equal(routing.negotiateLocale("invalid", "ru;q=0,en;q=0.4"), "en");
@@ -33,7 +33,7 @@ test("only known canonical tarot paths resolve and locale paths redirect to cano
   assert.equal(routing.lowercaseKnownLocalePathname("/ru/tarot/DREAMS"), "/ru/tarot/dreams");
   assert.equal(routing.lowercaseKnownLocalePathname("/RU/tarot/DREAMS"), "/ru/tarot/dreams");
   assert.equal(routing.lowercaseKnownLocalePathname("/UK/tarot/DREAMS"), "/ua/tarot/dreams");
-  assert.equal(routing.isUnsupportedLocalePrefix("es"), true);
+  assert.equal(routing.isUnsupportedLocalePrefix("es"), false);
   assert.equal(routing.isUnsupportedLocalePrefix("pt-BR"), true);
   assert.equal(routing.isUnsupportedLocalePrefix("tarot"), false);
   assert.equal(routing.isUnsupportedLocalePrefix("uk"), false);
@@ -47,7 +47,10 @@ test("every spreadsheet row has exact English metadata and separate complete tra
     uk: { "/tarot/love/reciprocity": "Таро на взаємність і почуття | Kaelis" },
   };
   const customDescriptions = {
-    en: { "/tarot/work": "Ask about work, a role change, or relationships with colleagues. A Tarot reading can help you reflect on the situation and a possible next step." },
+    en: {
+      "/tarot": "Choose a free AI tarot reading for love, work, family or money. Ask your question and get an interpretation of the cards in your spread.",
+      "/tarot/work": "Ask about work, a role change, or relationships with colleagues. A Tarot reading can help you reflect on the situation and a possible next step.",
+    },
     ru: { "/tarot/work": "Задайте вопрос о работе, смене должности или отношениях с коллегами. Расклад Таро поможет обдумать ситуацию и возможный следующий шаг." },
     uk: { "/tarot/work": "Поставте запитання про роботу, зміну посади чи стосунки з колегами. Розклад Таро допоможе осмислити ситуацію та можливий наступний крок." },
   };

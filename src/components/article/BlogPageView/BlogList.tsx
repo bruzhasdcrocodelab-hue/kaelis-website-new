@@ -1,5 +1,7 @@
 "use client";
 
+import { htmlLang } from "@/lang/locales";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Locale } from "@/lang";
@@ -17,10 +19,9 @@ type Labels = {
   found: string;
 };
 
-const dateLocales: Record<Locale, string> = { en: "en-US", ru: "ru-RU", uk: "uk-UA" };
 
 function formatDate(value: string, locale: Locale) {
-  return new Intl.DateTimeFormat(dateLocales[locale], { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${value}T00:00:00Z`));
+  return new Intl.DateTimeFormat(htmlLang[locale], { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${value}T00:00:00Z`));
 }
 
 export default function BlogList({ locale, dictionary, articles, categories }: {
@@ -31,9 +32,9 @@ export default function BlogList({ locale, dictionary, articles, categories }: {
 }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
-  const normalizedQuery = query.trim().toLocaleLowerCase(dateLocales[locale]);
+  const normalizedQuery = query.trim().toLocaleLowerCase(htmlLang[locale]);
   const filtered = useMemo(() => articles.filter(article => {
-    const matchesQuery = !normalizedQuery || `${article.title} ${article.description}`.toLocaleLowerCase(dateLocales[locale]).includes(normalizedQuery);
+    const matchesQuery = !normalizedQuery || `${article.title} ${article.description}`.toLocaleLowerCase(htmlLang[locale]).includes(normalizedQuery);
     const matchesCategory = selected.length === 0 || article.categories.some(category => selected.includes(category.id));
     return matchesQuery && matchesCategory;
   }), [articles, locale, normalizedQuery, selected]);

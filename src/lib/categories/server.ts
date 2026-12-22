@@ -11,7 +11,7 @@ type ApiResponse = { status: number; body: unknown };
 async function requestJson(url: URL, headers: Record<string, string>): Promise<ApiResponse> {
   const response = await fetch(url, {
     headers,
-    cache: "no-store",
+    next: { revalidate: 3600 },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   return { status: response.status, body: await response.json().catch(() => null) };

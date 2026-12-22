@@ -1,3 +1,4 @@
+import { localeUrl } from "./routing-fixture.mjs";
 import { bindEnv } from "./env-fixture.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -10,7 +11,7 @@ globalThis.__tarotFetch = async (path, init) => { calls.push({ path, init }); re
 const source = (await readFile(new URL("../src/lib/tarot/reading.ts", import.meta.url), "utf8")).replace('import { apiFetch } from "../api";', 'const apiFetch = (...args) => globalThis.__tarotFetch(...args);');
 const api = await import(moduleUrl(source));
 const deck = moduleUrl(await readFile(new URL("../src/lib/tarotDeck.ts", import.meta.url), "utf8"));
-const presentation = await import(moduleUrl((await readFile(new URL("../src/lib/tarot/cardPresentation.ts", import.meta.url), "utf8")).replace('"../tarotDeck"', JSON.stringify(deck))));
+const presentation = await import(moduleUrl((await readFile(new URL("../src/lib/tarot/cardPresentation.ts", import.meta.url), "utf8")).replace('"../tarotDeck"', JSON.stringify(deck)).replace('"../../lang/locales"', JSON.stringify(localeUrl))));
 const fixture = { id: 10, chat_id: 20, question: "A question", tarot: { id: 1, matrix: { 1: [3, 2], S: [1, 0] } },
   cards: [{ name: "The Fool", image: "https://example.test/fool.png", description: "Description", position: "S", orientation: false },
     { name: "Ace of Cups", image: "https://example.test/ace.png", description: "Second", position: 1, orientation: true }], reading: null };

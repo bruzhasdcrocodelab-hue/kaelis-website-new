@@ -19,8 +19,8 @@ const NETWORK = [
       uk: "https://www.instagram.com/kaelis_ai?igsh=aGR3dXU1bHBqczAy",
     },
   },
-] satisfies { label: string; icon: string; href: Record<Locale, string> }[];
+] satisfies { label: string; icon: string; href: Partial<Record<Locale, string>> & { en: string } }[];
 
 export function getSocialData(locale: Locale) {
-  return NETWORK.map(({ href, ...network }) => ({ ...network, href: href[locale] }));
+  return NETWORK.map(({ href, ...network }) => ({ ...network, href: (href as Partial<Record<Locale, string>>)[locale] ?? href.en }));
 }

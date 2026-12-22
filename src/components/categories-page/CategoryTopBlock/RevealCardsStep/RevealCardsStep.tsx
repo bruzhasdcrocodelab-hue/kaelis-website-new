@@ -1,5 +1,6 @@
 "use client";
 
+import { dictionaries } from "@/lang";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -297,7 +298,7 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
               <ReadingContent sections={cardSections} locale={locale} card={selectedCard.name[locale]} artwork={<CardArt card={selectedCard} locale={locale} />} openSections={openSections} onOpenChange={updateSection} />
             </ReadingScroll>
             {selectedCardSlug && <Link className={styles.cardPageLink} href={`/tarot/cards/${selectedCardSlug}`}>
-              {locale === "ru" ? "\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u0435\u0435 \u043e \u043a\u0430\u0440\u0442\u0435" : locale === "uk" ? "\u0414\u0456\u0437\u043d\u0430\u0442\u0438\u0441\u044f \u0431\u0456\u043b\u044c\u0448\u0435 \u043f\u0440\u043e \u043a\u0430\u0440\u0442\u0443" : "Learn more about this card"}
+              {dictionaries[locale].categoryCopy.aboutCard}
               <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
             </Link>}
           </motion.section>}
@@ -323,7 +324,7 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
         ? <>
           <ReadingContent key={selectedPosition} sections={cardSections} locale={locale} card={selectedCard.name[locale]} artwork={<CardArt card={selectedCard} locale={locale} sizes="calc(100vw - 56px)" />} openSections={openSections} onOpenChange={updateSection} />
           {selectedCardSlug && <Link className={styles.cardPageLink} href={`/tarot/cards/${selectedCardSlug}`}>
-            {locale === "ru" ? "\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u0435\u0435 \u043e \u043a\u0430\u0440\u0442\u0435" : locale === "uk" ? "\u0414\u0456\u0437\u043d\u0430\u0442\u0438\u0441\u044f \u0431\u0456\u043b\u044c\u0448\u0435 \u043f\u0440\u043e \u043a\u0430\u0440\u0442\u0443" : "Learn more about this card"}
+            {dictionaries[locale].categoryCopy.aboutCard}
             <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
           </Link>}
         </>

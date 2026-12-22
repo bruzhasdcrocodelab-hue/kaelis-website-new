@@ -8,9 +8,10 @@ import type { ArticleCategory, ArticlePreview } from "@/lib/articles/types";
 import BlogList from "./BlogList";
 import styles from "./BlogPageView.module.css";
 
-export default function BlogPageView({ dictionary, locale, articles, categories }: {
+export default function BlogPageView({ dictionary, locale, heading, articles, categories }: {
   dictionary: Dictionary;
   locale: Locale;
+  heading: string;
   articles: ArticlePreview[];
   categories: ArticleCategory[];
 }) {
@@ -23,7 +24,7 @@ export default function BlogPageView({ dictionary, locale, articles, categories 
         { label: dictionary.articles.title },
       ]} />
       <section className={styles.intro}>
-        <AdaptiveHeroTitle className="font-bona-terms-title" title={dictionary.articles.title} locale={locale} />
+        <AdaptiveHeroTitle className="font-bona-terms-title" title={heading} locale={locale} />
         <p className="font-instrument-base">{dictionary.articles.description}</p>
       </section>
     </div>

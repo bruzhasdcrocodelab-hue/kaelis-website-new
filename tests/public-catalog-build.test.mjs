@@ -25,8 +25,9 @@ test("public catalog verifier checks every locale and category spread endpoint",
   const authorization = calls.find(({ target }) => target.pathname === "/api/user/anonymous").options;
   assert.equal(authorization.headers["Accept-Language"], "en");
   assert.equal(authorization.headers["X-Platform"], "site");
-  assert.equal(calls.filter(({ target }) => target.pathname === "/api/tarot/category").length, 3);
-  assert.equal(calls.filter(({ target }) => target.searchParams.has("category_id")).length, 3);
+  assert.equal(calls.filter(({ target }) => target.pathname === "/api/tarot/category").length, 7);
+  assert.equal(calls.filter(({ target }) => target.searchParams.has("category_id")).length, 7);
+  assert.deepEqual(calls.filter(({ target }) => target.pathname === "/api/tarot/category").map(({ options }) => options.headers["Accept-Language"]), ["en", "ru", "uk", "es", "pl", "de", "fr"]);
   assert.ok(calls.filter(({ target }) => target.pathname === "/api/tarot").every(({ options }) => options.headers.Authorization === "Bearer token"));
 });
 

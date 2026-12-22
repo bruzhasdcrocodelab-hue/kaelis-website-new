@@ -4,26 +4,19 @@ import ArticlePageView from "@/components/article/ArticlePageView";
 import RouteAnalytics from "@/components/RouteAnalytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { dictionaries } from "@/lang";
-import { getArticle, getArticleSlugs } from "@/lib/articles/content";
-import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
-import { ogImagePath, siteOrigin } from "@/lib/seo";
+import { getArticle, getArticleSlugs, getArticleTranslations } from "@/lib/articles/content";
+import { isUrlLocale, languageAlternates, localizedHref, toLocale, toUrlLocale } from "@/lib/routing";
+import { ogImagePath, openGraphLocale, siteOrigin } from "@/lib/seo";
+
+export const revalidate = 3600;
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
-function validSlug(value: string) {
-  return /^[a-z0-9][a-z0-9-]*-(en|ru|ua)$/.test(value);
-}
-
-function localizedSlugs(slug: string) {
-  const base = slug.replace(/-(en|ru|ua)$/, "");
-  return { en: `${base}-en`, ru: `${base}-ru`, uk: `${base}-ua` };
-}
-
 async function resolve(params: Props["params"]) {
   const { locale, slug } = await params;
-  if (!isUrlLocale(locale) || !validSlug(slug)) return null;
+  if (!isUrlLocale(locale) || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) return null;
   const language = toLocale(locale);
-  const expectedSuffix = language === "uk" ? "ua" : language;
+  const expectedSuffix = locale;
   if (!slug.endsWith(`-${expectedSuffix}`)) return null;
   const article = await getArticle(language, slug);
   return article ? { locale, language, slug, article } : null;
@@ -31,15 +24,15 @@ async function resolve(params: Props["params"]) {
 
 export async function generateStaticParams() {
   const slugs = await getArticleSlugs();
-  return slugs.map(item => ({ locale: item.locale === "uk" ? "ua" : item.locale, slug: item.slug }));
+  return slugs.map(item => ({ locale: toUrlLocale(item.locale), slug: item.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await resolve(params);
-  if (!data) return {};
+  if (!data) notFound();
   const { language, slug, article } = data;
   const canonical = localizedHref(language, `/articles/${slug}`);
-  const alternateSlugs = localizedSlugs(slug);
+  const translations = new Map((await getArticleTranslations(slug)).map(item => [item.locale, `/articles/${item.slug}`]));
   const image = article.seo.image ?? article.cover;
   const imageUrl = image?.url ?? ogImagePath;
   const title = article.seo.title || article.title;
@@ -51,19 +44,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: article.seo.keywords.split(",").map(keyword => keyword.trim()).filter(Boolean),
     alternates: {
       canonical,
-      languages: {
-        en: localizedHref("en", `/articles/${alternateSlugs.en}`),
-        ru: localizedHref("ru", `/articles/${alternateSlugs.ru}`),
-        uk: localizedHref("uk", `/articles/${alternateSlugs.uk}`),
-        "x-default": localizedHref("en", `/articles/${alternateSlugs.en}`),
-      },
+      languages: languageAlternates(target => translations.get(target)),
     },
     openGraph: {
       type: "article",
       title,
       description,
       url: canonical,
-      locale: language === "uk" ? "uk_UA" : language === "ru" ? "ru_RU" : "en_US",
+      locale: openGraphLocale(language),
       publishedTime: article.date,
       modifiedTime: article.updatedAt,
       images: [{ url: imageUrl, width: image?.width ?? 1200, height: image?.height ?? 630, alt: image?.alt || article.title }],
@@ -107,7 +95,7 @@ export default async function ArticlePage({ params }: Props) {
       datePublished: article.date,
       dateModified: article.updatedAt,
       mainEntityOfPage: canonical,
-      inLanguage: language === "uk" ? "uk" : language,
+      inLanguage: language,
       ...(image ? { image: image.url } : {}),
       publisher: { "@type": "Organization", name: "Kaelis", url: siteOrigin },
     }} />

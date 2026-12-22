@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
+import { isUrlLocale, languageAlternates, localizedHref, toLocale, toUrlLocale } from "@/lib/routing";
 import RouteAnalytics from "@/components/RouteAnalytics";
 import CatalogProvider from "@/components/categories/CatalogProvider";
 import CategoryPageView from "@/components/categories-page/CategoryPageView";
@@ -14,26 +14,32 @@ import { getTarotPage, getTarotPageCards, getTarotPageRoutes } from "@/lib/categ
 
 type Props = { params: Promise<{ locale: string; slug: string[] }> };
 
-export const dynamicParams = false;
+export const revalidate = 3600;
 
-export async function generateStaticParams({ params }: { params: { locale: string } }) {
-  if (!isUrlLocale(params.locale)) return [];
-  const language = toLocale(params.locale);
+export async function generateStaticParams() {
   const routes = await getTarotPageRoutes();
-  return routes.filter((route) => route.locale === language).map((route) => ({ slug: route.path.split("/").filter(Boolean).slice(1) }));
+  return routes.map(route => ({
+    locale: toUrlLocale(route.locale),
+    slug: route.path.slice("/tarot/".length).split("/"),
+  }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
-  if (!isUrlLocale(locale)) return {};
+  if (!isUrlLocale(locale) || slug.length > 2) notFound();
   const content = await getTarotPage(toLocale(locale), slug[0], slug[1]);
-  if (!content) return {};
-  return pageMetadataFromEntry(toLocale(locale), `/tarot/${slug.join("/")}`, content.seo);
+  if (!content) notFound();
+  const path = `/tarot/${slug.join("/")}`;
+  const routes = await getTarotPageRoutes();
+  const languages = languageAlternates((target) =>
+    routes.some(route => route.locale === target && route.path === path && !route.noIndex) ? path : undefined,
+  );
+  return pageMetadataFromEntry(toLocale(locale), path, content.seo, languages);
 }
 
 export default async function Category({ params }: Props) {
   const { locale, slug } = await params;
-  if (!isUrlLocale(locale)) notFound();
+  if (!isUrlLocale(locale) || slug.length > 2) notFound();
   const language = toLocale(locale);
   const [content, categories] = await Promise.all([
     getTarotPage(language, slug[0], slug[1]),

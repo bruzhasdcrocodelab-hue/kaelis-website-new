@@ -1,0 +1,3232 @@
+[
+  {
+    "_id": "children-s-privacy-policy-fr",
+    "_rev": "3yAWN9uYeyS9jUpYnU9MEp",
+    "title": "Politique de confidentialité des enfants",
+    "published": "Dernière mise à jour : 8 septembre 2025",
+    "language": "fr",
+    "slug": {
+      "current": "children-s-privacy-policy-fr"
+    },
+    "content": [
+      {
+        "_key": "f491d09fa9fb-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kaelis AI: Tarot & Astrology (« Application », « nous ») respecte la vie privée des jeunes. La protection des renseignements personnels des enfants nous tient particulièrement à cœur.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f4f808a93777-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Condition d’âge",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "988cced8fc26-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application est réservée aux adultes de 18 ans et plus.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0557f41d8bde-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous ne recueillons, n’utilisons et ne partageons pas sciemment de données personnelles de personnes de moins de 18 ans.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "460f03f87b75-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Données des enfants",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ce60b49cd4ea-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous ne demandons, ne recueillons et ne traitons aucune donnée personnelle d’enfant.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7705c912b8ce-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Si une personne de moins de 18 ans tente de créer un compte, nous prendrons des mesures pour le bloquer ou le supprimer.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ecb5135ac4b1-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Parents et tuteurs",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d93d6a0f1ae1-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Si vous êtes parent ou tuteur et pensez que votre enfant nous a transmis des données personnelles, écrivez-nous sans délai à info.kaelis@gmail.com.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c08231738160-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Après vérification, nous supprimerons ces données sans délai.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1de573b7ed32-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Respect de la loi COPPA",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "26a67d2b6367-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous respectons la loi américaine sur la protection de la vie privée des enfants en ligne (COPPA) ainsi que les lois internationales relatives à la vie privée des enfants.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "53b5c99001fc-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application ne s’adresse pas aux personnes de moins de 18 ans et son usage est expressément réservé aux adultes.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "54d2c809b349-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Mises à jour de la politique",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous pouvons mettre à jour cette politique si la loi ou les règles des plateformes l’exigent. Les modifications seront publiées dans l’Application et sur notre site.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0213c6707747-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous contacter",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nPour toute question sur nos pratiques en matière de confidentialité des enfants, contactez-nous :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "terms-of-use-fr",
+    "_rev": "3yAWN9uYeyS9jUpYnU7Gkx",
+    "title": "Conditions d’utilisation",
+    "published": "Dernière mise à jour : 8 septembre 2025",
+    "language": "fr",
+    "slug": {
+      "current": "terms-of-use-fr"
+    },
+    "content": [
+      {
+        "_key": "2a359a5ceadd-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Bienvenue dans Kaelis AI: Tarot & Astrology (« Application »). Ces conditions d’utilisation (« Conditions ») constituent un accord juridique entre vous (« utilisateur ») et Maksim Shamkou (« Entreprise », « nous »). En téléchargeant l’Application, en y accédant ou en l’utilisant, vous acceptez les Conditions. Si vous ne les acceptez pas, veuillez ne pas utiliser l’Application.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e5769769db7e-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Âge requis",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bb958256d0ff-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application s’adresse aux personnes âgées de 18 ans ou plus.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9c5b665b72a0-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "En utilisant l’Application, vous confirmez avoir au moins 18 ans.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "3f873113d714-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Licence d’utilisation",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous vous accordons une licence limitée, non exclusive, non cessible et révocable pour utiliser l’Application à des fins personnelles et non commerciales conformément aux présentes Conditions.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9bc7a0f3812c-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Restrictions",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nVous vous engagez à ne pas :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0c649fe7e27e-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Copier ou modifier l’Application, ou en créer des œuvres dérivées.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "44b6efcd93d7-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Procéder à l’ingénierie inverse, décompiler l’Application ou tenter d’en extraire le code source.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "72da7f4e375c-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Utiliser l’Application à des fins illicites ou nuisibles.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6bee4f4f1850-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Perturber le fonctionnement, les serveurs ou la sécurité de l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f8f76c153ccc-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements et paiements",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e179cd60e362-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application suit un modèle freemium, avec des abonnements mensuels ou annuels à renouvellement automatique.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c08ed581b0b6-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les abonnements sont facturés via l’Apple App Store et Google Play Billing.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "feb7bc5b9c77-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’abonnement se renouvelle automatiquement sauf résiliation au moins 24 heures avant son renouvellement.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "65a0928aa582-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vous pouvez gérer ou résilier vos abonnements dans les réglages de votre compte Apple ID ou Google Play.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a65542c6c453-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les remboursements sont soumis aux règles d’Apple et de Google. Nous ne traitons directement ni les paiements ni les remboursements.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1120bc62be9f-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Contenu des utilisateurs",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "714b4f3fc6ad-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vous pouvez enregistrer vos questions, vos notes de journal et vos tirages dans l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5befc866eb65-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vous restez propriétaire de votre contenu. En utilisant l’Application, vous nous accordez une licence limitée pour le stocker, le traiter et l’afficher uniquement afin d’assurer le fonctionnement de l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "69a4c3200769-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Il vous incombe de respecter les lois applicables et notre Politique relative aux contenus.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7040951ce38a-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Conseils professionnels",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d6140f531fce-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application propose des contenus liés au mode de vie, au divertissement et à la découverte de soi.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "59cc44f8013e-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Elle ne remplace aucun conseil médical, psychologique, juridique ou financier.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5545c73d479a-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Ne vous appuyez pas sur l’Application pour prendre des décisions de santé, d’ordre financier ou juridique.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c7929eebc750-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Limitation de responsabilité",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nDans toute la mesure permise par la loi :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "babee693c68e-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous ne sommes pas responsables des dommages indirects, accessoires, particuliers ou consécutifs découlant de l’utilisation de l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "60af1ea244df-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Notre responsabilité totale ne peut dépasser le montant que vous avez éventuellement payé pour utiliser l’Application au cours des 12 derniers mois.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6b5bc7b30ad8-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Résiliation",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous pouvons suspendre ou résilier à tout moment votre accès si vous enfreignez ces Conditions ou la loi applicable. En cas de résiliation, votre licence d’utilisation prend fin immédiatement.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "63262d6fe7c7-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Droit applicable et compétence",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a3b9b8aff325-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Ces Conditions sont régies par le droit polonais.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "532b495b3f14-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les dispositions locales impératives de protection des consommateurs s’appliquent également aux utilisateurs de l’UE et de l’EEE.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "497d7d80e4b1-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les utilisateurs d’autres juridictions peuvent bénéficier de droits supplémentaires en vertu de leur législation locale.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9a191c12bf2c-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Modification des Conditions",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous pouvons actualiser les Conditions de temps à autre. Nous vous informerons des changements importants dans l’Application ou par e-mail. En continuant à utiliser l’Application après ces changements, vous acceptez les Conditions mises à jour.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2c9a6db73d32-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous contacter",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nPour toute question concernant les présentes Conditions, contactez-nous :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "content-policy-fr",
+    "_rev": "Iur60F15On6N7EF4TY9mUk",
+    "title": "Politique relative aux contenus",
+    "published": "Dernière mise à jour : 8 septembre 2025",
+    "language": "fr",
+    "slug": {
+      "current": "content-policy-fr"
+    },
+    "content": [
+      {
+        "_key": "3f72e57bfa46-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kaelis AI: Tarot & Astrology (« Application ») offre un espace sûr et respectueux consacré à la découverte de soi et au divertissement. En utilisant l’Application, vous acceptez les règles ci-dessous relatives aux contenus créés par les utilisateurs.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0bc710963da8-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Contenus des utilisateurs",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b7c43b283d51-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vous pouvez enregistrer des questions de tarot, des tirages, des entrées de journal et d’autres notes personnelles dans l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bd348858d1df-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vous restez propriétaire de votre contenu. Vous nous accordez toutefois une licence limitée pour le stocker, le traiter et l’afficher uniquement afin de fournir les fonctionnalités de l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b87b3d224f98-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Contenus interdits",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nVous ne pouvez ni créer, ni stocker, ni partager de contenus qui :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7fcfdf74f3da-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Contiennent des propos haineux, du harcèlement ou un langage injurieux.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b672aefb9f05-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Encouragent la violence, l’automutilation ou des activités illégales.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9936fedf6aae-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Comportent des éléments sexuellement explicites, pornographiques ou obscènes.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "17b44e1bee91-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Portent atteinte au droit d’auteur, aux marques ou à d’autres droits de propriété intellectuelle.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e5e814b0c02d-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Divulguent des données personnelles de tiers sans leur consentement.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "aed0c1803735-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Visent à exploiter, tromper ou nuire à autrui.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a3ba5806f7e9-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Modération et application",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "35bdde7065bf-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous nous réservons le droit d’examiner et de retirer tout contenu contraire à la présente Politique ou à la loi applicable.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ff8a792b9ed6-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "En cas de manquement grave, nous pouvons suspendre ou fermer votre compte sans préavis.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9bd15810251c-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Signalement de contenus",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nSi vous trouvez un contenu contraire à la présente Politique, vous pouvez le signaler à info.kaelis@gmail.com.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "43569430febd-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Limitation de responsabilité",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "42c9a7a1c8be-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous ne sommes pas responsables du contenu des utilisateurs enregistré dans l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "4d5c7890c552-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vous seul êtes responsable de la conformité de vos entrées et de vos questions à la présente Politique et aux lois applicables dans votre pays.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fda6c8c61a51-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Mises à jour de la Politique",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous pouvons actualiser la présente Politique de temps à autre. Les utilisateurs seront avisés des modifications importantes dans l’Application ou par e-mail.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "04da1eaa97c0-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous contacter",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "end-user-license-agreement-eula-fr",
+    "_rev": "3yAWN9uYeyS9jUpYnU0Fst",
+    "title": "Contrat de licence utilisateur final (CLUF)",
+    "published": "Dernière mise à jour : 8 septembre 2025",
+    "language": "fr",
+    "slug": {
+      "current": "end-user-license-agreement-eula-fr"
+    },
+    "content": [
+      {
+        "_key": "ad9711be41ab-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Ce contrat de licence utilisateur final (« Contrat ») vous lie, en tant qu’« Utilisateur », à Maksim Shamkou (« Entreprise », « nous ») pour l’utilisation de l’application mobile Kaelis AI: Tarot & Astrology (« Application »). En téléchargeant, en installant ou en utilisant l’Application, vous acceptez d’être lié par ce Contrat.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a264bb9bd955-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Octroi de licence",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "56189628347a-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous vous accordons une licence limitée, non exclusive, non cessible et révocable pour utiliser l’Application à des fins personnelles et non commerciales conformément au présent Contrat.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e3bfe1dc60d9-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Aucun droit de propriété sur l’Application ne vous est accordé.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ead7da81108a-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Restrictions",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nIl vous est interdit de :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "918941f6cfd8-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Copier, reproduire, modifier ou distribuer tout ou partie de l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "53a772f5c530-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Procéder à l’ingénierie inverse, décompiler, désassembler ou tenter d’extraire le code source.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "42fcc8ec7d18-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Louer, donner en crédit-bail, vendre, sous-licencier ou céder l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e62202cf8fab-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Utiliser l’Application à des fins illicites ou en violation de la loi applicable.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "689ccfe363ab-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Propriété",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8deb6208cd16-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application, y compris tous les droits de propriété intellectuelle qui s’y rattachent, demeure la propriété exclusive de l’Entreprise.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8029fe34d3e9-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Toutes les marques, tous les logos et toutes les marques de service appartiennent à l’Entreprise ou à ses concédants.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "655b420f2cf4-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Mises à jour et modifications",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0a6443730260-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous pouvons fournir des mises à jour, des correctifs ou de nouvelles fonctionnalités.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "62cd7c720e6a-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Le présent Contrat s’applique à toutes les mises à jour, sauf si elles font l’objet d’une licence distincte.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8562d16f6f8e-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Avertissement",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c2b8dae2874e-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application fournit exclusivement des services liés au mode de vie et au divertissement.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2b7532c80d74-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Elle ne fournit aucun conseil médical, psychologique, juridique ou financier.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6d6418a8ef4a-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vous utilisez l’Application à vos propres risques.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8fa48d82d151-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Limitation de responsabilité",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nDans toute la mesure permise par la loi :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bbe822f2edfc-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Entreprise n’est responsable d’aucun dommage indirect, accessoire ou consécutif.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b73196e39b4d-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Notre responsabilité totale est limitée au montant éventuellement payé pour utiliser l’Application au cours des 12 derniers mois.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2c2772763154-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Résiliation",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "cf4a6170437c-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Le présent Contrat demeure en vigueur jusqu’à sa résiliation.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "209c31320281-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous pouvons suspendre ou résilier votre accès si vous enfreignez le Contrat.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fa49c78b0643-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Après résiliation, vous devez cesser d’utiliser l’Application et en supprimer toutes les copies.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "dc74416a4910-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Droit applicable",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "aedd8580b6ee-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Le Contrat est régi et interprété conformément au droit polonais, à l’exclusion des règles de conflit de lois.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "944a74fea9bf-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les utilisateurs d’autres régions conservent leurs droits au titre de la législation locale applicable.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f81a159f4086-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous contacter",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nPour toute question concernant ce Contrat, contactez-nous :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "refund-and-subscription-policy-fr",
+    "_rev": "3yAWN9uYeyS9jUpYnTwlE7",
+    "title": "Politique de remboursement et d’abonnement",
+    "published": "Dernière mise à jour : 8 septembre 2025",
+    "language": "fr",
+    "slug": {
+      "current": "refund-and-subscription-policy-fr"
+    },
+    "content": [
+      {
+        "_key": "81c21d67b3fe-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Cette politique explique le fonctionnement des abonnements, des renouvellements, des résiliations et des remboursements dans Kaelis AI: Tarot & Astrology (« Application »).",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "aff0d0077570-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f57973cac7e4-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application suit un modèle freemium : des fonctionnalités de base gratuites et des abonnements payants facultatifs, mensuels ou annuels.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "12c230a0bb24-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les abonnements payants donnent accès aux fonctionnalités premium, comme des tirages de tarot et des lectures astrologiques approfondis, plusieurs styles d’interprétation et des éclairages personnalisés.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e9cc412fe239-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Tous les abonnements sont gérés via l’Apple App Store ou le Google Play Store.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8e7cf5523b9c-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Renouvellement automatique",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "27f947d4fa45-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les abonnements se renouvellent automatiquement.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f25ce02f78d9-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’abonnement se renouvelle automatiquement à la fin de chaque période de facturation, sauf résiliation au moins 24 heures avant son renouvellement.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b2c0012ec4ea-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Essais gratuits",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "58b45d2c99ae-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Certaines offres peuvent inclure une période d’essai gratuite.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "87525e0baade-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Si vous ne résiliez pas avant la fin de l’essai, l’abonnement sélectionné vous sera automatiquement facturé.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6d44cbe4ea42-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Gestion des abonnements",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nVous pouvez gérer ou résilier votre abonnement à tout moment :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "effd9348a819-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "iOS (Apple App Store) : ouvrez Réglages → Apple ID → Abonnements.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2abe8acc4726-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Android (Google Play) : ouvrez Google Play Store → Profil → Paiements et abonnements.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9a2b0931c9a2-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Remboursements",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "65dec346bbf0-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Tous les paiements et remboursements sont traités directement par l’Apple App Store et Google Play Billing.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "40334702a1a3-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous ne pouvons ni émettre de remboursements ni gérer nous-mêmes les litiges de facturation.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bdb2d04b3adc-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Pour demander un remboursement, utilisez les liens suivants :",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d8187a5514cc-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Apple : ",
+            "marks": []
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "https://support.apple.com/en-us/HT204084",
+            "marks": [
+              "e6ca7e27aa38"
+            ]
+          }
+        ],
+        "level": 3,
+        "listItem": "bullet",
+        "markDefs": [
+          {
+            "_key": "e6ca7e27aa38",
+            "_type": "link",
+            "href": "https://support.apple.com/en-us/HT204084"
+          }
+        ],
+        "style": "normal"
+      },
+      {
+        "_key": "b80a0b457084-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Google : ",
+            "marks": []
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "https://support.google.com/googleplay/answer/2479637",
+            "marks": [
+              "0e8a9c0738ad"
+            ]
+          }
+        ],
+        "level": 3,
+        "listItem": "bullet",
+        "markDefs": [
+          {
+            "_key": "0e8a9c0738ad",
+            "_type": "link",
+            "href": "https://support.google.com/googleplay/answer/2479637"
+          }
+        ],
+        "style": "normal"
+      },
+      {
+        "_key": "0951a712ad4a-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Échec de paiement",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2b9a82fab433-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "En cas d’échec de paiement, l’abonnement peut être suspendu jusqu’au traitement réussi du paiement.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6bb499ecfbff-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Modification des tarifs",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "43c5b00a8e98-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous pouvons ajuster les tarifs des abonnements de temps à autre.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5d2d6ae6b564-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "En cas de changement de tarif, Apple ou Google vous en informera avant la prochaine période de facturation.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "317d6794a18d-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous contacter",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nPour toute question sur la présente Politique, contactez-nous :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "privacy-policy-fr",
+    "_rev": "VpX2k84cVdOjTtltVqLUtW",
+    "title": "Politique de confidentialité",
+    "published": "Dernière mise à jour : 8 septembre 2025",
+    "language": "fr",
+    "slug": {
+      "current": "privacy-policy-fr"
+    },
+    "content": [
+      {
+        "_key": "529e2cb39f51-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Cette politique explique comment Maksim Shamkou (« Entreprise », « nous ») collecte, utilise, conserve et protège vos données personnelles lorsque vous utilisez l’application mobile Kaelis AI: Tarot & Astrology (« Application »).",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5128986c2473-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous protégeons votre vie privée conformément au règlement général sur la protection des données (RGPD), aux lois californiennes sur la vie privée des consommateurs (CCPA/CPRA), à la loi américaine sur la protection de la vie privée des enfants en ligne (COPPA) et aux autres lois internationales applicables.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b8130a80cccb-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Données collectées",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous pouvons collecter les catégories de données suivantes lorsque vous utilisez l’Application :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c1ec04d0f4d4-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Données de compte et de connexion :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " adresse e-mail, connexion via Apple ID, Google ou les réseaux sociaux.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "95417298be56-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Données de profil :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " nom, genre, date, heure, fuseau horaire et lieu de naissance, y compris la latitude et la longitude.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "35665525f99b-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Données d’utilisation :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " questions au tarot, tirages, entrées de journal, préférences de langue et de style, comportement dans l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1f55eba7b059-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Données de l’appareil :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " modèle, version du système d’exploitation, jeton de notifications push et identifiants de mesure de l’Application.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7567848c92e6-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Données de paiement :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " traitées par l’Apple App Store et Google Play Billing. Nous ne conservons pas les informations de paiement.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bf131517c0b8-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Utilisation de vos données",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous traitons les données pour :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "4c92843729f7-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Fournir et personnaliser les tirages et les éclairages astrologiques.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "030eac469376-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Permettre la connexion, la gestion des abonnements et l’utilisation du journal personnel.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1730428d9dbf-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Envoyer des notifications push si elles sont activées.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a037d37f7563-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Améliorer l’Application à l’aide de données d’analyse.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2b89df30aa78-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Respecter les exigences légales et réglementaires.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1d6c7eb66882-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Bases juridiques du traitement (RGPD)",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous traitons les données personnelles sur les bases juridiques suivantes :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "018d6fade36d-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Consentement :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " données de naissance, genre et notifications push.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "36698dc38cb2-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nécessité contractuelle :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " fourniture des services et gestion des abonnements.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b25053b0db16-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Intérêts légitimes :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " analyse, amélioration des services et prévention de la fraude.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "efa576169f20-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Obligation légale :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " respect du droit applicable.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d067dcd62d2c-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Partage des données",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous ne vendons pas vos données personnelles. Elles ne peuvent être partagées qu’avec :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e66c2d2239e0-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les prestataires d’hébergement, de mesure d’audience et de notifications push.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a7d5d88e3bdc-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les prestataires de paiement (Apple, Google).",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7dd0d482908f-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les autorités compétentes si la loi l’exige.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "84dc2679a5fc-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Conservation des données",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous conservons vos données tant que votre compte est actif. Après une demande de suppression, vos données personnelles sont effacées sous 30 jours. Les données d’utilisation anonymisées peuvent être conservées plus longtemps à des fins d’analyse.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a2729edcd73a-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Transferts internationaux de données",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nVos données peuvent être traitées et stockées dans l’Union européenne et dans d’autres pays. Pour les transferts hors de l’EEE, nous appliquons des garanties telles que :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9facd1d19445-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Clauses contractuelles types (CCT).",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "48651a871437-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Cadre de protection des données UE–États-Unis, s’il est applicable.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "18e25732b0ce-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vos droits",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nSelon votre lieu de résidence, vous pouvez exercer les droits suivants :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a836c2e86d21-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "UE/EEE (RGPD) :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " droits d’accès, de rectification, d’effacement (« droit à l’oubli »), de limitation du traitement, d’opposition et de portabilité. Vous pouvez déposer une réclamation auprès de votre autorité locale de protection des données.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "3e65508d2be3-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Californie, États-Unis (CCPA/CPRA) :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " droit de savoir quelles données sont collectées et à quelles fins, de demander leur suppression et de s’opposer à leur vente (nous ne vendons pas de données). Vous avez le droit de ne subir aucune discrimination pour avoir exercé ces droits.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e76e1e857fc6-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Royaume-Uni (UK GDPR) :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " les mêmes droits qu’au titre du RGPD, conformément au Data Protection Act 2018.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "4597624d0982-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Autres régions (Ukraine, CEI, Canada, Australie, etc.) :",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " contactez-nous pour demander l’accès à vos données, leur rectification ou leur suppression. Nous examinerons et traiterons votre demande conformément aux lois locales applicables.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "55359637ab54-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vie privée des enfants",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0e331e250589-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "L’Application ne s’adresse pas aux personnes de moins de 18 ans.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5ce361a0cb11-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous ne recueillons pas sciemment de données concernant des mineurs.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "62ca44eba931-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Si vous pensez qu’un enfant nous a transmis des données personnelles, écrivez à info.kaelis@gmail.com et nous les supprimerons rapidement.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "df56c40598d9-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sécurité de vos données",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous appliquons des mesures de protection techniques et organisationnelles, notamment :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "529ccf7de481-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Chiffrement des données (SSL/TLS).",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a78124dc46d0-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Hébergement sécurisé avec restrictions d’accès.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6491c97d5b0c-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Audits de sécurité réguliers.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "92c4d5e9a626-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Aucun système n’est entièrement sûr et nous ne pouvons pas garantir une sécurité absolue.",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "21c4d1f814ed-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements et paiements",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "23f04f58decc-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les abonnements sont gérés par l’Apple App Store et Google Play Billing.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "3f88e5e43166-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous ne traitons ni ne stockons de données de carte bancaire.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ab7c11accb66-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Les remboursements et résiliations doivent être gérés par Apple ou Google selon leurs propres règles.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fcf8ae8e66e4-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Mises à jour de la Politique",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nNous pouvons actualiser la présente Politique de temps à autre. Les utilisateurs seront avisés des modifications importantes dans l’Application ou par e-mail.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c58b90dc80eb-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Droit applicable et compétence",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nCette Politique est régie par le droit polonais. Les utilisateurs de l’UE et de l’EEE bénéficient des droits prévus par le RGPD. Dans les autres juridictions, les lois locales relatives à la protection des consommateurs et de la vie privée peuvent également s’appliquer.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fe4f5046cfaa-fr",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nous contacter",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nPour toute question, demande ou réclamation concernant la présente Politique, contactez-nous :",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  }
+]

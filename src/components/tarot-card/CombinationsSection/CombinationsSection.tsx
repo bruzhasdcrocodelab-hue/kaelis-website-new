@@ -39,9 +39,9 @@ export function CardCombinationsSection({
               <p>
                 <CardText value={item.text} />
               </p>
-              <Link className={layout.link} href={`/tarot/cards/${other.slug}`}>
+              {other.hasPage && <Link className={layout.link} href={`/tarot/cards/${other.slug}`}>
                 {pairs.link(name)}
-              </Link>
+              </Link>}
             </div>
           </>
         ),

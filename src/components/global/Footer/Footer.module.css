@@ -37,6 +37,9 @@
 
 .link {
   color: inherit;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   text-align: center;
   text-decoration: none;
   transition: color 0.2s ease;

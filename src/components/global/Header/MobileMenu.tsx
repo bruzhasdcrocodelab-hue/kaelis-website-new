@@ -123,6 +123,7 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
             role="menu"
             style={{
               top: menuTop,
+              maxHeight: `calc(100dvh - ${menuTop}px - 16px)`,
               backdropFilter: "blur(var(--blur-panel))",
               WebkitBackdropFilter: "blur(var(--blur-panel))",
             }}

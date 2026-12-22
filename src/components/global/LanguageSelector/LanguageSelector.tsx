@@ -12,25 +12,20 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import dropdownStyles from "../Header/HeaderDropdown.module.css";
-import type { Dictionary, Locale } from "@/lang";
+import type { Locale } from "@/lang";
+import { languageNames, locales, toUrlLocale } from "@/lang/locales";
 import { usePathname, useRouter } from "next/navigation";
-import { useCatalogStores } from "@/components/categories/CatalogProvider";
 import { localizedHref, routeFromPath } from "@/lib/routing";
-import { catalogMessages } from "@/lib/categories/messages";
 import { prepareLocaleSwitch } from "@/lib/tarot/readingSession";
 import BottomSheetSelect from "@/components/global/BottomSheetSelect";
 import styles from "./LanguageSelector.module.css";
 
 export interface LanguageSelectorProps {
   locale: Locale;
-  languageNames: Dictionary["header"]["languageNames"];
-  languageShort: Dictionary["header"]["languageShort"];
 }
 
-const LOCALE_ORDER: Locale[] = ["en", "ru", "uk"];
-
 const MOBILE_QUERY = "(max-width: 768px)";
-const DROPDOWN_WIDTH = 110;
+const DROPDOWN_WIDTH = 156;
 
 const noop = () => () => {};
 
@@ -60,13 +55,9 @@ function useMediaQuery(query: string) {
 
 export default function LanguageSelector({
   locale,
-  languageNames,
-  languageShort,
 }: LanguageSelectorProps) {
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
-  const [switchError, setSwitchError] = useState(false);
-  const getStore = useCatalogStores();
   const pathname = usePathname();
   const router = useRouter();
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -84,7 +75,7 @@ export default function LanguageSelector({
     const trigger = triggerRef.current;
     if (!trigger) return;
     const rect = trigger.getBoundingClientRect();
-    setLeft(rect.left + rect.width / 2 - DROPDOWN_WIDTH / 2);
+    setLeft(Math.max(8, Math.min(rect.left + (rect.width - DROPDOWN_WIDTH) / 2, window.innerWidth - DROPDOWN_WIDTH - 8)));
   }, []);
 
   useLayoutEffect(() => {
@@ -144,46 +135,18 @@ export default function LanguageSelector({
   }
 
   function switchLocale(next: Locale) {
-    setSwitchError(false);
-    startTransition(async () => {
-      try {
-        const route = routeFromPath(pathname);
-        let target = localizedHref(next, pathname);
-        if (route?.kind === "category") {
-          const currentStore = getStore(locale);
-          const targetStore = getStore(next);
-          await Promise.all([
-            currentStore.load(undefined, currentStore.getSnapshot().status === "error"),
-            targetStore.load(undefined, targetStore.getSnapshot().status === "error"),
-          ]);
-          const current = currentStore.getSnapshot();
-          const translated = targetStore.getSnapshot();
-          if (current.status !== "success" || translated.status !== "success") throw new Error("Catalog unavailable");
-          const category = current.data.find(item => item.slug === route.path[0]);
-          const nextCategory = translated.data.find(item => item.id === category?.id);
-          if (!category || !nextCategory) throw new Error("Category unavailable");
-          const parts = [nextCategory.slug];
-          await Promise.all([
-            currentStore.load(category.id, currentStore.getSnapshot(category.id).status === "error"),
-            targetStore.load(nextCategory.id, targetStore.getSnapshot(nextCategory.id).status === "error"),
-          ]);
-          const spreads = currentStore.getSnapshot(category.id);
-          const nextSpreads = targetStore.getSnapshot(nextCategory.id);
-          if (spreads.status !== "success" || nextSpreads.status !== "success") throw new Error("Spreads unavailable");
-          if (route.path.length === 2) {
-            const spread = spreads.data.find(item => item.slug === route.path[1]);
-            const nextSpread = nextSpreads.data.find(item => item.id === spread?.id);
-            if (!nextSpread) throw new Error("Spread unavailable");
-            parts.push(nextSpread.slug);
-          }
-          target = localizedHref(next, "/tarot/" + parts.map(encodeURIComponent).join("/"));
-        }
-        if (window.location.pathname !== pathname) return;
-        prepareLocaleSwitch();
-        router.push(target + window.location.search + window.location.hash, { scroll: false });
-      } catch {
-        setSwitchError(true);
-      }
+    if (window.location.pathname !== pathname) return;
+    const route = routeFromPath(pathname);
+    const targetLink = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${next}"]`);
+    let targetPath = pathname;
+    if (route?.kind === "article" || route?.kind === "category" || (route?.kind === "cards" && route.path.length)) {
+      const hub = route.kind === "article" ? "/articles" : route.kind === "cards" ? "/tarot/cards" : "/tarot";
+      targetPath = targetLink ? new URL(targetLink.href).pathname : hub;
+    }
+    const target = localizedHref(next, targetPath);
+    prepareLocaleSwitch();
+    startTransition(() => {
+      router.push(target + window.location.search + window.location.hash, { scroll: false });
     });
   }
 
@@ -204,7 +167,7 @@ export default function LanguageSelector({
         onClick={() => setOpen((value) => !value)}
       >
         <span className={`font-instrument-sm-emphasized ${styles.triggerLabel}`}>
-          {languageShort[locale]}
+          {toUrlLocale(locale).toUpperCase()}
         </span>
         <span className={styles.chevronWrap}>
           <span
@@ -217,8 +180,6 @@ export default function LanguageSelector({
           />
         </span>
       </button>
-
-      {switchError && <span role="alert">{catalogMessages[locale].error}</span>}
 
       {isClient &&
         createPortal(
@@ -235,7 +196,7 @@ export default function LanguageSelector({
             }}
           >
             <span className={styles.dropdownGlow} aria-hidden />
-            {LOCALE_ORDER.map((item, index) => {
+            {locales.map((item, index) => {
               const isActive = item === locale;
               return (
                 <div key={item} className={styles.optionGroup}>
@@ -249,7 +210,7 @@ export default function LanguageSelector({
                     }`}
                     onClick={() => handleSelect(item)}
                   >
-                    {languageShort[item]}
+                    <span lang={item}>{languageNames[item]}</span>
                   </button>
                 </div>
               );
@@ -263,7 +224,7 @@ export default function LanguageSelector({
           open={open && isMobile}
           onClose={() => setOpen(false)}
           onExitComplete={handleSheetExit}
-          options={LOCALE_ORDER.map((item) => ({
+          options={locales.map((item) => ({
             value: item,
             label: languageNames[item],
           }))}

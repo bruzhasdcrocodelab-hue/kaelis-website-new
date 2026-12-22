@@ -1,5 +1,6 @@
 "use client";
 
+import { dictionaries } from "@/lang";
 import Image from "next/image";
 import {PortableText, type PortableTextComponents} from "@portabletext/react";
 import Link from "@/components/reading/ReadingLink";
@@ -35,7 +36,7 @@ function scrollToQuestion() {
 }
 
 export default function CategoryLearningSection({ locale, currentName, spreads, exampleQuestion, learning, example }: { locale: Locale; currentName: string; spreads: TarotSpread[]; exampleQuestion?: string; learning: TarotPageContent["learning"]; example?: TarotPageContent["example"] }) {
-  const heading = learning.heading || (locale === "en" ? `How a ${currentName} Tarot Reading Works` : locale === "ru" ? `Как работает расклад Таро «${currentName}»` : `Як працює розклад Таро «${currentName}»`);
+  const heading = learning.heading || dictionaries[locale].categoryCopy.learnHeading.replace("{name}", currentName);
   const content = mergeTarotExample(locale, example);
   const card = tarotDeck.find((item) => item.slug === content.cardSlug) ?? tarotDeck.find((item) => item.slug === "knight-of-wands")!;
   const cardTitle = content.cardTitle || card.name[locale];
@@ -83,7 +84,7 @@ export default function CategoryLearningSection({ locale, currentName, spreads, 
         </section>
         <div className={styles.actions}>
           <Link className={styles.cardPageLink} href={`/tarot/cards/${card.slug}`}>
-            {locale === "ru" ? "\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u0435\u0435 \u043e \u043a\u0430\u0440\u0442\u0435" : locale === "uk" ? "\u0414\u0456\u0437\u043d\u0430\u0442\u0438\u0441\u044f \u0431\u0456\u043b\u044c\u0448\u0435 \u043f\u0440\u043e \u043a\u0430\u0440\u0442\u0443" : "Learn more about this card"}
+            {dictionaries[locale].categoryCopy.aboutCard}
             <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
           </Link>
           <div className={styles.buttonOutline}>

@@ -117,7 +117,9 @@
   display: block;
   padding: 8px 4px;
   color: var(--color-white-75);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   text-decoration: none;
   transition: color 0.2s ease;
 }

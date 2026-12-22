@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import localFont from "next/font/local";
-import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
+import { isUrlLocale, localizedHref, toLocale, urlLocales } from "@/lib/routing";
 import GuestAuth from "@/components/GuestAuth";
 import SiteProviders from "@/components/SiteProviders";
 import JsonLd from "@/components/seo/JsonLd";
@@ -13,13 +13,13 @@ import "../globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant-garamond",
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   style: ["normal", "italic"],
 });
 
 const manrope = Manrope({
   variable: "--font-manrope",
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   style: "normal",
 });
 
@@ -30,7 +30,7 @@ const baskervvilleSc = localFont({
 });
 
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "ru" }, { locale: "ua" }];
+  return urlLocales.map(locale => ({ locale }));
 }
 
 export default async function LocaleLayout({ children, params }: {

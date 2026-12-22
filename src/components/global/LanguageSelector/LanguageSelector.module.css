@@ -77,11 +77,13 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  width: 110px;
+  width: 156px;
   padding: 20px 16px;
   border-radius: var(--radius-card-mobile);
   background: var(--color-overlay-dark);
-  overflow: clip;
+  max-height: calc(100dvh - 150px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -114,6 +116,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
+  flex-shrink: 0;
   z-index: 1;
 }
 

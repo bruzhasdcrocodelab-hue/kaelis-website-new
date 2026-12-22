@@ -93,16 +93,16 @@ export default defineType({
           to: [{ type: 'blogCategory' }],
           options: {
             filter: ({ document }: { document: any }) => {
-              const currentLang = document?.i18n_lang
+              const currentLang = document?.language
               const selectedIds =
                 document?.category
                   ?.filter((item: any) => item?._ref)
                   .map((item: any) => item._ref) || []
 
               return {
-                filter: 'i18n_lang == $lang && !(_id in $selectedIds)',
+                filter: 'language == $lang && !(_id in $selectedIds)',
                 params: {
-                  lang: currentLang,
+                  lang: currentLang ?? null,
                   selectedIds,
                 },
               }

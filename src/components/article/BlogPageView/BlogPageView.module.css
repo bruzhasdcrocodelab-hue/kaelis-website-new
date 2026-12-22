@@ -49,6 +49,7 @@
   gap: 1.389vw;
   justify-items: center;
   width: 100%;
+  max-width: 1100px;
   padding: 2.778vw 60px 80px;
   text-align: center;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { dictionaries } from "@/lang";
 import { useRouter } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import Link from "@/components/reading/ReadingLink";
@@ -65,11 +66,7 @@ export default function CategoryHeroSection({
   scrollTargetId,
 }: CategoryHeroSectionProps) {
   const hasSubcategories = spreads.length > 1;
-  const fallbackDescription = locale === "en"
-    ? "Ask your own question about dating or relationships, or choose a spread for the situation you’re in."
-    : locale === "ru"
-      ? "Задайте свой вопрос об отношениях или выберите расклад для вашей ситуации."
-      : "Поставте своє питання про стосунки або виберіть розклад для своєї ситуації.";
+  const fallbackDescription = dictionaries[locale].categoryCopy.heroDescription;
   const router = useRouter();
   const description = hero?.description || fallbackDescription;
 

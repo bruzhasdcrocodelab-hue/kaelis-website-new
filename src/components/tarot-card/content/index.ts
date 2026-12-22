@@ -4,13 +4,17 @@ import type { TarotCardEditorialContent } from "@/lib/tarotCardPages";
 import en from "./en";
 import ru from "./ru";
 import uk from "./uk";
+import es from "./es";
+import pl from "./pl";
+import de from "./de";
+import fr from "./fr";
 
 export function getCardContent(
   locale: Locale,
   name: string,
   page: TarotCardEditorialContent,
 ) {
-  const ui = { en, ru, uk }[locale](name);
+  const ui = { en, ru, uk, es, pl, de, fr }[locale](name);
   const contexts = page.contexts ?? [];
   const nav = [
     { id: "meaning", icon: "book", label: ui.nav.meaning },
