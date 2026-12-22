@@ -114,7 +114,7 @@ function mount({ delayed = false, live = true } = {}) {
     },
     async deliverAnswer() {
       answerReady = true;
-      receiveAnswer({ sender_type: "tarot" });
+      receiveAnswer({ type: "tarot.answer.ready", data: { reading_id: 10 } });
       await new Promise(resolve => setImmediate(resolve));
     },
     makeAnswerReady() { answerReady = true; },

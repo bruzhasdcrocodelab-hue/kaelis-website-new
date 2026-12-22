@@ -185,16 +185,18 @@ export async function getV2GuestToken(): Promise<string> {
 }
 
 /** v2 requests use the v2 guest token and the same platform headers as bootstrap. */
-export async function apiV2Fetch(path: string, init: RequestInit = {}): Promise<Response> {
+export type ApiV2RequestInit = RequestInit & { skipSessionClear?: boolean };
+export async function apiV2Fetch(path: string, init: ApiV2RequestInit = {}): Promise<Response> {
   if (!path.startsWith("/") || path.startsWith("//") || /[\\#]/.test(path)) {
     throw new Error("Expected a relative v2 API path");
   }
+  const { skipSessionClear = false, ...requestInit } = init;
   const url = new URL(`${API_V2_PROXY_BASE}${path}`, window.location.origin);
   if (!url.pathname.startsWith(`${API_V2_PROXY_BASE}/`)) {
     throw new Error("API path must stay within the v2 API");
   }
   const token = await getV2GuestToken();
-  const headers = new Headers(init.headers);
+  const headers = new Headers(requestInit.headers);
   if (!headers.has("Accept")) headers.set("Accept", "application/json");
   if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
   headers.set("Authorization", `Bearer ${token}`);
@@ -206,12 +208,12 @@ export async function apiV2Fetch(path: string, init: RequestInit = {}): Promise<
   headers.set("X-App-Version", API_V2_APP_VERSION);
 
   const response = await fetch(`${url.pathname}${url.search}`, {
-    ...init,
+    ...requestInit,
     headers,
     credentials: "same-origin",
     cache: "no-store",
   });
-  if (response.status === 401 && readSession(V2_STORAGE_KEY)?.token === token) {
+  if (!skipSessionClear && response.status === 401 && readSession(V2_STORAGE_KEY)?.token === token) {
     window.localStorage.removeItem(V2_STORAGE_KEY);
   }
   return response;
@@ -221,6 +223,13 @@ export async function getGuestSession(): Promise<GuestSession> {
   await getGuestToken();
   const session = readSession();
   if (!session) throw new Error("Guest session unavailable");
+  return session;
+}
+
+export async function getV2GuestSession(): Promise<GuestSession> {
+  await getV2GuestToken();
+  const session = readSession(V2_STORAGE_KEY);
+  if (!session) throw new Error("v2 guest session unavailable");
   return session;
 }
 

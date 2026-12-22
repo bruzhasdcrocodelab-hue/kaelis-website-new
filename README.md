@@ -75,17 +75,19 @@ the v2 SVG icon, image and access fields. Reading creation uses
 `/api/kaelis/v2/tarot/readings` with `category_id`, `spread_id` and `speaker_id`.
 After creation, `/api/kaelis/v2/tarot/readings/{id}/answer` starts generation;
 `GET /api/kaelis/v2/tarot/readings/{id}` retrieves and polls the result. The
-WebSocket config and authorization still use the separate v1 session
-(`kaelis.guest-session`). The v2 reading flow ignores message URLs in socket
-events and polls by the numeric reading ID. A live check found
+WebSocket config comes from v2 `/configuration`; its `channel_prefix`, `event`
+and `auth` values drive the private channel. Channel authorization uses the v2
+session and `/broadcasting/auth`. Answer events are matched by `reading_id`, and
+the fallback polls by the numeric reading ID; message URLs from events are ignored.
+`apiFetch` remains available for legacy v1 calls, and `apiV2Fetch` uses v2. A live check found
 that the v2 guest currently receives `403 ONBOARDING_REQUIRED` for categories.
-The v2 catalog, speaker, creation and result flows have mocked response tests,
-but must be retested against staging after backend access is changed. `apiFetch` continues
-to use v1; `apiV2Fetch` uses v2. A 401 clears only the matching session, and
-requests are not automatically replayed.
+The v2 catalog, speaker, creation, result and socket flows have mocked response
+tests, but must be retested against staging after backend access is changed. A
+401 clears only the matching session except for private-channel authorization,
+where 401 may mean the channel is denied. Requests are not replayed.
 
-Run the auth, catalog, speaker and reading creation contract checks with
-`node --test tests/guest-auth.test.mjs tests/catalog.test.mjs tests/public-catalog-build.test.mjs tests/tarot-reading.test.mjs`.
+Run the auth, catalog, reading and socket contract checks with
+`node --test tests/guest-auth.test.mjs tests/catalog.test.mjs tests/public-catalog-build.test.mjs tests/tarot-reading.test.mjs tests/tarot-socket.test.mjs tests/tarot-lifecycle.test.mjs`.
 They mock fetch and localStorage and do not create real guests or prove staging
 access.
 

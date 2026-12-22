@@ -248,9 +248,16 @@ export function useReading(locale: Locale, categoryId: string, spreadId: string,
       schedulePoll();
     };
     const answer = async (event: AnswerEvent) => {
-      if (signal.aborted || event.sender_type !== "tarot") return;
+      if (signal.aborted || !event.type?.startsWith("tarot.answer.")) return;
       if (!task.current) { queued.push(event); return; }
+      const eventReadingId = event.data?.reading_id;
+      if (typeof eventReadingId !== "number" || String(eventReadingId) !== task.current.id) return;
+      if (event.type === "tarot.answer.failed") {
+        failReading();
+        return;
+      }
       if (!task.current.reading) await check();
+      if (event.type === "tarot.answer.requested") startFallback();
     };
     task.retry = async () => {
       if (signal.aborted) return;

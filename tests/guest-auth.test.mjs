@@ -63,6 +63,9 @@ test("creates and reuses a v2 bootstrap session with the v2 account ID", async (
   const saved = JSON.parse(storage.get(v2Key));
   assert.equal(saved.token, "v2-guest-1");
   assert.equal(saved.guestId, "v2-1");
+  const session = await api.getV2GuestSession();
+  assert.equal(session.guestId, "v2-1");
+  assert.equal(session.token, "v2-guest-1");
   assert.ok(Math.abs(saved.expiresAt - Date.now() - 86_400_000) < 1000);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, "/api/kaelis/session/bootstrap");
@@ -94,6 +97,17 @@ test("keeps v1 API requests on the v1 token after v2 bootstrap", async () => {
   assert.equal(calls[1].url, "/api/kaelis/user/anonymous");
   assert.equal(calls[2].url, "/api/kaelis/tarot/category");
   assert.equal(calls[2].init.headers.get("Authorization"), "Bearer guest-2");
+});
+
+test("channel authorization 401 does not clear a valid v2 guest session", async () => {
+  storage.set(v2Key, JSON.stringify({ token: "v2-existing", guestId: "v2-account", expiresAt: Date.now() + 60_000 }));
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url, init });
+    return Response.json({ message: "Channel not allowed" }, { status: 401 });
+  };
+  await api.apiV2Fetch("/broadcasting/auth", { method: "POST", skipSessionClear: true });
+  assert.equal(storage.has(v2Key), true);
+  assert.equal(calls[0].init.headers.get("Authorization"), "Bearer v2-existing");
 });
 
 test("does not persist a v2 session with an invalid account response", async () => {
@@ -161,7 +175,7 @@ test("401 invalidates the token without replaying a mutation; next call renews",
 });
 
 
-test("retains the v1 guest ID for the current WebSocket contract", async () => {
+test("retains the v1 guest ID for legacy API routes", async () => {
   storage.set(key, JSON.stringify({ token: "legacy", guestId: "old", expiresAt: Date.now() + 60000 }));
   const sessions = await Promise.all([api.getGuestSession(), api.getGuestSession()]);
   assert.equal(calls.length, 0);

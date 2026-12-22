@@ -83,10 +83,13 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 
 ### 6. WebSocket-конфигурация и авторизация канала
 
-- `GET /api/configuration` — текущие параметры WebSocket.
-- `POST /broadcasting/auth` — текущая авторизация приватного канала; маршрут проксируется отдельно от `/api/*`.
+- v1: `GET /api/configuration`, `POST /broadcasting/auth`, канал `guest.{guest.id}`, событие `.answer`.
+- v2: `GET /api/v2/configuration`; backend присылает `auth`, `channel_prefix`, `event` и `events_url`.
+- v2 private channel: `${web_socket.channel_prefix}${account.id}`; auth отправляет `socket_id` и `channel_name` на `web_socket.auth` с v2 guest token.
 
-Сверить формат конфигурации (host, key, port, TLS, auth URL), протокол и формат события ответа, имена каналов и события. Проверить переподключение и HTTP fallback-поллинг. Не считать WebSocket обязательным для успешного результата, если новая версия сохраняет fallback.
+Сайт читает v2 конфигурацию, авторизует канал через v2 endpoint и слушает динамическое имя события. Realtime события `tarot.answer.*` проверяют `data.reading_id` и запускают GET только для активного расклада. HTTP polling остаётся fallback; replay через `events_url` в сайте не используется. URL сообщения и токен к нему не отправляются.
+
+Живую конфигурацию и доступ к каналу проверить после backend изменений: v2 guest сейчас блокируется для контента до onboarding, а авторизация канала ещё не проверена на staging.
 
 ### 7. Финальная интеграционная проверка и документация
 
@@ -108,8 +111,8 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 | Реализован по контракту; staging retest ждёт backend | v2 `POST /api/v2/tarot/readings` | Создание с `category_id`, `spread_id`, `speaker_id` | `src/lib/tarot/reading.ts` |
 | Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/readings/{id}` | Получение и polling результата | `src/lib/tarot/reading.ts`, `src/lib/tarot/useReading.ts` |
 | Реализован по контракту; staging retest ждёт backend | v2 `POST /api/v2/tarot/readings/{id}/answer` | Явный запуск генерации ответа | `src/lib/tarot/reading.ts`, `src/lib/tarot/useReading.ts` |
-| Ожидает сверки | `GET /api/configuration` | Параметры WebSocket | `src/lib/tarot/socket.ts` |
-| Ожидает сверки | `POST /broadcasting/auth` | Доступ к приватному каналу | `src/lib/tarot/socket.ts`, `next.config.ts` |
+| Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/configuration` | Reverb host/key/TLS, auth, channel prefix, event | `src/lib/tarot/socket.ts` |
+| Реализован по контракту; staging retest ждёт backend | v2 `POST /api/v2/broadcasting/auth` | Авторизация приватного канала аккаунта | `src/lib/tarot/socket.ts`, `next.config.ts` |
 
 Общие заголовки защищённых запросов сейчас: `Authorization: Bearer …`, `Accept: application/json`, `Accept-Language` и `X-Platform: site`. Браузерный префикс `/api/kaelis` переписывается Next.js на backend-путь `/api/*`; серверные запросы каталога обращаются к backend напрямую.
 
@@ -140,4 +143,8 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 - **Результат v2 — реализация:** после создания сайт запускает answer endpoint; polling читает v2 ресурс. Событие WebSocket инициирует GET по ID текущего расклада; URL сообщения из события больше не запрашивается.
 - **Результат v2 — тестовый статус:** моделируются create/answer/GET ответы и статусы; live доступ не подтверждён.
 - **Обязательная перепроверка результата после backend изменения:** создать расклад, запустить генерацию, получить `pending` → `ready` через событие/polling; проверить `failed` и `TAROT_PLAN_REQUIRED`.
-- **Следующий шаг миграции:** WebSocket-конфигурация, канал и форма события v2 (`GET /api/configuration`, `POST /broadcasting/auth` и realtime event контракт из рабочего приложения).
+- **WebSocket v2 — контракт:** конфигурация задаёт host/key/port/TLS, auth URL, channel prefix и event; канал строится по `account.id`; события приходят как `v2.event` с `{id,type,occurred_at,data}`. Auth body содержит `socket_id`, `channel_name`.
+- **WebSocket v2 — реализация:** конфигурация и channel auth идут через v2 session; имя канала/event динамические; события `tarot.answer.*` сверяются по `data.reading_id`. URL сообщения из события не запрашивается. HTTP polling остаётся fallback.
+- **WebSocket v2 — тестовый статус:** mocked config, channel auth body/signature, event forwarding, reconnect/disconnect и отказ для чужого auth URL проверяются. Live Reverb/backend не проверен.
+- **Обязательная перепроверка после backend изменения:** получить v2 config, подписаться v2 guest на `channel_prefix + account.id`, подтвердить auth, получить событие ready/failed по reading ID и проверить polling при отключённом сокете.
+- **Следующий шаг миграции:** финальная интеграционная проверка полной цепочки v2; отдельно повторить все backend retests, ранее отложенные из-за `ONBOARDING_REQUIRED`.
