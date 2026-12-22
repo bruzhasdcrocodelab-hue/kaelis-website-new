@@ -7,13 +7,17 @@ import ts from "typescript";
 const moduleUrl = source => `data:text/javascript;base64,${Buffer.from(ts.transpileModule(bindEnv(source), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText).toString("base64")}`;
 let calls = [];
 globalThis.__tarotFetch = async (path, init) => { calls.push({ path, init }); return Response.json({ data: fixture }); };
-const source = (await readFile(new URL("../src/lib/tarot/reading.ts", import.meta.url), "utf8")).replace('import { apiFetch } from "../api";', 'const apiFetch = (...args) => globalThis.__tarotFetch(...args);');
+globalThis.__tarotFetchV2 = async (path, init) => { calls.push({ path, init, version: 2 }); return Response.json({ data: speakerFixture }); };
+const source = (await readFile(new URL("../src/lib/tarot/reading.ts", import.meta.url), "utf8"))
+  .replace('import { apiFetch, apiV2Fetch } from "../api";', 'const apiFetch = (...args) => globalThis.__tarotFetch(...args); const apiV2Fetch = (...args) => globalThis.__tarotFetchV2(...args);');
 const api = await import(moduleUrl(source));
 const deck = moduleUrl(await readFile(new URL("../src/lib/tarotDeck.ts", import.meta.url), "utf8"));
 const presentation = await import(moduleUrl((await readFile(new URL("../src/lib/tarot/cardPresentation.ts", import.meta.url), "utf8")).replace('"../tarotDeck"', JSON.stringify(deck))));
 const fixture = { id: 10, chat_id: 20, question: "A question", tarot: { id: 1, matrix: { 1: [3, 2], S: [1, 0] } },
   cards: [{ name: "The Fool", image: "https://example.test/fool.png", description: "Description", position: "S", orientation: false },
     { name: "Ace of Cups", image: "https://example.test/ace.png", description: "Second", position: 1, orientation: true }], reading: null };
+const speakerFixture = [{ id: 4, name: "Analyst", icon: "<svg></svg>", img: "https://example.test/analyst.png",
+  access: { is_available: true, need_new_plan: false, paywall_id: null } }];
 
 test("question validation and integer API payload", () => {
   assert.throws(() => api.readingPayload("  \n", "1", "2", "3"));
@@ -29,6 +33,26 @@ test("creation uses the shared client, locale and exact payload", async () => {
   assert.equal(calls[0].init.headers.get("Accept-Language"), "uk");
   assert.equal(calls[0].init.headers.get("X-Platform"), "site");
   assert.equal(JSON.parse(calls[0].init.body).speaker_id, 4);
+});
+test("speakers use the v2 plural endpoint and normalize v2 fields", async () => {
+  calls = [];
+  const speakers = await api.loadSpeakers("uk", new AbortController().signal);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].path, "/tarot/speakers");
+  assert.equal(calls[0].version, 2);
+  assert.equal(calls[0].init.headers["Accept-Language"], "uk");
+  assert.deepEqual(speakers, [{ ...speakerFixture[0], id: "4" }]);
+});
+test("speaker 403 is an API failure and does not fall back to v1", async () => {
+  calls = [];
+  globalThis.__tarotFetchV2 = async (path, init) => {
+    calls.push({ path, init, version: 2 });
+    return Response.json({ message: "ONBOARDING_REQUIRED" }, { status: 403 });
+  };
+  await assert.rejects(api.loadSpeakers("en", new AbortController().signal), error => error.status === 403 && /ONBOARDING_REQUIRED/.test(error.message));
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].path, "/tarot/speakers");
+  assert.equal(calls[0].version, 2);
 });
 test("normalizes structured JSON and plain answers but not empty or failed generation", () => {
   assert.equal(api.normalizeInterpretation(null), null);

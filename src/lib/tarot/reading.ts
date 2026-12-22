@@ -1,9 +1,15 @@
 import type { Locale } from "@/lang";
-import { apiFetch } from "../api";
+import { apiFetch, apiV2Fetch } from "../api";
 import { API_PLATFORM, REQUEST_TIMEOUT_MS } from "../config/constants";
 import { BACKEND_ORIGIN } from "../config/env";
 
-export type Speaker = { id: string; name: string; icon: string | null };
+export type Speaker = {
+  id: string;
+  name: string;
+  icon: string;
+  img: string;
+  access: { is_available: boolean; need_new_plan: boolean; paywall_id: number | null };
+};
 export type ReadingCard = {
   name: string | null; description: string | null; image: string;
   position: string; orientation: boolean | number | null;
@@ -84,10 +90,42 @@ export async function tarotRequest(path: string, locale: Locale, init: RequestIn
   }
   return record(body).data;
 }
+async function v2TarotRequest(path: string, locale: Locale, signal: AbortSignal): Promise<unknown> {
+  const response = await apiV2Fetch(path, {
+    headers: { "Accept-Language": locale },
+    signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new TarotError(body?.message || `Request failed (${response.status})`, response.status);
+  }
+  return record(body).data;
+}
 export async function loadSpeakers(locale: Locale, signal: AbortSignal): Promise<Speaker[]> {
-  const data = await tarotRequest("/tarot/speaker", locale, { signal });
+  const data = await v2TarotRequest("/tarot/speakers", locale, signal);
   if (!Array.isArray(data) || !data.length) throw new TarotError("No speakers available");
-  return data.map((value) => { const s = record(value); return { id: apiId(s.id), name: String(s.name), icon: typeof s.icon === "string" ? s.icon : null }; });
+  return data.map((value) => {
+    const speaker = record(value), access = record(speaker.access);
+    if (
+      typeof speaker.name !== "string" ||
+      typeof speaker.icon !== "string" ||
+      typeof speaker.img !== "string" ||
+      typeof access.is_available !== "boolean" ||
+      typeof access.need_new_plan !== "boolean" ||
+      !(access.paywall_id === null || (typeof access.paywall_id === "number" && Number.isSafeInteger(access.paywall_id)))
+    ) throw new TarotError("Invalid speaker response");
+    return {
+      id: apiId(speaker.id),
+      name: speaker.name,
+      icon: speaker.icon,
+      img: speaker.img,
+      access: {
+        is_available: access.is_available,
+        need_new_plan: access.need_new_plan,
+        paywall_id: access.paywall_id,
+      },
+    };
+  });
 }
 export function readingPayload(question: string, categoryId: string, spreadId: string, speakerId: string) {
   if (!question.trim()) throw new TarotError("Question is required");

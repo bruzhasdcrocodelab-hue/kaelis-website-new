@@ -70,16 +70,18 @@ The browser calls `/api/kaelis/session/bootstrap`; Next.js rewrites it to
 v2 session and routes: `/api/kaelis/v2/tarot/categories` and
 `/api/kaelis/v2/tarot/spreads?category_id=…`. The v2 API has no unfiltered
 spreads route, so the global spread list is assembled from category-specific
-responses. Other tarot routes still use the separate v1 session
-(`kaelis.guest-session`) until their contracts are migrated. A live check found
+responses. Speaker loading uses `/api/kaelis/v2/tarot/speakers` and normalizes
+the v2 SVG icon, image and access fields. Reading creation and result routes
+still use the separate v1 session (`kaelis.guest-session`) until their contracts
+are migrated. A live check found
 that the v2 guest currently receives `403 ONBOARDING_REQUIRED` for categories;
 the new catalog contract is covered with mocked successful responses, but must
 be retested against staging after backend access is changed. `apiFetch` continues
 to use v1; `apiV2Fetch` uses v2. A 401 clears only the matching session, and
 requests are not automatically replayed.
 
-Run the auth and catalog contract checks with
-`node --test tests/guest-auth.test.mjs tests/catalog.test.mjs tests/public-catalog-build.test.mjs`.
+Run the auth, catalog and speaker contract checks with
+`node --test tests/guest-auth.test.mjs tests/catalog.test.mjs tests/public-catalog-build.test.mjs tests/tarot-reading.test.mjs`.
 They mock fetch and localStorage and do not create real guests or prove staging
 access.
 

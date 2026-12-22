@@ -56,9 +56,11 @@
 
 ### 3. Список ведущих
 
-- `GET /api/tarot/speaker`
+- v1: `GET /api/tarot/speaker`; v2: `GET /api/v2/tarot/speakers`.
 
-Сверить схему элемента, обязательность идентификаторов и представление иконки. Проверить загрузку списка и выбор ведущего в форме расклада.
+Смысл тот же, контракт не совпадает. В v2 у элемента есть `id`, `name`, SVG `icon`, `img` и `access` (`is_available`, `need_new_plan`, `paywall_id`). Загрузчик сайта нормализует полный v2 объект; downstream создание расклада пока остаётся v1, поэтому совместимость ID нужно проверить при следующем шаге.
+
+Как и каталог, endpoint ведущих зависит от guest-доступа: после backend изменения проверить живой `200` и повторно пройти загрузку/выбор ведущего. Успешный ответ пока моделируется только в тесте.
 
 ### 4. Создание расклада
 
@@ -97,7 +99,7 @@
 | Реализован, ждёт ручной проверки | `POST /api/v2/session/bootstrap` | Отдельная v2 сессия | `src/lib/api.ts`, `src/components/GuestAuth.tsx`, `next.config.ts` |
 | Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/categories` | Категории | `src/lib/categories/catalog.ts`, `src/lib/categories/server.ts`, `scripts/verify-public-catalog.mjs` |
 | Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/spreads?category_id=…` | Расклады категории и агрегированный список | `src/lib/categories/catalog.ts`, `src/lib/categories/server.ts`, `scripts/verify-public-catalog.mjs` |
-| Ожидает сверки | `GET /api/tarot/speaker` | Ведущие | `src/lib/tarot/reading.ts` |
+| Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/speakers` | Ведущие: SVG иконка, изображение, доступ | `src/lib/tarot/reading.ts` |
 | Ожидает сверки | `POST /api/tarot` | Создание расклада | `src/lib/tarot/reading.ts` |
 | Ожидает сверки | `GET /api/tarot/reading/{id}` | Получение/проверка результата | `src/lib/tarot/reading.ts` |
 | Ожидает сверки | `GET /api/chat/{chat_id}/message/{id}` | Ответ по событию WebSocket | `src/lib/tarot/useReading.ts`, `src/lib/tarot/reading.ts` |
@@ -121,4 +123,8 @@
 - **Каталог v2 — тестовый статус:** успешные ответы смоделированы в unit/build-verifier тестах. Они проверяют контрактную обработку, но не заменяют staging проверку.
 - **Каталог v2 — backend блокер:** до исправления доступа живой API возвращал `403 ONBOARDING_REQUIRED`; реальный `200` не подтверждён.
 - **Обязательная перепроверка после backend изменения:** bootstrap гостя → список категорий → расклады категории → общий список раскладов → production build verifier. Если API всё ещё возвращает 403, проверить onboarding решение вместе с backend.
-- **Следующий шаг миграции:** список ведущих (`GET /api/tarot/speaker`) после фиксации текущего каталога и отметки отложенной staging перепроверки.
+- **Ведущие v2 — контракт:** `GET /tarot/speakers` (множественное число), элементы включают `id`, `name`, SVG `icon`, `img` и `access`.
+- **Ведущие v2 — реализация:** `loadSpeakers` использует отдельный v2 запрос и нормализует контракт; создание расклада всё ещё v1. Совместимость ID пока не проверена.
+- **Ведущие v2 — тестовый статус:** успешный ответ и `403 ONBOARDING_REQUIRED` смоделированы в тестах; реальный успешный ответ не подтверждён.
+- **Обязательная перепроверка ведущих после backend изменения:** загрузить список с v2 guest, убедиться в нормализации, выбрать ведущего; затем проверить, что v1 создание расклада принимает выбранный ID.
+- **Следующий шаг миграции:** создание расклада (`POST /api/tarot` → v2 контракт из `Kaelis-2.0`).
