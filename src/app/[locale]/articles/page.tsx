@@ -13,30 +13,37 @@ type Props = { params: Promise<{ locale: string }> };
 const blogSeo = {
   en: {
     title: "Articles on Tarot, Astrology, Numerology — Kaelis",
+    heading: "Tarot, Astrology and Numerology Guides",
     description: "Read expert materials on Tarot, astrology, numerology, and mystical practices — articles, spreads, and tutorials on Kaelis.",
   },
   ru: {
     title: "Статьи о Таро, астрологии, нумерологии — Kaelis",
+    heading: "Статьи о Таро, астрологии и нумерологии",
     description: "Читай экспертные материалы про Таро, астрологию, нумерологию и мистические практики — статьи, расклады, обучение на Kaelis.",
   },
   uk: {
     title: "Статті про Таро, астрологію, нумерологію — Kaelis",
+    heading: "Статті про Таро, астрологію та нумерологію",
     description: "Читай експертні матеріали про Таро, астрологію, нумерологію та містичні практики — статті, розклади, навчання на Kaelis.",
   },
   es: {
     title: "Artículos sobre tarot, astrología y numerología – Kaelis",
+    heading: "Artículos sobre tarot, astrología y numerología",
     description: "Descubre artículos sobre tarot, astrología y numerología, con guías y ejemplos de tiradas en Kaelis."
   },
   pl: {
     title: "Artykuły o tarocie, astrologii i numerologii – Kaelis",
+    heading: "Artykuły o tarocie, astrologii i numerologii",
     description: "Przeczytaj artykuły o tarocie, astrologii i numerologii. Poznaj rozkłady i praktyczne wskazówki Kaelis."
   },
   de: {
     title: "Artikel über Tarot, Astrologie und Numerologie – Kaelis",
+    heading: "Artikel über Tarot, Astrologie und Numerologie",
     description: "Lies Fachartikel über Tarot, Astrologie und Numerologie und entdecke Legungen und Anleitungen auf Kaelis."
   },
   fr: {
     title: "Articles sur le tarot, l’astrologie et la numérologie",
+    heading: "Articles sur le tarot, l’astrologie et la numérologie",
     description: "Découvrez les articles de Kaelis sur le tarot, l’astrologie et la numérologie, avec des guides et des exemples de tirages."
   },
 } as const;
@@ -101,6 +108,12 @@ export default async function ArticlesPage({ params }: Props) {
   const { articles, categories } = await getArticles(language);
   return <>
     <RouteAnalytics pathname={`/${locale}/articles`} pageTitle={blogSeo[language].title} />
-    <BlogPageView dictionary={dictionaries[language]} locale={language} articles={articles} categories={categories} />
+    <BlogPageView
+      dictionary={dictionaries[language]}
+      locale={language}
+      heading={blogSeo[language].heading}
+      articles={articles}
+      categories={categories}
+    />
   </>;
 }

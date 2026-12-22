@@ -13,6 +13,13 @@ export interface CategoriesListSectionProps {
   categoryCards: Record<string, Pick<TarotPageContent["hero"], "shortDescription">>;
 }
 
+const middleTitleLines: Partial<Record<Locale, string>> = {
+  es: "gratis",
+  pl: "rozkłady tarota",
+  de: "Tarot-Legungen",
+  fr: "gratuits",
+};
+
 export default function CategoriesListSection({
   dictionary,
   locale,
@@ -21,17 +28,22 @@ export default function CategoriesListSection({
   publishedSlugs,
 }: CategoriesListSectionProps) {
   const title = getSeo(locale, "/tarot")?.h1 ?? dictionary.title;
-  const formattedTitle = locale === "en"
-    ? title.replace(" Reading", "\nReading")
-    : locale === "ru" || locale === "uk"
-      ? title.replace(" ", "\n").replace(" на ", "\nна ")
-      : title;
+  const middleLine = middleTitleLines[locale];
+  const formattedTitle = middleLine
+    ? title.replace(` ${middleLine} `, `\n${middleLine}\n`)
+    : locale === "en"
+      ? title.replace(" Reading", "\nReading")
+      : locale === "ru" || locale === "uk"
+        ? title.replace(" ", "\n").replace(" на ", "\nна ")
+        : title;
 
   return (
     <section className={styles.section}>
       <div className={styles.heading}>
         <p className={`font-instrument-base-emphasized ${styles.eyebrow}`}>{dictionary.eyebrow}</p>
-        <h1 className={`font-bona-category-title ${styles.title}`}>{formattedTitle}</h1>
+        <h1 className={`font-bona-category-title ${styles.title} ${middleLine ? styles.titleThreeLines : ""}`}>
+          {formattedTitle}
+        </h1>
         <p className={`font-instrument-sm ${styles.description}`}>{dictionary.description}</p>
       </div>
 

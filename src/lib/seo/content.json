@@ -7,7 +7,7 @@
     },
     "/tarot": {
       "title": "Бесплатное ИИ-гадание на Таро | Kaelis",
-      "description": "Бесплатное ИИ-гадание на Таро — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
+      "description": "Выберите тему, задайте свой вопрос и получите бесплатный расклад Таро онлайн с толкованием ИИ. Более 60 раскладов на любовь, работу, семью, деньги и другие темы.",
       "h1": "Бесплатное ИИ-гадание на Таро",
       "image": {"alt": "Вид сверху: женщина рассматривает несколько раскладов из карт тематической колоды Таро KaelisAI на столе.", "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg", "width": 1200, "height": 630}
     },
@@ -403,7 +403,7 @@
     },
     "/tarot": {
       "title": "Безкоштовне ШІ-ворожіння на Таро | Kaelis",
-      "description": "Безкоштовне ШІ-ворожіння на Таро — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
+      "description": "Виберіть тему й поставте своє запитання. Отримайте безкоштовний розклад Таро онлайн із тлумаченням ШІ про кохання, роботу, сім’ю чи гроші.",
       "h1": "Безкоштовне ШІ-ворожіння на Таро",
       "image": {"alt": "Вигляд згори: жінка розглядає кілька розкладів із карт тематичної колоди Таро KaelisAI на столі.", "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg", "width": 1200, "height": 630}
     },
@@ -799,7 +799,7 @@
     },
     "/tarot": {
       "title": "Free AI Tarot Reading | Kaelis",
-      "description": "Free AI Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
+      "description": "Choose a free AI tarot reading for love, work, family or money. Ask your question and get an interpretation of the cards in your spread.",
       "h1": "Free AI Tarot Reading",
       "image": {"alt": "Overhead view of a woman studying several tarot spreads made with KaelisAI’s themed tarot deck on a table.", "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg", "width": 1200, "height": 630}
     },
@@ -1201,6 +1201,7 @@
     "/tarot": {
       "title": "Tiradas de tarot gratis en línea – Kaelis",
       "description": "Elige una tirada de tarot con IA sobre amor, trabajo, familia o una decisión. Escribe tu pregunta y explora lo que sugieren las cartas.",
+      "h1": "Tiradas de tarot gratis en línea",
       "image": {
         "alt": "Una mujer estudia varias tiradas de tarot sobre una mesa, vistas desde arriba.",
         "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg",
@@ -1233,6 +1234,7 @@
     "/tarot": {
       "title": "Darmowe rozkłady tarota online – Kaelis",
       "description": "Wybierz rozkład tarota z AI na miłość, pracę, rodzinę lub trudną decyzję. Zadaj pytanie i odkryj, co podpowiadają karty.",
+      "h1": "Darmowe rozkłady tarota online",
       "image": {
         "alt": "Kobieta przygląda się kilku rozkładom kart na stole, widok z góry.",
         "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg",
@@ -1265,6 +1267,7 @@
     "/tarot": {
       "title": "Kostenlose Online-Tarot-Legungen – Kaelis",
       "description": "Wähle eine Tarot-Legung mit KI zu Liebe, Beruf, Familie oder einer Entscheidung. Stell deine Frage und erkunde die Karten.",
+      "h1": "Kostenlose Tarot-Legungen online",
       "image": {
         "alt": "Blick von oben auf eine Frau, die mehrere Tarot-Legungen am Tisch betrachtet.",
         "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg",
@@ -1297,6 +1300,7 @@
     "/tarot": {
       "title": "Tirages de tarot gratuits en ligne – Kaelis",
       "description": "Choisissez un tirage de tarot avec l’IA sur l’amour, le travail, la famille ou une décision. Posez votre question et explorez les cartes.",
+      "h1": "Tirages de tarot gratuits en ligne",
       "image": {
         "alt": "Vue de dessus d’une femme qui étudie plusieurs tirages de tarot sur une table.",
         "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg",

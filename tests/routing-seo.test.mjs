@@ -47,7 +47,10 @@ test("every spreadsheet row has exact English metadata and separate complete tra
     uk: { "/tarot/love/reciprocity": "Таро на взаємність і почуття | Kaelis" },
   };
   const customDescriptions = {
-    en: { "/tarot/work": "Ask about work, a role change, or relationships with colleagues. A Tarot reading can help you reflect on the situation and a possible next step." },
+    en: {
+      "/tarot": "Choose a free AI tarot reading for love, work, family or money. Ask your question and get an interpretation of the cards in your spread.",
+      "/tarot/work": "Ask about work, a role change, or relationships with colleagues. A Tarot reading can help you reflect on the situation and a possible next step.",
+    },
     ru: { "/tarot/work": "Задайте вопрос о работе, смене должности или отношениях с коллегами. Расклад Таро поможет обдумать ситуацию и возможный следующий шаг." },
     uk: { "/tarot/work": "Поставте запитання про роботу, зміну посади чи стосунки з колегами. Розклад Таро допоможе осмислити ситуацію та можливий наступний крок." },
   };
