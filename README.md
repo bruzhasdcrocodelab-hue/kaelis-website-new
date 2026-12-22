@@ -65,17 +65,23 @@ The API response type does not expose a token expiry, so the browser applies a
 **24-hour client retention policy** without sliding renewal. Expired or malformed
 storage is removed on the next access.
 
-The browser calls `/api/kaelis/session/bootstrap`; Next.js rewrites that one
-route to `${NEXT_PUBLIC_BACKEND_ORIGIN}/api/v2/session/bootstrap`. The current
-catalog and tarot routes still use v1, so they keep their original guest session
-(`kaelis.guest-session`) and Bearer token. A live check confirmed that v1 catalog
-requests reject a v2 token with 403; do not combine the sessions while migrating
-the remaining contracts. `apiFetch("/endpoint", options)` from `@/lib/api` still
-uses the v1 session. A 401 clears the matching v1 session; the next call renews
-it. Requests are not automatically replayed, to avoid repeating mutations.
+The browser calls `/api/kaelis/session/bootstrap`; Next.js rewrites it to
+`${NEXT_PUBLIC_BACKEND_ORIGIN}/api/v2/session/bootstrap`. The catalog uses the
+v2 session and routes: `/api/kaelis/v2/tarot/categories` and
+`/api/kaelis/v2/tarot/spreads?category_id=…`. The v2 API has no unfiltered
+spreads route, so the global spread list is assembled from category-specific
+responses. Other tarot routes still use the separate v1 session
+(`kaelis.guest-session`) until their contracts are migrated. A live check found
+that the v2 guest currently receives `403 ONBOARDING_REQUIRED` for categories;
+the new catalog contract is covered with mocked successful responses, but must
+be retested against staging after backend access is changed. `apiFetch` continues
+to use v1; `apiV2Fetch` uses v2. A 401 clears only the matching session, and
+requests are not automatically replayed.
 
-Run the isolated authorization checks with `node --test tests/guest-auth.test.mjs`.
-They mock fetch and localStorage and do not create real guests.
+Run the auth and catalog contract checks with
+`node --test tests/guest-auth.test.mjs tests/catalog.test.mjs tests/public-catalog-build.test.mjs`.
+They mock fetch and localStorage and do not create real guests or prove staging
+access.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

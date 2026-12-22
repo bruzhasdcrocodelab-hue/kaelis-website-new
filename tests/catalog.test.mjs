@@ -15,14 +15,25 @@ const dataUrl = (source) => `data:text/javascript;base64,${Buffer.from(source).t
 const originalFetch = globalThis.fetch;
 const item = (id, slug = `category-${id}`) => ({ id, slug, name: slug, site_description: "", image: null, need_new_plan: false });
 const spread = (id, slug = `spread-${id}`) => ({ ...item(id, slug), description: "Description", matrix: { 1: [0, 1], S: [1, 1] } });
-const response = (data, current = 1, last = 1) => Response.json({ data, meta: { current_page: current, last_page: last } });
+const apiEntity = (entity) => ({
+  id: entity.id,
+  slug: entity.slug,
+  name: entity.name,
+  description: entity.description ?? null,
+  site_description: entity.site_description ?? null,
+  image: entity.image,
+  ...(entity.matrix ? { matrix: entity.matrix } : {}),
+  access: { is_available: true, need_new_plan: entity.need_new_plan },
+});
+const response = (data, current = 1, last = 1) => Response.json({ data: data.map(apiEntity), meta: { current_page: current, last_page: last } });
 let catalog, storage, calls;
 
 beforeEach(async () => {
   calls = [];
-  storage = new Map([["kaelis.guest-session", JSON.stringify({ token: "existing", guestId: "1", expiresAt: Date.now() + 60000 })]]);
+  storage = new Map([["kaelis.guest-session.v2", JSON.stringify({ token: "existing", guestId: "1", expiresAt: Date.now() + 60000 })]]);
   globalThis.window = {
     location: { origin: "http://localhost:3000" },
+    crypto: { randomUUID: () => "test-device-id" },
     localStorage: { getItem: (k) => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: (k) => storage.delete(k) },
   };
   globalThis.fetch = async (url, init) => { calls.push({ url, init }); return response([item(1)]); };
@@ -40,17 +51,17 @@ test("loads every category page in API order, normalizes IDs and reuses the toke
   assert.deepEqual((await catalog.loadCatalog("uk")).map((x) => x.id), ["1", "2", "3"]);
   assert.equal(calls.length, 3);
   for (const { url, init } of calls) {
-    assert.match(url, /^\/api\/kaelis\/tarot\/category\?page=\d&per_page=50$/);
+    assert.match(url, /^\/api\/kaelis\/v2\/tarot\/categories\?page=\d&per_page=50$/);
     assert.equal(init.headers.get("Authorization"), "Bearer existing");
     assert.equal(init.headers.get("Accept-Language"), "uk");
-    assert.equal(init.headers.get("X-Platform"), "site");
+    assert.equal(init.headers.get("X-Platform"), "web");
   }
 });
 
 test("requests spreads with category_id on every page", async () => {
   globalThis.fetch = async (url) => {
     const query = new URL(url, window.location.origin);
-    assert.equal(query.pathname, "/api/kaelis/tarot");
+    assert.equal(query.pathname, "/api/kaelis/v2/tarot/spreads");
     assert.equal(query.searchParams.get("category_id"), "4");
     const page = Number(query.searchParams.get("page"));
     return response([spread(page)], page, 2);
@@ -58,20 +69,21 @@ test("requests spreads with category_id on every page", async () => {
   assert.equal((await catalog.loadCatalog("ru", "4")).length, 2);
 });
 
-test("loads the global triplet from later pages without a category filter", async () => {
+test("aggregates category-specific spread endpoints for the global triplet", async () => {
   globalThis.fetch = async (url, init) => {
     calls.push({ url, init });
     const query = new URL(url, window.location.origin);
-    assert.equal(query.pathname, "/api/kaelis/tarot");
-    assert.equal(query.searchParams.has("category_id"), false);
+    assert.ok(["/api/kaelis/v2/tarot/categories", "/api/kaelis/v2/tarot/spreads"].includes(query.pathname));
     assert.equal(init.headers.get("Accept-Language"), "ru");
-    assert.equal(init.headers.get("X-Platform"), "site");
+    assert.equal(init.headers.get("X-Platform"), "web");
+    if (query.pathname.endsWith("/categories")) return response([item(4)]);
+    assert.equal(query.searchParams.get("category_id"), "4");
     const page = Number(query.searchParams.get("page"));
     return response([page === 1 ? spread(11, "my-family") : spread(62, "triplet")], page, 2);
   };
   const all = await catalog.loadCatalog("ru", null);
   assert.equal(all.find(item => item.slug === "triplet").id, "62");
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 3);
 });
 
 test("global spreads are shared, isolated from category caches and locales, and retryable", async () => {
@@ -86,7 +98,7 @@ test("global spreads are shared, isolated from category caches and locales, and 
   globalThis.fetch = async (url, init) => { calls.push({ url, init }); return response([spread(62, "triplet")]); };
   await store.load(null, true);
   await store.load(null);
-  assert.equal(calls.length, 4);
+  assert.equal(calls.length, 5);
   assert.equal(store.getSnapshot(null).data[0].slug, "triplet");
   assert.equal(store.getSnapshot("4").data[0].id, "11");
   assert.equal(store.getSnapshot().data[0].id, "1");
@@ -133,10 +145,10 @@ test("401 clears the existing session; retry obtains one guest before fetching a
   const store = catalog.createCatalogStore("en");
   globalThis.fetch = async () => new Response(null, { status: 401 });
   await store.load();
-  assert.equal(storage.has("kaelis.guest-session"), false);
+  assert.equal(storage.has("kaelis.guest-session.v2"), false);
   globalThis.fetch = async (url, init) => {
     calls.push({ url, init });
-    if (url.endsWith("/user/anonymous")) return Response.json({ data: { token_type: "Bearer", access_token: "renewed", guest: { id: 2 } } });
+    if (url.endsWith("/session/bootstrap")) return Response.json({ token_type: "Bearer", access_token: "renewed", account: { id: 2 } });
     assert.equal(init.headers.get("Authorization"), "Bearer renewed");
     return response([item(1)]);
   };
@@ -199,8 +211,9 @@ test("unmapped categories retain the single spread or triplet fallback", () => {
 test("a default outside the category is resolved from a later global page", async () => {
   globalThis.fetch = async (url) => {
     const query = new URL(url, window.location.origin);
+    if (query.pathname.endsWith("/categories")) return response([item(4, "family")]);
     const page = Number(query.searchParams.get("page"));
-    assert.equal(query.searchParams.has("category_id"), false);
+    assert.equal(query.searchParams.get("category_id"), "4");
     return response([page === 1 ? spread("11", "my-family") : spread("61", "celtic-cross")], page, 2);
   };
   const all = await catalog.loadCatalog("ru", null);

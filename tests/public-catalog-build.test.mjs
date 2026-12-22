@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { verifyPublicCatalog } from "../scripts/verify-public-catalog.mjs";
 
-const category = { id: 1, slug: "dreams", name: "Dreams", site_description: "", image: null, need_new_plan: false };
+const category = { id: 1, slug: "dreams", name: "Dreams", description: null, site_description: null, image: null, access: { is_available: true, need_new_plan: false, paywall_id: null } };
 const spread = { ...category, description: "Dream interpretation", matrix: { 1: [0, 0] } };
 
 function response(status, body) {
@@ -16,18 +16,19 @@ test("public catalog verifier checks every locale and category spread endpoint",
     fetchImpl: async (url, options) => {
       const target = new URL(url);
       calls.push({ target, options });
-      if (target.pathname === "/api/user/anonymous") return response(200, { data: { token_type: "Bearer", access_token: "token" } });
-      if (target.pathname === "/api/tarot/category") return response(200, { data: [category], meta: { current_page: 1, last_page: 1 } });
+      if (target.pathname === "/api/v2/session/bootstrap") return response(201, { token_type: "Bearer", access_token: "token", account: { id: 9 } });
+      if (target.pathname === "/api/v2/tarot/categories") return response(200, { data: [category], meta: { current_page: 1, last_page: 1 } });
       return response(200, { data: [spread], meta: { current_page: 1, last_page: 1 } });
     },
   });
-  assert.equal(calls.filter(({ target }) => target.pathname === "/api/user/anonymous").length, 1);
-  const authorization = calls.find(({ target }) => target.pathname === "/api/user/anonymous").options;
+  assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/session/bootstrap").length, 1);
+  const authorization = calls.find(({ target }) => target.pathname === "/api/v2/session/bootstrap").options;
   assert.equal(authorization.headers["Accept-Language"], "en");
-  assert.equal(authorization.headers["X-Platform"], "site");
-  assert.equal(calls.filter(({ target }) => target.pathname === "/api/tarot/category").length, 3);
+  assert.equal(authorization.headers["X-Platform"], "web");
+  assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/categories").length, 3);
+  assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/spreads").length, 3);
   assert.equal(calls.filter(({ target }) => target.searchParams.has("category_id")).length, 3);
-  assert.ok(calls.filter(({ target }) => target.pathname === "/api/tarot").every(({ options }) => options.headers.Authorization === "Bearer token"));
+  assert.ok(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/spreads").every(({ options }) => options.headers.Authorization === "Bearer token"));
 });
 
 test("public catalog verifier fails on authorization errors", async () => {

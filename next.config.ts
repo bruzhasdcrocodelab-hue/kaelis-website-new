@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { API_BASE } from "./src/lib/config/constants";
+import { API_BASE, API_V2_PROXY_BASE } from "./src/lib/config/constants";
 import { BACKEND_API_V2_BASE, BACKEND_ORIGIN } from "./src/lib/config/env";
 import { urlLocales } from "./src/lib/routing";
 
@@ -39,6 +39,10 @@ const nextConfig: NextConfig = {
       {
         source: `${API_BASE}/session/bootstrap`,
         destination: `${BACKEND_API_V2_BASE}/session/bootstrap`,
+      },
+      {
+        source: `${API_V2_PROXY_BASE}/:path*`,
+        destination: `${BACKEND_API_V2_BASE}/:path*`,
       },
       {
         source: `${API_BASE}/broadcasting/auth`,

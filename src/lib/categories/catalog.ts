@@ -1,7 +1,7 @@
 import type { Locale } from "@/lang";
 import { localizedHref } from "@/lib/routing";
-import { apiFetch } from "../api";
-import { API_PLATFORM, REQUEST_TIMEOUT_MS } from "../config/constants";
+import { apiV2Fetch } from "../api";
+import { REQUEST_TIMEOUT_MS } from "../config/constants";
 
 export interface TarotCategory {
   id: string;
@@ -9,6 +9,7 @@ export interface TarotCategory {
   name: string;
   site_description: string;
   image: string | null;
+  matrix?: unknown;
   need_new_plan: boolean;
 }
 
@@ -24,41 +25,103 @@ export type CatalogState<T> =
 
 export const INITIAL_STATE = { status: "loading" } as const;
 
-function isItem(value: unknown): value is Omit<TarotCategory, "id"> & { id: string | number } {
+type V2CatalogEntity = {
+  id: string | number;
+  slug: string;
+  name: string;
+  description: string | null;
+  site_description: string | null;
+  image: string | null;
+  matrix?: unknown;
+  access: { need_new_plan: boolean };
+};
+
+function isV2Entity(value: unknown): value is V2CatalogEntity {
   if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
+  const access = item.access;
   return ((typeof item.id === "string" && !!item.id.trim()) || (typeof item.id === "number" && Number.isSafeInteger(item.id))) &&
     typeof item.slug === "string" && !!item.slug && !/[/?#\\]/.test(item.slug) &&
-    typeof item.name === "string" && typeof item.site_description === "string" &&
+    typeof item.name === "string" &&
+    (item.description === null || typeof item.description === "string") &&
+    (item.site_description === null || typeof item.site_description === "string") &&
     (item.image === null || typeof item.image === "string") &&
-    typeof item.need_new_plan === "boolean";
+    !!access && typeof access === "object" && !Array.isArray(access) &&
+    typeof (access as Record<string, unknown>).need_new_plan === "boolean";
+}
+
+function normalizeCategory(value: unknown): TarotCategory {
+  if (!isV2Entity(value)) throw new Error("Invalid catalog response");
+  return {
+    id: String(value.id),
+    slug: value.slug,
+    name: value.name,
+    site_description: value.site_description ?? "",
+    image: value.image,
+    need_new_plan: value.access.need_new_plan,
+  };
+}
+
+function normalizeSpread(value: unknown): TarotSpread {
+  if (!isV2Entity(value) || !value.matrix || typeof value.matrix !== "object" || Array.isArray(value.matrix)) {
+    throw new Error("Invalid catalog response");
+  }
+  return {
+    ...normalizeCategory(value),
+    description: value.description ?? "",
+    matrix: value.matrix as Record<string, unknown>,
+  };
 }
 
 /** Fetch every page locally; never follow absolute paginator URLs with a token. */
-// undefined loads categories; null loads all spreads without a category filter.
-export async function loadCatalog(locale: Locale, categoryId?: string | null): Promise<TarotCategory[] | TarotSpread[]> {
-  const items: TarotCategory[] = [];
+async function loadPages<T>(
+  locale: Locale,
+  path: string,
+  normalize: (value: unknown) => T,
+  filters?: Record<string, string>,
+): Promise<T[]> {
+  const items: T[] = [];
   let lastPage = 1;
   for (let page = 1; page <= lastPage; page++) {
-    const query = new URLSearchParams({ page: String(page), per_page: "50" });
-    if (typeof categoryId === "string") query.set("category_id", categoryId);
-    const response = await apiFetch(`${categoryId === undefined ? "/tarot/category" : "/tarot"}?${query}`, {
-      headers: { "Accept-Language": locale, "X-Platform": API_PLATFORM },
+    const query = new URLSearchParams({ ...filters, page: String(page), per_page: "50" });
+    const response = await apiV2Fetch(`${path}?${query}`, {
+      headers: { "Accept-Language": locale },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
     const body = await response.json();
     if (!Array.isArray(body?.data) || !body.data.every((item: unknown) =>
-      isItem(item) && (categoryId === undefined || typeof (item as TarotSpread).description === "string")) ||
+      isV2Entity(item) && (path !== "/tarot/spreads" || (!!item.matrix && typeof item.matrix === "object" && !Array.isArray(item.matrix)))) ||
       !Number.isInteger(body?.meta?.last_page) || body.meta.last_page < page ||
       body.meta.current_page !== page) {
       throw new Error("Invalid catalog response");
     }
     lastPage = body.meta.last_page;
-    // The live API returns numeric IDs although OpenAPI declares strings.
-    items.push(...body.data.map((item: TarotCategory) => ({ ...item, id: String(item.id) })));
+    items.push(...body.data.map(normalize));
   }
   return items;
+}
+
+async function loadCategorySpreads(locale: Locale, categoryId: string): Promise<TarotSpread[]> {
+  return loadPages(locale, "/tarot/spreads", normalizeSpread, { category_id: categoryId });
+}
+
+// undefined loads categories; null aggregates category-specific spread endpoints.
+export async function loadCatalog(locale: Locale, categoryId?: string | null): Promise<TarotCategory[] | TarotSpread[]> {
+  if (categoryId === undefined) {
+    return loadPages(locale, "/tarot/categories", normalizeCategory);
+  }
+  if (categoryId !== null) {
+    return loadCategorySpreads(locale, categoryId);
+  }
+
+  const categories = await loadPages(locale, "/tarot/categories", normalizeCategory);
+  const spreadsByCategory = await Promise.all(categories.map(category => loadCategorySpreads(locale, category.id)));
+  const uniqueSpreads = new Map<string, TarotSpread>();
+  for (const spreads of spreadsByCategory) {
+    for (const spread of spreads) uniqueSpreads.set(spread.id, spread);
+  }
+  return [...uniqueSpreads.values()];
 }
 
 /** One store per locale/provider: shared requests, no cross-language responses. */

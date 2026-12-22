@@ -1,15 +1,24 @@
 import "server-only";
+import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { request } from "node:https";
 import type { Locale } from "@/lang";
-import { BACKEND_ORIGIN } from "@/lib/config/env";
-import { API_PLATFORM, REQUEST_TIMEOUT_MS } from "@/lib/config/constants";
+import { BACKEND_API_V2_BASE, BACKEND_ORIGIN } from "@/lib/config/env";
+import {
+  API_V2_APP_BUILD,
+  API_V2_APP_ID,
+  API_V2_APP_KEY,
+  API_V2_APP_VERSION,
+  API_V2_PLATFORM,
+  REQUEST_TIMEOUT_MS,
+} from "@/lib/config/constants";
 import type { TarotCategory, TarotSpread } from "./catalog";
 
 type ApiResponse = { status: number; body: unknown };
+type PublicSession = { token: string; deviceId: string };
 
-async function requestJson(url: URL, headers: Record<string, string>): Promise<ApiResponse> {
+async function requestJson(url: URL, headers: Record<string, string>, init: RequestInit = {}): Promise<ApiResponse> {
   const response = await fetch(url, {
+    ...init,
     headers,
     cache: "no-store",
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -17,32 +26,27 @@ async function requestJson(url: URL, headers: Record<string, string>): Promise<A
   return { status: response.status, body: await response.json().catch(() => null) };
 }
 
-function requestTokenJson(): Promise<ApiResponse> {
-  return new Promise((resolve, reject) => {
-    const operation = request(new URL("/api/user/anonymous", BACKEND_ORIGIN), {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Accept-Language": "en",
-        "X-Platform": API_PLATFORM,
-      },
-    }, (response) => {
-      let raw = "";
-      response.setEncoding("utf8");
-      response.on("data", (chunk: string) => { raw += chunk; });
-      response.once("end", () => {
-        try {
-          resolve({ status: response.statusCode ?? 500, body: JSON.parse(raw) });
-        } catch {
-          resolve({ status: response.statusCode ?? 500, body: null });
-        }
-      });
-    });
-    const timeout = setTimeout(() => operation.destroy(new Error("Public catalog authorization timed out")), REQUEST_TIMEOUT_MS);
-    operation.once("error", reject);
-    operation.once("close", () => clearTimeout(timeout));
-    operation.end();
+async function requestTokenJson(deviceId: string): Promise<ApiResponse> {
+  const body = JSON.stringify({
+    device_model: "unknown",
+    os_name: "Web",
+    os_version: "unknown",
+    timezone: "UTC",
+    locale: "en",
+    idfv_hash: null,
+    app_set_id_hash: null,
   });
+  return requestJson(new URL(`${BACKEND_API_V2_BASE}/session/bootstrap`), {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+    "Accept-Language": "en",
+    "X-Platform": API_V2_PLATFORM,
+    "X-Device-Id": deviceId,
+    "X-App-Key": API_V2_APP_KEY,
+    "X-App-Id": API_V2_APP_ID,
+    "X-App-Build": API_V2_APP_BUILD,
+    "X-App-Version": API_V2_APP_VERSION,
+  }, { method: "POST", body });
 }
 
 function isItem(value: unknown): value is Omit<TarotCategory, "id"> & { id: string | number } {
@@ -54,18 +58,66 @@ function isItem(value: unknown): value is Omit<TarotCategory, "id"> & { id: stri
     (item.image === null || typeof item.image === "string") && typeof item.need_new_plan === "boolean";
 }
 
-async function publicToken(): Promise<string> {
-  const buildToken = process.env.PUBLIC_CATALOG_TOKEN;
-  if (buildToken?.trim()) return buildToken;
-  const response = await requestTokenJson();
-  const body = response.body as { data?: { token_type?: unknown; access_token?: unknown } } | null;
-  if (response.status < 200 || response.status >= 300 || body?.data?.token_type !== "Bearer" || typeof body?.data?.access_token !== "string" || !body.data.access_token.trim()) {
-    throw new Error(`Public catalog authorization failed (${response.status})`);
-  }
-  return body.data.access_token;
+function isV2Entity(value: unknown): value is Record<string, unknown> & {
+  id: string | number;
+  slug: string;
+  name: string;
+  description: string | null;
+  site_description: string | null;
+  image: string | null;
+  access: { need_new_plan: boolean };
+} {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  const access = item.access;
+  return ((typeof item.id === "string" && !!item.id.trim()) || (typeof item.id === "number" && Number.isSafeInteger(item.id))) &&
+    typeof item.slug === "string" && !!item.slug && !/[/?#\\]/.test(item.slug) &&
+    typeof item.name === "string" &&
+    (item.description === null || typeof item.description === "string") &&
+    (item.site_description === null || typeof item.site_description === "string") &&
+    (item.image === null || typeof item.image === "string") &&
+    !!access && typeof access === "object" && !Array.isArray(access) &&
+    typeof (access as Record<string, unknown>).need_new_plan === "boolean";
 }
 
-function buildCatalogItems<T>(locale: Locale, path: string, isValid: (item: unknown) => boolean): T[] | null {
+function normalizeCategory(value: unknown): TarotCategory {
+  if (!isV2Entity(value)) throw new Error("Invalid public catalog response");
+  return {
+    id: String(value.id),
+    slug: value.slug,
+    name: value.name,
+    site_description: value.site_description ?? "",
+    image: value.image,
+    need_new_plan: value.access.need_new_plan,
+  };
+}
+
+function normalizeSpread(value: unknown): TarotSpread {
+  if (!isV2Entity(value) || !value.matrix || typeof value.matrix !== "object" || Array.isArray(value.matrix)) {
+    throw new Error("Invalid public catalog response");
+  }
+  return {
+    ...normalizeCategory(value),
+    description: value.description ?? "",
+    matrix: value.matrix as Record<string, unknown>,
+  };
+}
+
+async function publicSession(): Promise<PublicSession> {
+  const deviceId = randomUUID();
+  const buildToken = process.env.PUBLIC_CATALOG_TOKEN;
+  if (buildToken?.trim()) return { token: buildToken, deviceId };
+  const response = await requestTokenJson(deviceId);
+  const body = response.body as { token_type?: unknown; access_token?: unknown } | null;
+  if (response.status < 200 || response.status >= 300 || body?.token_type !== "Bearer" || typeof body?.access_token !== "string" || !body.access_token.trim()) {
+    throw new Error(`Public catalog authorization failed (${response.status})`);
+  }
+  return { token: body.access_token, deviceId };
+}
+
+type SnapshotKind = "categories" | "spreads" | "spreadsByCategory";
+
+function buildCatalogItems<T>(locale: Locale, kind: SnapshotKind, categoryId?: string): T[] | null {
   const snapshotPath = process.env.PUBLIC_CATALOG_SNAPSHOT_PATH;
   if (!snapshotPath) return null;
   let catalog: unknown;
@@ -77,34 +129,60 @@ function buildCatalogItems<T>(locale: Locale, path: string, isValid: (item: unkn
   if (!catalog || typeof catalog !== "object") throw new Error("Invalid public catalog build snapshot");
   const localeCatalog = (catalog as Record<string, unknown>)[locale];
   if (!localeCatalog || typeof localeCatalog !== "object") throw new Error("Invalid public catalog build snapshot");
-  const categoryId = new URLSearchParams(path.slice(1)).get("category_id");
-  const items = path === "/category"
-    ? (localeCatalog as { categories?: unknown }).categories
-    : categoryId
-      ? (localeCatalog as { spreadsByCategory?: Record<string, unknown> }).spreadsByCategory?.[categoryId]
-      : (localeCatalog as { spreads?: unknown }).spreads;
+  const snapshot = localeCatalog as {
+    categories?: unknown;
+    spreads?: unknown;
+    spreadsByCategory?: Record<string, unknown>;
+  };
+  const items = kind === "categories"
+    ? snapshot.categories
+    : kind === "spreadsByCategory"
+      ? snapshot.spreadsByCategory?.[categoryId ?? ""]
+      : snapshot.spreads;
+  const isValid = kind === "categories" ? isItem : isSpread;
   if (!Array.isArray(items) || !items.every(isValid)) throw new Error("Invalid public catalog build snapshot");
-  return items.map((item) => ({ ...(item as { id: string | number }), id: String((item as { id: string | number }).id) }) as T);
+  return items as T[];
 }
 
-async function loadPages<T>(locale: Locale, path: string, token: string, isValid: (item: unknown) => boolean): Promise<T[]> {
-  const buildItems = buildCatalogItems<T>(locale, path, isValid);
+async function loadPages<T>(
+  locale: Locale,
+  path: string,
+  session: PublicSession,
+  normalize: (value: unknown) => T,
+  kind: SnapshotKind,
+  categoryId?: string,
+): Promise<T[]> {
+  const buildItems = buildCatalogItems<T>(locale, kind, categoryId);
   if (buildItems) return buildItems;
   const items: T[] = [];
   let lastPage = 1;
   for (let page = 1; page <= lastPage; page++) {
-    const url = new URL(`/api/tarot${path}`, BACKEND_ORIGIN);
+    const url = new URL(`${BACKEND_API_V2_BASE}${path}`, BACKEND_ORIGIN);
     url.searchParams.set("page", String(page));
     url.searchParams.set("per_page", "50");
-    const response = await requestJson(url, { Accept: "application/json", Authorization: `Bearer ${token}`, "Accept-Language": locale, "X-Platform": API_PLATFORM });
+    if (categoryId) url.searchParams.set("category_id", categoryId);
+    const response = await requestJson(url, {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.token}`,
+      "Accept-Language": locale,
+      "X-Platform": API_V2_PLATFORM,
+      "X-Device-Id": session.deviceId,
+      "X-App-Key": API_V2_APP_KEY,
+      "X-App-Id": API_V2_APP_ID,
+      "X-App-Build": API_V2_APP_BUILD,
+      "X-App-Version": API_V2_APP_VERSION,
+    });
     const body = response.body as { data?: unknown; meta?: { last_page?: unknown; current_page?: unknown } } | null;
     const meta = body?.meta;
-    if (response.status < 200 || response.status >= 300 || !Array.isArray(body?.data) || !body.data.every(isValid) ||
+    if (response.status < 200 || response.status >= 300 || !Array.isArray(body?.data) || !body.data.every(item => {
+      try { normalize(item); return true; } catch { return false; }
+    }) ||
       typeof meta?.last_page !== "number" || !Number.isInteger(meta.last_page) || meta.last_page < page || meta.current_page !== page) {
       throw new Error(`Invalid public catalog response (${response.status})`);
     }
     lastPage = meta.last_page;
-    items.push(...body.data.map((item: { id: string | number }) => ({ ...item, id: String(item.id) }) as T));
+    items.push(...body.data.map(normalize));
   }
   return items;
 }
@@ -114,29 +192,40 @@ function isSpread(value: unknown): value is TarotSpread {
     !!(value as TarotSpread).matrix && typeof (value as TarotSpread).matrix === "object" && !Array.isArray((value as TarotSpread).matrix);
 }
 
-async function fetchPublicCategories(locale: Locale, token: string): Promise<TarotCategory[]> {
-  return loadPages<TarotCategory>(locale, "/category", token, isItem);
+async function fetchPublicCategories(locale: Locale, session: PublicSession): Promise<TarotCategory[]> {
+  return loadPages(locale, "/tarot/categories", session, normalizeCategory, "categories");
 }
 
-async function fetchPublicSpreads(locale: Locale, token: string, categoryId?: string | null): Promise<TarotSpread[]> {
-  const query = categoryId === undefined ? "" : categoryId === null ? "" : `&category_id=${encodeURIComponent(categoryId)}`;
-  return loadPages<TarotSpread>(locale, `?${query.slice(1)}`, token, isSpread);
+async function fetchCategorySpreads(locale: Locale, session: PublicSession, categoryId: string): Promise<TarotSpread[]> {
+  return loadPages(locale, "/tarot/spreads", session, normalizeSpread, "spreadsByCategory", categoryId);
 }
 
 export async function loadPublicCategories(locale: Locale): Promise<TarotCategory[]> {
-  return fetchPublicCategories(locale, await publicToken());
+  return fetchPublicCategories(locale, await publicSession());
 }
 
 export async function loadPublicSpreads(locale: Locale, categoryId?: string | null): Promise<TarotSpread[]> {
-  return fetchPublicSpreads(locale, await publicToken(), categoryId);
+  const session = await publicSession();
+  if (categoryId !== null && categoryId !== undefined) {
+    return fetchCategorySpreads(locale, session, categoryId);
+  }
+  const snapshot = buildCatalogItems<TarotSpread>(locale, "spreads");
+  if (snapshot) return snapshot;
+  const categories = await fetchPublicCategories(locale, session);
+  const lists = await Promise.all(categories.map(category => fetchCategorySpreads(locale, session, category.id)));
+  const unique = new Map<string, TarotSpread>();
+  for (const spreads of lists) {
+    for (const spread of spreads) unique.set(spread.id, spread);
+  }
+  return [...unique.values()];
 }
 
 export async function loadPublicTarotCatalog(locale: Locale): Promise<{ categories: TarotCategory[]; spreadsByCategory: Record<string, TarotSpread[]> }> {
-  const token = await publicToken();
-  const categories = await fetchPublicCategories(locale, token);
+  const session = await publicSession();
+  const categories = await fetchPublicCategories(locale, session);
   const spreadsByCategory: Record<string, TarotSpread[]> = {};
   for (const category of categories) {
-    spreadsByCategory[category.id] = await fetchPublicSpreads(locale, token, category.id);
+    spreadsByCategory[category.id] = await fetchCategorySpreads(locale, session, category.id);
   }
   return { categories, spreadsByCategory };
 }

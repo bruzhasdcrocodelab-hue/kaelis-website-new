@@ -1,5 +1,6 @@
 import {
   API_BASE,
+  API_V2_PROXY_BASE,
   API_V2_APP_BUILD,
   API_V2_APP_ID,
   API_V2_APP_KEY,
@@ -41,6 +42,14 @@ function readSession(key = STORAGE_KEY): GuestSession | null {
   return null;
 }
 
+function getV2DeviceId(): string {
+  const stored = window.localStorage.getItem(DEVICE_ID_KEY);
+  if (stored) return stored;
+  const deviceId = window.crypto.randomUUID();
+  window.localStorage.setItem(DEVICE_ID_KEY, deviceId);
+  return deviceId;
+}
+
 async function createSession(): Promise<string> {
   const response = await fetch(`${API_BASE}/user/anonymous`, {
     method: "POST",
@@ -76,8 +85,7 @@ async function createSession(): Promise<string> {
 
 async function createV2Session(): Promise<string> {
   const locale = window.navigator?.language || "en-US";
-  const deviceId = window.localStorage.getItem(DEVICE_ID_KEY) || window.crypto.randomUUID();
-  window.localStorage.setItem(DEVICE_ID_KEY, deviceId);
+  const deviceId = getV2DeviceId();
   const response = await fetch(`${API_BASE}/session/bootstrap`, {
     method: "POST",
     headers: {
@@ -174,6 +182,39 @@ export async function getV2GuestToken(): Promise<string> {
     });
   }
   return pendingV2Session;
+}
+
+/** v2 requests use the v2 guest token and the same platform headers as bootstrap. */
+export async function apiV2Fetch(path: string, init: RequestInit = {}): Promise<Response> {
+  if (!path.startsWith("/") || path.startsWith("//") || /[\\#]/.test(path)) {
+    throw new Error("Expected a relative v2 API path");
+  }
+  const url = new URL(`${API_V2_PROXY_BASE}${path}`, window.location.origin);
+  if (!url.pathname.startsWith(`${API_V2_PROXY_BASE}/`)) {
+    throw new Error("API path must stay within the v2 API");
+  }
+  const token = await getV2GuestToken();
+  const headers = new Headers(init.headers);
+  if (!headers.has("Accept")) headers.set("Accept", "application/json");
+  if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  headers.set("Authorization", `Bearer ${token}`);
+  headers.set("X-Platform", API_V2_PLATFORM);
+  headers.set("X-Device-Id", getV2DeviceId());
+  headers.set("X-App-Key", API_V2_APP_KEY);
+  headers.set("X-App-Id", API_V2_APP_ID);
+  headers.set("X-App-Build", API_V2_APP_BUILD);
+  headers.set("X-App-Version", API_V2_APP_VERSION);
+
+  const response = await fetch(`${url.pathname}${url.search}`, {
+    ...init,
+    headers,
+    credentials: "same-origin",
+    cache: "no-store",
+  });
+  if (response.status === 401 && readSession(V2_STORAGE_KEY)?.token === token) {
+    window.localStorage.removeItem(V2_STORAGE_KEY);
+  }
+  return response;
 }
 
 export async function getGuestSession(): Promise<GuestSession> {

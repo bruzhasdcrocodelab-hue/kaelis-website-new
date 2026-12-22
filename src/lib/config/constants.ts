@@ -1,4 +1,5 @@
 export const API_BASE = "/api/kaelis";
+export const API_V2_PROXY_BASE = `${API_BASE}/v2`;
 export const API_PLATFORM = "site";
 export const API_V2_PLATFORM = "web";
 export const API_V2_APP_KEY = "unknown";
