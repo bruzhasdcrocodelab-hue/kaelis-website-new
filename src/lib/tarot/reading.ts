@@ -24,7 +24,7 @@ export type Reading = {
   cards: ReadingCard[]; reading: Interpretation | null;
 };
 export class TarotError extends Error {
-  constructor(message: string, public status = 0) { super(message); }
+  constructor(message: string, public status = 0, public responseBody?: unknown) { super(message); }
 }
 export function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new TarotError("Invalid API response");
@@ -77,6 +77,17 @@ export function normalizeReading(value: unknown): Reading {
   return { id: apiId(data.id), chat_id: apiId(data.chat_id), question: String(data.question ?? ""),
     tarot: { id: apiId(tarot.id), matrix: coordinates }, cards, reading: normalizeInterpretation(data.reading) };
 }
+export function normalizeV2Reading(value: unknown): Reading {
+  const data = record(value), spread = record(data.spread);
+  return normalizeReading({
+    id: data.id,
+    chat_id: data.chat_id,
+    question: data.question,
+    tarot: { id: spread.id, matrix: spread.matrix },
+    cards: data.cards,
+    reading: data.reading,
+  });
+}
 export async function tarotRequest(path: string, locale: Locale, init: RequestInit = {}): Promise<unknown> {
   const headers = new Headers(init.headers);
   headers.set("Accept-Language", locale); headers.set("X-Platform", API_PLATFORM);
@@ -86,7 +97,7 @@ export async function tarotRequest(path: string, locale: Locale, init: RequestIn
   const body = await response.json().catch(() => null);
   if (!response.ok) {
     const errors = body?.errors && Object.values(body.errors).flat().filter((v) => typeof v === "string").join(" ");
-    throw new TarotError(errors || body?.message || `Request failed (${response.status})`, response.status);
+    throw new TarotError(errors || body?.message || `Request failed (${response.status})`, response.status, body);
   }
   return record(body).data;
 }
@@ -97,7 +108,7 @@ async function v2TarotRequest(path: string, locale: Locale, signal: AbortSignal)
   });
   const body = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new TarotError(body?.message || `Request failed (${response.status})`, response.status);
+    throw new TarotError(body?.message || `Request failed (${response.status})`, response.status, body);
   }
   return record(body).data;
 }
@@ -129,10 +140,26 @@ export async function loadSpeakers(locale: Locale, signal: AbortSignal): Promise
 }
 export function readingPayload(question: string, categoryId: string, spreadId: string, speakerId: string) {
   if (!question.trim()) throw new TarotError("Question is required");
-  return { question: question.trim(), tarot_category_id: Number(apiId(categoryId)), tarot_id: Number(apiId(spreadId)), speaker_id: Number(apiId(speakerId)) };
+  return {
+    question: question.trim(),
+    category_id: Number(apiId(categoryId)),
+    spread_id: Number(apiId(spreadId)),
+    speaker_id: Number(apiId(speakerId)),
+  };
 }
 export async function createReading(payload: ReturnType<typeof readingPayload>, locale: Locale, signal: AbortSignal) {
-  return normalizeReading(await tarotRequest("/tarot", locale, { method: "POST", body: JSON.stringify(payload), signal }));
+  const response = await apiV2Fetch("/tarot/readings", {
+    method: "POST",
+    headers: { "Accept-Language": locale },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) {
+    const errors = body?.errors && Object.values(body.errors).flat().filter((value) => typeof value === "string").join(" ");
+    throw new TarotError(errors || body?.message || `Request failed (${response.status})`, response.status, body);
+  }
+  return normalizeV2Reading(record(body).data);
 }
 export async function fetchReading(id: string, locale: Locale, signal: AbortSignal) {
   return normalizeReading(await tarotRequest(`/tarot/reading/${apiId(id)}`, locale, { signal }));

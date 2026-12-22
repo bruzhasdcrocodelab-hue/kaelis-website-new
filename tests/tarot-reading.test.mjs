@@ -18,30 +18,62 @@ const fixture = { id: 10, chat_id: 20, question: "A question", tarot: { id: 1, m
     { name: "Ace of Cups", image: "https://example.test/ace.png", description: "Second", position: 1, orientation: true }], reading: null };
 const speakerFixture = [{ id: 4, name: "Analyst", icon: "<svg></svg>", img: "https://example.test/analyst.png",
   access: { is_available: true, need_new_plan: false, paywall_id: null } }];
+const v2ReadingFixture = {
+  id: 10,
+  chat_id: 20,
+  question: "A question",
+  spread: { id: 1, matrix: { 1: [3, 2], S: [1, 0] } },
+  cards: fixture.cards,
+  reading: null,
+  answer_status: "locked",
+};
 
 test("question validation and integer API payload", () => {
   assert.throws(() => api.readingPayload("  \n", "1", "2", "3"));
-  assert.deepEqual(api.readingPayload(" question ", "1", "2", "3"), { question: "question", tarot_category_id: 1, tarot_id: 2, speaker_id: 3 });
+  assert.deepEqual(api.readingPayload(" question ", "1", "2", "3"), { question: "question", category_id: 1, spread_id: 2, speaker_id: 3 });
   assert.throws(() => api.readingPayload("question", "bad", "2", "3"));
 });
-test("creation uses the shared client, locale and exact payload", async () => {
+test("creation uses the v2 endpoint, payload fields and response contract", async () => {
   calls = [];
-  await api.createReading(api.readingPayload("question", "1", "1", "4"), "uk", new AbortController().signal);
+  globalThis.__tarotFetchV2 = async (path, init) => {
+    calls.push({ path, init, version: 2 });
+    return Response.json({ data: v2ReadingFixture });
+  };
+  const reading = await api.createReading(api.readingPayload("question", "3", "1", "4"), "uk", new AbortController().signal);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].path, "/tarot");
+  assert.equal(calls[0].path, "/tarot/readings");
+  assert.equal(calls[0].version, 2);
   assert.equal(calls[0].init.method, "POST");
-  assert.equal(calls[0].init.headers.get("Accept-Language"), "uk");
-  assert.equal(calls[0].init.headers.get("X-Platform"), "site");
-  assert.equal(JSON.parse(calls[0].init.body).speaker_id, 4);
+  assert.equal(calls[0].init.headers["Accept-Language"], "uk");
+  assert.deepEqual(JSON.parse(calls[0].init.body), { question: "question", category_id: 3, spread_id: 1, speaker_id: 4 });
+  assert.equal(reading.id, "10");
+  assert.equal(reading.chat_id, "20");
+  assert.equal(reading.tarot.id, "1");
+  assert.equal(reading.cards.length, 2);
 });
 test("speakers use the v2 plural endpoint and normalize v2 fields", async () => {
   calls = [];
+  globalThis.__tarotFetchV2 = async (path, init) => { calls.push({ path, init, version: 2 }); return Response.json({ data: speakerFixture }); };
   const speakers = await api.loadSpeakers("uk", new AbortController().signal);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].path, "/tarot/speakers");
   assert.equal(calls[0].version, 2);
   assert.equal(calls[0].init.headers["Accept-Language"], "uk");
   assert.deepEqual(speakers, [{ ...speakerFixture[0], id: "4" }]);
+});
+test("creation preserves onboarding failures from v2 without retrying on v1", async () => {
+  calls = [];
+  globalThis.__tarotFetchV2 = async (path, init) => {
+    calls.push({ path, init, version: 2 });
+    return Response.json({ message: "TAROT_PLAN_REQUIRED", error: { code: "TAROT_PLAN_REQUIRED", details: { paywall_id: 7 } } }, { status: 403 });
+  };
+  await assert.rejects(
+    api.createReading(api.readingPayload("question", "3", "1", "4"), "en", new AbortController().signal),
+    error => error.status === 403 && error.message === "TAROT_PLAN_REQUIRED" && error.responseBody.error.details.paywall_id === 7,
+  );
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].path, "/tarot/readings");
+  assert.equal(calls[0].version, 2);
 });
 test("speaker 403 is an API failure and does not fall back to v1", async () => {
   calls = [];
