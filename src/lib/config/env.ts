@@ -12,3 +12,4 @@ function backendOrigin(value: string | undefined): string {
 }
 
 export const BACKEND_ORIGIN = backendOrigin(process.env.NEXT_PUBLIC_BACKEND_ORIGIN);
+export const BACKEND_API_V2_BASE = `${BACKEND_ORIGIN}/api/v2`;

@@ -1,14 +1,26 @@
-import { API_BASE, GUEST_TOKEN_TTL_MS, REQUEST_TIMEOUT_MS } from "./config/constants";
+import {
+  API_BASE,
+  API_V2_APP_BUILD,
+  API_V2_APP_ID,
+  API_V2_APP_KEY,
+  API_V2_PLATFORM,
+  API_V2_APP_VERSION,
+  GUEST_TOKEN_TTL_MS,
+  REQUEST_TIMEOUT_MS,
+} from "./config/constants";
 const STORAGE_KEY = "kaelis.guest-session";
+const V2_STORAGE_KEY = "kaelis.guest-session.v2";
+const DEVICE_ID_KEY = "kaelis.device-id";
 // The API supplies an opaque token with no expiry. This is a client retention policy.
 const TOKEN_TTL_MS = GUEST_TOKEN_TTL_MS;
 
 type GuestSession = { token: string; expiresAt: number; guestId: string };
 
 let pendingSession: Promise<string> | undefined;
+let pendingV2Session: Promise<string> | undefined;
 
-function readSession(): GuestSession | null {
-  const stored = window.localStorage.getItem(STORAGE_KEY);
+function readSession(key = STORAGE_KEY): GuestSession | null {
+  const stored = window.localStorage.getItem(key);
   if (!stored) return null;
 
   try {
@@ -25,7 +37,7 @@ function readSession(): GuestSession | null {
   } catch {
     // Discard malformed storage just like an expired session.
   }
-  window.localStorage.removeItem(STORAGE_KEY);
+  window.localStorage.removeItem(key);
   return null;
 }
 
@@ -62,6 +74,61 @@ async function createSession(): Promise<string> {
   return session.token;
 }
 
+async function createV2Session(): Promise<string> {
+  const locale = window.navigator?.language || "en-US";
+  const deviceId = window.localStorage.getItem(DEVICE_ID_KEY) || window.crypto.randomUUID();
+  window.localStorage.setItem(DEVICE_ID_KEY, deviceId);
+  const response = await fetch(`${API_BASE}/session/bootstrap`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "Accept-Language": locale,
+      "X-Platform": API_V2_PLATFORM,
+      "X-Device-Id": deviceId,
+      "X-App-Key": API_V2_APP_KEY,
+      "X-App-Id": API_V2_APP_ID,
+      "X-App-Build": API_V2_APP_BUILD,
+      "X-App-Version": API_V2_APP_VERSION,
+    },
+    body: JSON.stringify({
+      device_model: "unknown",
+      os_name: "Web",
+      os_version: "unknown",
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+      locale,
+      idfv_hash: null,
+      app_set_id_hash: null,
+    }),
+    cache: "no-store",
+    // Protected previews require the site's access cookie as well.
+    credentials: "same-origin",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+  if (!response.ok) {
+    throw new Error(`Guest authorization failed (${response.status})`);
+  }
+
+  const body = await response.json();
+  if (
+    body?.token_type !== "Bearer" ||
+    typeof body.access_token !== "string" ||
+    !body.access_token.trim() ||
+    !["string", "number"].includes(typeof body.account?.id) ||
+    !String(body.account.id).trim()
+  ) {
+    throw new Error("Guest authorization returned an invalid token");
+  }
+
+  const session: GuestSession = {
+    token: body.access_token,
+    guestId: String(body.account.id),
+    expiresAt: Date.now() + TOKEN_TTL_MS,
+  };
+  window.localStorage.setItem(V2_STORAGE_KEY, JSON.stringify(session));
+  return session.token;
+}
+
 /** Browser-only. Shared by startup and API calls, including concurrent callers. */
 export async function getGuestToken(): Promise<string> {
   if (typeof window === "undefined") {
@@ -84,6 +151,29 @@ export async function getGuestToken(): Promise<string> {
     });
   }
   return pendingSession;
+}
+
+/** v2 bootstrap session; keep separate until the remaining API routes move to v2. */
+export async function getV2GuestToken(): Promise<string> {
+  if (typeof window === "undefined") {
+    throw new Error("Guest authorization requires a browser");
+  }
+  const session = readSession(V2_STORAGE_KEY);
+  if (session) return session.token;
+
+  if (!pendingV2Session) {
+    const initialize = async () => readSession(V2_STORAGE_KEY)?.token ?? createV2Session();
+    const initializeWithLock = async (): Promise<string> => {
+      if (window.navigator?.locks) {
+        return await window.navigator.locks.request(V2_STORAGE_KEY, initialize);
+      }
+      return initialize();
+    };
+    pendingV2Session = initializeWithLock().finally(() => {
+      pendingV2Session = undefined;
+    });
+  }
+  return pendingV2Session;
 }
 
 export async function getGuestSession(): Promise<GuestSession> {

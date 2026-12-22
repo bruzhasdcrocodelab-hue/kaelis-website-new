@@ -50,26 +50,29 @@ future server-side content integration; they are not consumed by the website yet
 
 ## Kaelis guest authorization
 
-`GuestAuth` initializes the browser session on mount. `src/lib/api.ts` shares one
-pending authorization request and reuses `kaelis.guest-session` in localStorage
+`GuestAuth` initializes the browser sessions on mount. `src/lib/api.ts` shares each
+pending authorization request and reuses its versioned session in localStorage
 (`token`, `expiresAt` in milliseconds). Web Locks also coordinate initialization
 across tabs when supported. Storage must be available; storage/network failures
 reject the call and a later API request can retry.
 
-The [user.anonymous endpoint](https://stagtest.kaelisai.com/docs/api#/operations/user.anonymous)
-is `POST /api/user/anonymous`, without a request body or authentication, using
-`Accept: application/json`. The response contains `data.token_type` (`Bearer`),
-`data.access_token`, and `data.guest`. Documentation specifies 200; the live server
-also returns 201. Neither the documented response nor the observed opaque token
-supplies an expiry. A **24-hour client retention policy** applies, without sliding
-renewal; expired or malformed storage is removed on the next access.
+The browser starts a v2 guest session with `POST /api/v2/session/bootstrap`. It
+sends device metadata (`device_model`, `os_name`, `os_version`, `timezone`,
+`locale`, `idfv_hash`, and `app_set_id_hash`) and web platform headers. The v2
+response contains `token_type` (`Bearer`), `access_token`, and `account` at the
+top level. The v2 session is stored separately as `kaelis.guest-session.v2`.
+The API response type does not expose a token expiry, so the browser applies a
+**24-hour client retention policy** without sliding renewal. Expired or malformed
+storage is removed on the next access.
 
-Future browser requests should use `apiFetch("/endpoint", options)` from
-`@/lib/api`. It obtains/reuses the token and adds `Authorization: Bearer …`.
-A 401 clears the matching session; the next call renews it. Requests are not
-automatically replayed, to avoid repeating mutations. No other endpoints are
-implemented yet. Next.js rewrites `/api/kaelis/*` to the staging API so browser
-requests use the site's origin despite the upstream CORS restriction.
+The browser calls `/api/kaelis/session/bootstrap`; Next.js rewrites that one
+route to `${NEXT_PUBLIC_BACKEND_ORIGIN}/api/v2/session/bootstrap`. The current
+catalog and tarot routes still use v1, so they keep their original guest session
+(`kaelis.guest-session`) and Bearer token. A live check confirmed that v1 catalog
+requests reject a v2 token with 403; do not combine the sessions while migrating
+the remaining contracts. `apiFetch("/endpoint", options)` from `@/lib/api` still
+uses the v1 session. A 401 clears the matching v1 session; the next call renews
+it. Requests are not automatically replayed, to avoid repeating mutations.
 
 Run the isolated authorization checks with `node --test tests/guest-auth.test.mjs`.
 They mock fetch and localStorage and do not create real guests.

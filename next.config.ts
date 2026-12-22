@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { API_BASE } from "./src/lib/config/constants";
-import { BACKEND_ORIGIN } from "./src/lib/config/env";
+import { BACKEND_API_V2_BASE, BACKEND_ORIGIN } from "./src/lib/config/env";
 import { urlLocales } from "./src/lib/routing";
 
 const nextConfig: NextConfig = {
@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      {
+        source: `${API_BASE}/session/bootstrap`,
+        destination: `${BACKEND_API_V2_BASE}/session/bootstrap`,
+      },
       {
         source: `${API_BASE}/broadcasting/auth`,
         destination: `${BACKEND_ORIGIN}/broadcasting/auth`,
