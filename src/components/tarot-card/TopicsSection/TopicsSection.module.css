@@ -5,6 +5,14 @@ p.story {
   color: var(--color-muted);
   margin: 24px 0 29px;
 }
+.action {
+  max-width: 100%;
+  height: auto;
+  min-height: 52px;
+  padding-block: 10px;
+  white-space: normal;
+  text-align: center;
+}
 .lines h3:not(:first-child) {
   margin-top: 26px;
 }
