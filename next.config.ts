@@ -46,6 +46,16 @@ const nextConfig: NextConfig = {
         destination: "/:locale",
         permanent: true,
       },
+      {
+        source: "/download-from-store",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: `/:locale(${urlLocales.join("|")})/download-from-store`,
+        destination: "/:locale",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
