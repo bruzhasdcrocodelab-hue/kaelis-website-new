@@ -101,11 +101,18 @@ interface CardSpec {
 type CardTitleSide = "back" | "front";
 
 function CardTitle({ title, cardKey, side }: { title: string; cardKey: string; side: CardTitleSide }) {
-  const multiline = cardKey === "oneCard" || cardKey === "threeCards" || cardKey === "OneCard" || cardKey === "ThreeCards";
+  const key = cardKey.toLowerCase();
+  const multiline = key === "onecard" || key === "threecards";
   const words = multiline ? title.split(" ") : [title];
+  const className = [
+    styles.cardTitle,
+    side === "back" ? styles.cardTitleBack : styles.cardTitleFront,
+    multiline && styles.cardTitleMultiline,
+    key === "yesno" && styles.cardTitleYesNo,
+  ].filter(Boolean).join(" ");
 
   return (
-    <span className={`${styles.cardTitle} ${styles[`cardTitle${side[0].toUpperCase()}${side.slice(1)}`]} ${multiline ? styles.cardTitleMultiline : ""}`} aria-hidden="true">
+    <span className={className} aria-hidden="true">
       {words.map((word, index) => <span key={`${word}-${index}`}>{word}</span>)}
     </span>
   );
