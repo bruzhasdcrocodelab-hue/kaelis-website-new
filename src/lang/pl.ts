@@ -11,7 +11,7 @@ const pl = {
       termsOfUse: "Warunki użytkowania"
     },
     allTarotSpreads: "Wszystkie rozkłady tarota",
-    downloadApp: "Pobierz aplikację"
+    tarotReading: "Rozkład tarota"
   },
   hero: {
     titleLine1: "Twój przewodnik",

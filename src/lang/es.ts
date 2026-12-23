@@ -11,7 +11,7 @@ const es = {
       termsOfUse: "Condiciones de uso"
     },
     allTarotSpreads: "Todas las tiradas",
-    downloadApp: "Descargar la app"
+    tarotReading: "Tirada de tarot"
   },
   hero: {
     titleLine1: "Tu guía",
