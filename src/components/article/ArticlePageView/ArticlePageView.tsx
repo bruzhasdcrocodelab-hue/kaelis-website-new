@@ -1,5 +1,5 @@
 import { htmlLang } from "@/lang/locales";
-import Image from "next/image";
+import HeroPattern from "@/components/global/HeroPattern";
 import AdaptiveHeroTitle from "@/components/global/AdaptiveHeroTitle/AdaptiveHeroTitle";
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
@@ -22,7 +22,7 @@ export default function ArticlePageView({ dictionary, locale, article }: {
 }) {
   return <div className={styles.page}>
     <div className={styles.hero}>
-      <Image src="/images/backgrounds/pattern-article.svg" alt="" width={1440} height={650} className={styles.pattern} priority />
+      <HeroPattern className={styles.pattern} />
       <Header dictionary={dictionary.header} locale={locale} />
       <Breadcrumbs locale={locale} items={[
         { label: dictionary.header.logo, href: "/" },

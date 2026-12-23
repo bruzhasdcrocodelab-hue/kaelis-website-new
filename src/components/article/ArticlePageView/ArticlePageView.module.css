@@ -142,6 +142,11 @@
     padding-inline: .15em;
   }
 
+  /* Approximate two lines until the title can be measured with the loaded font. */
+  .intro h1:not([data-fitted]) {
+    font-size: clamp(20px, calc((100vw - 32px) * 4.5 / var(--title-length)), 56px);
+  }
+
   .intro p {
     font-size: var(--text-sm);
   }
