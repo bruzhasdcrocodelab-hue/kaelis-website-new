@@ -12,6 +12,7 @@ const uk: Dictionary = {
     },
     allTarotSpreads: "Всі розклади Таро",
     tarotReading: "Розклад",
+    account: "Обліковий запис",
   },
   hero: {
     titleLine1: "Ваш провідник",

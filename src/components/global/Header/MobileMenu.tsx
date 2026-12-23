@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import Link from "@/components/reading/ReadingLink";
 import type { Dictionary, Locale } from "@/lang";
 import { useCategories } from "@/components/categories/CatalogProvider";
@@ -203,6 +204,22 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
             >
               {dictionary.nav.faq}
             </Link>
+            <div className={styles.divider} />
+            <button
+              type="button"
+              role="menuitem"
+              className={`font-instrument-sm-emphasized ${styles.item} ${styles.account}`}
+            >
+              <Image
+                src="/images/auth/user-small.png"
+                alt=""
+                width={24}
+                height={24}
+                aria-hidden
+                className={styles.accountIcon}
+              />
+              <span>{dictionary.account}</span>
+            </button>
             <div className={styles.divider} />
             <Link
               href="/tarot/answer"

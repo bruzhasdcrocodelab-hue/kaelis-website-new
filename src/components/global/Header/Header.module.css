@@ -101,6 +101,27 @@
   z-index: 1;
 }
 
+.account {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  transition: opacity 160ms ease;
+}
+
+.account:hover {
+  opacity: 0.8;
+}
+
 .menu {
   display: none;
 }
@@ -140,7 +161,8 @@
 
 @media (max-width: 1100px) {
   .nav,
-  .tarotReading {
+  .tarotReading,
+  .account {
     display: none;
   }
 

@@ -81,6 +81,25 @@
   transition: background-color 160ms ease;
 }
 
+.account {
+  width: 100%;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.accountIcon {
+  display: block;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
 .tarotReading {
   composes: stroke from "../GradientStroke/GradientStroke.module.css";
   justify-content: center;

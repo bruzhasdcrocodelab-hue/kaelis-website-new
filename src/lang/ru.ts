@@ -12,6 +12,7 @@ const ru: Dictionary = {
     },
     allTarotSpreads: "Все расклады Таро",
     tarotReading: "Расклад",
+    account: "Аккаунт",
   },
   hero: {
     titleLine1: "Ваш проводник",

@@ -10,6 +10,7 @@ const en = {
     },
     allTarotSpreads: "All Tarot Spreads",
     tarotReading: "Tarot Reading",
+    account: "Account",
   },
   hero: {
     titleLine1: "Your Guide",

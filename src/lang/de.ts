@@ -11,7 +11,8 @@ const de = {
       termsOfUse: "Nutzungsbedingungen"
     },
     allTarotSpreads: "Alle Tarot-Legungen",
-    tarotReading: "Tarot-Legung"
+    tarotReading: "Tarot-Legung",
+    account: "Konto",
   },
   hero: {
     titleLine1: "Dein Weg",

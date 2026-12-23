@@ -11,7 +11,8 @@ const fr = {
       termsOfUse: "Conditions d’utilisation"
     },
     allTarotSpreads: "Tous les tirages de tarot",
-    tarotReading: "Tirage de tarot"
+    tarotReading: "Tirage de tarot",
+    account: "Compte",
   },
   hero: {
     titleLine1: "Votre guide",
