@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroPattern from "@/components/global/HeroPattern";
 import type { PolicyDocument } from "@/lib/policies/content";
 import type { Dictionary, Locale } from "@/lang";
 import Header from "@/components/global/Header";
@@ -19,14 +19,7 @@ export default function TermsPageView({ dictionary, locale, policy }: TermsPageV
     <div className={styles.page}>
       <div className={styles.content}>
         <div className={styles.hero}>
-          <Image
-            src="/images/backgrounds/pattern-article.svg"
-            alt=""
-            width={1440}
-            height={650}
-            className={styles.patternArticle}
-            priority
-          />
+          <HeroPattern className={styles.patternArticle} />
           <Header dictionary={dictionary.header} locale={locale} />
           <Breadcrumbs locale={locale} items={[
             { label: dictionary.header.logo, href: "/" },

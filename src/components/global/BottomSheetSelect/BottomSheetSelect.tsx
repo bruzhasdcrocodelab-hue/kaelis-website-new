@@ -113,17 +113,19 @@ function SheetContent<T extends string>({
             aria-labelledby={labelledBy}
             tabIndex={-1}
             style={{ y }}
-            onPanStart={() => { if (present) { y.stop(); panStart.current = y.get(); } }}
-            onPan={(_, info) => { if (present) y.set(Math.max(0, panStart.current + info.offset.y * .9)); }}
-            onPanEnd={(_, info) => {
-              if (!present) return;
-              if (info.offset.y > DRAG_CLOSE_OFFSET || info.velocity.y > DRAG_CLOSE_VELOCITY) onClose();
-              else void animate(y, 0, { ...SHEET_TRANSITION, duration: reduced ? 0 : SHEET_TRANSITION.duration });
-            }}
           >
-            <div className={styles.grabberRow}>
+            <motion.div
+              className={styles.grabberRow}
+              onPanStart={() => { if (present) { y.stop(); panStart.current = y.get(); } }}
+              onPan={(_, info) => { if (present) y.set(Math.max(0, panStart.current + info.offset.y * .9)); }}
+              onPanEnd={(_, info) => {
+                if (!present) return;
+                if (info.offset.y > DRAG_CLOSE_OFFSET || info.velocity.y > DRAG_CLOSE_VELOCITY) onClose();
+                else void animate(y, 0, { ...SHEET_TRANSITION, duration: reduced ? 0 : SHEET_TRANSITION.duration });
+              }}
+            >
               <span className={styles.grabber} />
-            </div>
+            </motion.div>
             <div className={styles.list}>
               {options.map((option, index) => {
                 const isActive = option.value === selectedValue;

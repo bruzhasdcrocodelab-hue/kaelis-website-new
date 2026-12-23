@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { htmlLang } from "@/lang/locales";
+import HeroPattern from "@/components/global/HeroPattern";
 import AdaptiveHeroTitle from "@/components/global/AdaptiveHeroTitle/AdaptiveHeroTitle";
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
@@ -9,10 +10,9 @@ import type { Dictionary, Locale } from "@/lang";
 import type { ArticleDocument } from "@/lib/articles/types";
 import styles from "./ArticlePageView.module.css";
 
-const dateLocales: Record<Locale, string> = { en: "en-US", ru: "ru-RU", uk: "uk-UA" };
 
 function formatDate(value: string, locale: Locale) {
-  return new Intl.DateTimeFormat(dateLocales[locale], { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${value}T00:00:00Z`));
+  return new Intl.DateTimeFormat(htmlLang[locale], { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${value}T00:00:00Z`));
 }
 
 export default function ArticlePageView({ dictionary, locale, article }: {
@@ -22,7 +22,7 @@ export default function ArticlePageView({ dictionary, locale, article }: {
 }) {
   return <div className={styles.page}>
     <div className={styles.hero}>
-      <Image src="/images/backgrounds/pattern-article.svg" alt="" width={1440} height={650} className={styles.pattern} priority />
+      <HeroPattern className={styles.pattern} />
       <Header dictionary={dictionary.header} locale={locale} />
       <Breadcrumbs locale={locale} items={[
         { label: dictionary.header.logo, href: "/" },

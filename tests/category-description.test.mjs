@@ -14,11 +14,12 @@ const { outputText } = ts.transpileModule(source, {
 const loaded = { exports: {} };
 new Function("require", "module", "exports", outputText)(
   name => ({
+    "@/lang": { dictionaries: { ru: { categoryCopy: { heroDescription: "" } } } },
     "next/navigation": { useRouter: () => ({ replace() {} }) },
     "@/components/global/MainButton": ({ children }) => createElement("button", null, children),
     "@/components/categories-page/SubcategoryRing": () => null,
     "./CategoryTitle": ({ title }) => createElement("h1", null, title),
-    "@/lib/seo": { getSeo: () => null },
+    "@/components/reading/ReadingLink": ({ children }) => createElement("a", null, children),
     "./CategoryHeroSection.module.css": {},
   })[name] ?? require(name), loaded, loaded.exports,
 );

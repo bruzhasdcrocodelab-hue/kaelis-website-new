@@ -1,5 +1,6 @@
 "use client";
 
+import { dictionaries } from "@/lang";
 import { useEffect, useLayoutEffect, useState } from "react";
 import Image from "next/image";
 import MainButton from "@/components/global/MainButton";
@@ -51,7 +52,16 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
   };
 
   return <section id="category-ask-question" className={styles.section} aria-label={dictionary.categoryPage.topBlock.askTitle}>
-    <Image src="/images/backgrounds/pattern-categories-top-block-2.svg" alt="" width={1627} height={731} className={styles.pattern} aria-hidden />
+    <Image
+      src="/images/backgrounds/pattern-categories-top-block-2.svg"
+      alt=""
+      width={1627}
+      height={731}
+      className={styles.pattern}
+      loading="eager"
+      fetchPriority="high"
+      aria-hidden
+    />
     <div className={styles.content}>
       <div className={styles.headingRow}>
         <div>
@@ -63,12 +73,12 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
         </div>
         <MainButton variant="default" size="small" className={styles.triggerMobile} icon={speakerIcon} aria-label={speakerLabel} onClick={() => setGuideSheetOpen(true)} disabled={flow.busy || !flow.speakers.length} muted>{speakerLabel}</MainButton>
       </div>
-      <label className={`font-instrument-sm ${styles.label}`} htmlFor="category-question">{locale === "en" ? "Your question:" : locale === "ru" ? "Ваш вопрос:" : "Ваше питання:"}</label>
+      <label className={`font-instrument-sm ${styles.label}`} htmlFor="category-question">{dictionaries[locale].categoryCopy.question}</label>
       <textarea id="category-question" className={`font-instrument-sm ${styles.input}`} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={dictionary.categoryPage.topBlock.placeholder} disabled={flow.busy} aria-invalid={!!flow.error} />
       <div className={styles.submitWrap}>
-        <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" onClick={() => start(question, true)} disabled={!question.trim() || flow.busy || !flow.speakerId} aria-busy={flow.busy}>{flow.busy ? text.loading : locale === "en" ? "Get My Reading" : locale === "ru" ? "Получить расклад" : "Отримати розклад"}</MainButton>
+        <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" onClick={() => start(question, true)} disabled={!question.trim() || flow.busy || !flow.speakerId} aria-busy={flow.busy}>{flow.busy ? text.loading : dictionaries[locale].categoryCopy.getReading}</MainButton>
       </div>
-      <p className={`font-instrument-xs ${styles.tryTitle}`}>{locale === "en" ? "Try a question" : locale === "ru" ? "Попробуйте вопрос" : "Спробуйте питання"}</p>
+      <p className={`font-instrument-xs ${styles.tryTitle}`}>{dictionaries[locale].categoryCopy.tryQuestion}</p>
       <div className={styles.presets}>
         {exampleQuestions.slice(0, 3).map((question) => <button className={`font-instrument-xs ${styles.preset}`} key={question._key} type="button" onClick={() => start(question.text, false)} disabled={flow.busy || !flow.speakerId}><span className={styles.presetIcon} aria-hidden />{question.text}</button>)}
       </div>

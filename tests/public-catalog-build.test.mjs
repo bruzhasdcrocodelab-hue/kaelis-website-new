@@ -25,9 +25,13 @@ test("public catalog verifier checks every locale and category spread endpoint",
   const authorization = calls.find(({ target }) => target.pathname === "/api/v2/session/bootstrap").options;
   assert.equal(authorization.headers["Accept-Language"], "en");
   assert.equal(authorization.headers["X-Platform"], "site");
-  assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/categories").length, 3);
-  assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/spreads").length, 3);
-  assert.equal(calls.filter(({ target }) => target.searchParams.has("category_id")).length, 3);
+  assert.equal(authorization.headers["X-App-Id"], "kaelisai.com");
+  assert.equal(authorization.headers["X-App-Version"], "2");
+  assert.deepEqual(JSON.parse(authorization.body), { os_name: "Web", timezone: "UTC", locale: "en" });
+  assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/categories").length, 7);
+  assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/spreads").length, 7);
+  assert.equal(calls.filter(({ target }) => target.searchParams.has("category_id")).length, 7);
+  assert.deepEqual(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/categories").map(({ options }) => options.headers["Accept-Language"]), ["en", "ru", "uk", "es", "pl", "de", "fr"]);
   assert.ok(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/spreads").every(({ options }) => options.headers.Authorization === "Bearer token"));
 });
 

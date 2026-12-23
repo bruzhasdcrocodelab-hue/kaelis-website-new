@@ -9,18 +9,7 @@ const en = {
       termsOfUse: "Terms of Use",
     },
     allTarotSpreads: "All Tarot Spreads",
-    downloadApp: "Download App",
-    language: "EN",
-    languageNames: {
-      en: "En",
-      ru: "Rus",
-      uk: "Ua",
-    },
-    languageShort: {
-      en: "EN",
-      ru: "RU",
-      uk: "UA",
-    },
+    tarotReading: "Tarot Reading",
   },
   hero: {
     titleLine1: "Your Guide",
@@ -71,6 +60,18 @@ const en = {
     eyebrow: "Explore",
     title: "Categories",
     description: "Choose a topic such as love, work or a decision. On the topic page, you can ask a question in your own words or open a spread for a specific situation.",
+  },
+  categoryCopy: {
+    question: "Your question:",
+    getReading: "Get My Reading",
+    tryQuestion: "Try a question",
+    aboutCard: "Learn more about this card",
+    learnHeading: "How a {name} Tarot Reading Works",
+    explore: "Explore {name} Tarot Spreads",
+    spreadsHeading: "Choose a {name} Tarot Spread",
+    spreadsDescription: "Find a spread for the question you want to explore.",
+    heroDescription: "Ask your own question about dating or relationships, or choose a spread for the situation you’re in.",
+    breadcrumbs: "Breadcrumb"
   },
   categoryPage: {
     categoryLabel: "Category",

@@ -11,18 +11,7 @@ const uk: Dictionary = {
       termsOfUse: "Умови використання",
     },
     allTarotSpreads: "Всі розклади Таро",
-    downloadApp: "Завантажити додаток",
-    language: "UK",
-    languageNames: {
-      en: "En",
-      ru: "Rus",
-      uk: "Ua",
-    },
-    languageShort: {
-      en: "EN",
-      ru: "RU",
-      uk: "UA",
-    },
+    tarotReading: "Розклад",
   },
   hero: {
     titleLine1: "Ваш провідник",
@@ -73,6 +62,18 @@ const uk: Dictionary = {
     eyebrow: "Досліджуйте",
     title: "Категорії",
     description: "Оберіть тему, наприклад стосунки чи роботу. На сторінці теми можна поставити своє запитання або відкрити розклад для конкретної ситуації.",
+  },
+  categoryCopy: {
+    question: "Ваше питання:",
+    getReading: "Отримати розклад",
+    tryQuestion: "Спробуйте питання",
+    aboutCard: "Дізнатися більше про карту",
+    learnHeading: "Як працює розклад Таро «{name}»",
+    explore: "Переглянути розклади Таро: {name}",
+    spreadsHeading: "Оберіть розклад Таро: {name}",
+    spreadsDescription: "Знайдіть розклад для питання, яке хочете дослідити.",
+    heroDescription: "Поставте своє питання про стосунки або виберіть розклад для своєї ситуації.",
+    breadcrumbs: "Навігаційний шлях"
   },
   categoryPage: {
     categoryLabel: "Категорія",

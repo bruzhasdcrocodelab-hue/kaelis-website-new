@@ -224,3 +224,12 @@
     display: none;
   }
 }
+@media (max-width: 300px) {
+  .summary,
+  .over {
+    width: auto;
+  }
+  .over {
+    overflow-wrap: anywhere;
+  }
+}

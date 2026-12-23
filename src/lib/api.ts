@@ -85,9 +85,8 @@ async function createSession(): Promise<string> {
 
 function getBrowserLocale(): Locale {
   const language = window.navigator?.language.toLowerCase() ?? "en";
-  if (language.startsWith("ru")) return "ru";
-  if (language.startsWith("uk")) return "uk";
-  return "en";
+  const supportedLocales: Locale[] = ["en", "ru", "uk", "es", "pl", "de", "fr"];
+  return supportedLocales.find((locale) => language.startsWith(locale)) ?? "en";
 }
 
 function getBrowserOsName(): string {

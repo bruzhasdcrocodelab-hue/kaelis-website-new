@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import MainButton from "@/components/global/MainButton";
@@ -14,8 +14,8 @@ import AnimatedWaves from "./AnimatedWaves/AnimatedWaves";
 import WavesLineFrame from "./WavesLineFrame/WavesLineFrame";
 import GradientWavesLineFrame from "./GradientWavesLineFrame/GradientWavesLineFrame";
 import AskQuestionStep from "./AskQuestionStep/AskQuestionStep";
-import ChooseCardsStep from "./ChooseCardsStep/ChooseCardsStep";
-import RevealCardsStep from "./RevealCardsStep/RevealCardsStep";
+import ChooseCardsStep from "./ChooseCardsStep";
+import RevealCardsStep from "./RevealCardsStep";
 import { useReadingNavigation } from "@/components/reading/ReadingNavigationProvider";
 import { useReading } from "@/lib/tarot/useReading";
 import { readingMessages } from "@/lib/tarot/messages";
@@ -272,7 +272,11 @@ function SessionContent({
           <div className={styles.loading}>
             <CatalogStatus locale={locale} status={loadingStatus.status} retry={loadingStatus.retry} tone="dark" />
           </div>
-        ) : <>
+        ) : <Suspense fallback={
+          <div className={styles.loading}>
+            <CatalogStatus locale={locale} status="loading" tone="dark" />
+          </div>
+        }>
         {step === "choose" ? (
           <ChooseCardsStep
             key={attemptId}
@@ -354,7 +358,7 @@ function SessionContent({
           />
         )}
         {flow.speakerError && <div className={styles.flowError} role="alert">{text.error} <button type="button" onClick={flow.retrySpeakers}>{text.retry}</button></div>}
-        </>}
+        </Suspense>}
       <BottomSheetSelect<string>
         open={guideSheetOpen && sessionActive}
         onClose={() => setGuideSheetOpen(false)}

@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import type { PolicyBlock, PolicyDocument } from "@/lib/policies/content";
-import { numberedHeadingLength, slicePolicySpans, withoutContactDetails } from "@/lib/policies/presentation";
+import { numberedHeadingLength, slicePolicySpans } from "@/lib/policies/presentation";
 import styles from "./TermsArticleCard.module.css";
 
 export interface TermsArticleCardProps {
@@ -52,7 +52,7 @@ function blockText(block: PolicyBlock) {
 
 function renderBlocks(blocks: PolicyBlock[], contactPlate: ReactNode): ReactNode[] {
   const contactKey = [...blocks].reverse().find(block =>
-    /^(Contact Us|Свяжитесь с нами|Зв'яжіться з нами)/.test(block.children.map(span => span.text).join(""))
+    /^(Contact Us|Свяжитесь с нами|Зв'яжіться з нами|Contacto|Kontakt|Nous contacter)/.test(block.children.map(span => span.text).join(""))
   )?._key;
   let index = 0;
   function list(level: number, type: string): ReactNode {
@@ -91,18 +91,14 @@ function renderBlocks(blocks: PolicyBlock[], contactPlate: ReactNode): ReactNode
 export default function TermsArticleCard({ policy }: TermsArticleCardProps) {
   const contactPlate = (
     <div className={styles.contactPlate}>
-      <p className={`font-instrument-base-emphasized ${styles.contactName}`}>{policy.language === "en" ? "Maksim Shamkou" : "Максим Шамко"}</p>
-      <a className={`font-instrument-sm ${styles.contactLine}`} href="mailto:info.kaelis@gmail.com">Email: info.kaelis@gmail.com</a>
+      <a className={`font-instrument-sm ${styles.contactLine}`} href="mailto:info.kaelis@gmail.com">info.kaelis@gmail.com</a>
     </div>
   );
   return (
     <article className={`shadow-medium ${styles.card}`}>
-      <p className={`font-instrument-xs ${styles.marker}`}>Kaela AI {policy.title}</p>
+      <p className={`font-instrument-xs ${styles.marker}`}>Kaelis AI {policy.title}</p>
       <div className={`font-instrument-base ${styles.body}`} data-policy-content>
-        {renderBlocks(
-          policy.content.map(withoutContactDetails).filter(block => block.children.some(span => span.text.trim())),
-          contactPlate
-        )}
+        {renderBlocks(policy.content, contactPlate)}
       </div>
     </article>
   );

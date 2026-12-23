@@ -2,15 +2,15 @@ export type SectionKey = "quickRead" | "fullDescription" | "impact" | "recogniti
 export type ReadingSection = { key: SectionKey | null; title: string; text: string };
 
 const aliases: Record<SectionKey, string[]> = {
-  quickRead: ["Quick read", "Quick reading", "Summary", "Кратко", "Краткое описание", "Краткое толкование", "Краткое прочтение", "Коротко", "Короткий опис", "Коротке тлумачення", "Коротке прочитання"],
-  fullDescription: ["Full Description", "Description", "Полное описание", "Подробное описание", "Описание", "Повний опис", "Детальний опис", "Опис"],
-  impact: ["Impact", "Influence", "Влияние", "Воздействие", "Вплив"],
-  recognition: ["Recognition", "Признание", "Признання", "Визнання"],
-  focus: ["Focus", "Фокус", "Акцент", "На чем сосредоточиться", "На чому зосередитися"],
-  result: ["Result", "Outcome", "Результат", "Итог", "Вывод", "Підсумок", "Висновок"],
-  why: ["Why these cards", "Why these cards?", "Почему эти карты", "Почему именно эти карты", "Чому ці карти", "Чому саме ці карти"],
-  risks: ["Risks", "Risk", "Риски", "Риск", "Ризики", "Ризик"],
-  advice: ["Advice", "Recommendations", "Совет", "Советы", "Рекомендации", "Порада", "Поради", "Рекомендації"],
+  quickRead: ["Quick read", "Quick reading", "Summary", "Кратко", "Краткое описание", "Краткое толкование", "Краткое прочтение", "Коротко", "Короткий опис", "Коротке тлумачення", "Коротке прочитання", "En pocas palabras", "Resumen", "W skrócie", "Podsumowanie", "Kurzfassung", "Résumé", "En bref"],
+  fullDescription: ["Full Description", "Description", "Полное описание", "Подробное описание", "Описание", "Повний опис", "Детальний опис", "Опис", "Descripción completa", "Pełny opis", "Vollständige Beschreibung", "Description complète"],
+  impact: ["Impact", "Influence", "Влияние", "Воздействие", "Вплив", "Impacto", "Wpływ", "Auswirkung"],
+  recognition: ["Recognition", "Признание", "Признання", "Визнання", "Reconocimiento", "Uznanie", "Anerkennung", "Reconnaissance"],
+  focus: ["Focus", "Фокус", "Акцент", "На чем сосредоточиться", "На чому зосередитися", "Enfoque", "Punkt skupienia", "Fokus", "Point d’attention"],
+  result: ["Result", "Outcome", "Результат", "Итог", "Вывод", "Підсумок", "Висновок", "Resultado", "Wynik", "Ergebnis", "Résultat"],
+  why: ["Why these cards", "Why these cards?", "Почему эти карты", "Почему именно эти карты", "Чому ці карти", "Чому саме ці карти", "Por qué estas cartas", "Dlaczego te karty", "Warum diese Karten", "Pourquoi ces cartes"],
+  risks: ["Risks", "Risk", "Риски", "Риск", "Ризики", "Ризик", "Riesgos", "Ryzyko", "Risiken", "Risques"],
+  advice: ["Advice", "Recommendations", "Совет", "Советы", "Рекомендации", "Порада", "Поради", "Рекомендації", "Consejos", "Wskazówki", "Rat", "Conseils"],
 };
 
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}]/gu, "");
@@ -82,7 +82,7 @@ export function cardReadingSections(description: unknown, interpretation?: unkno
     const parts = section.text.split(/\n\s*\n/).map(text => text.trim()).filter(Boolean);
     if (!section.key && !result.some(item => item.key === "quickRead") && parts.length) {
       const first = parts[0];
-      const summary = first.length <= 240 && (/(?:\breversed\b|перевернут\p{L}*|перевёрнут\p{L}*|обернен\p{L}*)/iu.test(first) ||
+      const summary = first.length <= 240 && (/(?:\breversed\b|перевернут\p{L}*|перевёрнут\p{L}*|обернен\p{L}*|(?:invertid|odwrócon|umgekehrt|renversé)\p{L}*|à l[’']envers)/iu.test(first) ||
         (first.split(/\s+/).length <= 22 && (first.match(/[,;]/g)?.length ?? 0) >= 2));
       if (summary) result.push({ key: "quickRead", title: "", text: parts.shift()! });
     }

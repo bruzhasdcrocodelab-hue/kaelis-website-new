@@ -41,6 +41,170 @@ const copy = {
       pentacles: ["Пентаклі", "Праця, ресурси, гроші та матеріальна стабільність."],
     },
   },
+  es: {
+    search: "Buscar por nombre o significado",
+    all: "Todas las cartas",
+    major: "Arcanos mayores",
+    wands: "Bastos",
+    cups: "Copas",
+    swords: "Espadas",
+    pentacles: "Oros",
+    clear: "Borrar la búsqueda",
+    empty: "No encontramos cartas. Prueba con otro nombre o significado.",
+    count: [
+      "carta",
+      "cartas",
+      "cartas"
+    ],
+    upright: "Al derecho",
+    reversed: "Al revés",
+    found: "Resultados",
+    sections: {
+      major: [
+        "Arcanos mayores",
+        "Giros, arquetipos y grandes temas de la vida."
+      ],
+      wands: [
+        "Bastos",
+        "Energía, acción, iniciativa e impulso creativo."
+      ],
+      cups: [
+        "Copas",
+        "Sentimientos, vínculos e intuición."
+      ],
+      swords: [
+        "Espadas",
+        "Pensamiento, decisiones, comunicación y retos."
+      ],
+      pentacles: [
+        "Oros",
+        "Trabajo, recursos, dinero y estabilidad material."
+      ]
+    }
+  },
+  pl: {
+    search: "Szukaj według nazwy lub znaczenia",
+    all: "Wszystkie karty",
+    major: "Wielkie Arkana",
+    wands: "Buławy",
+    cups: "Kielichy",
+    swords: "Miecze",
+    pentacles: "Denary",
+    clear: "Wyczyść wyszukiwanie",
+    empty: "Nie znaleziono kart. Spróbuj podać inną nazwę lub znaczenie.",
+    count: [
+      "karta",
+      "karty",
+      "kart"
+    ],
+    upright: "Prosta",
+    reversed: "Odwrócona",
+    found: "Wyniki",
+    sections: {
+      major: [
+        "Wielkie Arkana",
+        "Punkty zwrotne, archetypy i najważniejsze tematy życia."
+      ],
+      wands: [
+        "Buławy",
+        "Energia, działanie, inicjatywa i twórczy zapał."
+      ],
+      cups: [
+        "Kielichy",
+        "Uczucia, relacje, intuicja i świat emocji."
+      ],
+      swords: [
+        "Miecze",
+        "Myślenie, decyzje, komunikacja i pokonywanie trudności."
+      ],
+      pentacles: [
+        "Denary",
+        "Praca, zasoby, pieniądze i stabilność materialna."
+      ]
+    }
+  },
+  de: {
+    search: "Nach Name oder Bedeutung suchen",
+    all: "Alle Karten",
+    major: "Große Arkana",
+    wands: "Stäbe",
+    cups: "Kelche",
+    swords: "Schwerter",
+    pentacles: "Münzen",
+    clear: "Suche leeren",
+    empty: "Keine Karten gefunden. Versuche es mit einem anderen Namen oder einer anderen Bedeutung.",
+    count: [
+      "Karte",
+      "Karten",
+      "Karten"
+    ],
+    upright: "Aufrecht",
+    reversed: "Umgekehrt",
+    found: "Gefunden",
+    sections: {
+      major: [
+        "Große Arkana",
+        "Wendepunkte, Archetypen und zentrale Lebensthemen."
+      ],
+      wands: [
+        "Stäbe",
+        "Energie, Tatkraft, Initiative und Kreativität."
+      ],
+      cups: [
+        "Kelche",
+        "Gefühle, Beziehungen, Intuition und inneres Erleben."
+      ],
+      swords: [
+        "Schwerter",
+        "Denken, Entscheidungen, Kommunikation und Herausforderungen."
+      ],
+      pentacles: [
+        "Münzen",
+        "Arbeit, Ressourcen, Geld und materielle Sicherheit."
+      ]
+    }
+  },
+  fr: {
+    search: "Rechercher par nom ou signification",
+    all: "Toutes les cartes",
+    major: "Arcanes majeurs",
+    wands: "Bâtons",
+    cups: "Coupes",
+    swords: "Épées",
+    pentacles: "Deniers",
+    clear: "Effacer la recherche",
+    empty: "Aucune carte trouvée. Essayez un autre nom ou une autre signification.",
+    count: [
+      "carte",
+      "cartes",
+      "cartes"
+    ],
+    upright: "À l’endroit",
+    reversed: "À l’envers",
+    found: "Résultats",
+    sections: {
+      major: [
+        "Arcanes majeurs",
+        "Tournants, archétypes et grands thèmes de la vie."
+      ],
+      wands: [
+        "Bâtons",
+        "Énergie, action, initiative et élan créatif."
+      ],
+      cups: [
+        "Coupes",
+        "Sentiments, relations, intuition et vie émotionnelle."
+      ],
+      swords: [
+        "Épées",
+        "Pensée, décisions, communication et défis."
+      ],
+      pentacles: [
+        "Deniers",
+        "Travail, ressources, argent et stabilité matérielle."
+      ]
+    }
+  },
 } as const;
 
 export default function TarotCardsCatalog({ locale, cards }: { locale: Locale; cards: TarotGuideCard[] }) {
@@ -76,7 +240,8 @@ export default function TarotCardsCatalog({ locale, cards }: { locale: Locale; c
         return <section className={styles.section} key={key} aria-label={heading}>
           <div className={styles.sectionIntro}><h2>{heading}</h2><p>{description}</p></div>
           <div className={styles.grid}>
-            {group.map((card, index) => <Link key={card.slug} href={`/tarot/cards/${card.slug}`} lang={locale} className={styles.card} aria-label={card.name[locale]}>
+            {group.map((card, index) => {
+              const content = <>
               <span className={styles.cardArt}>
                 <TarotCardImage
                   src={card.image}
@@ -90,14 +255,18 @@ export default function TarotCardsCatalog({ locale, cards }: { locale: Locale; c
               <span className={styles.cardContent}>
                 <span className={styles.nameBlock}>
                   <span className={styles.cardName}>{card.name[locale]}</span>
-                  <span className={styles.arrow} aria-hidden>
+                  {card.hasPage && <span className={styles.arrow} aria-hidden>
                     <span className={styles.arrowGlyph} />
-                  </span>
+                  </span>}
                 </span>
                 <span className={styles.meaning}><b>{t.upright}</b> — {card.meanings[locale].upright}.</span>
                 <span className={styles.meaning}><b>{t.reversed}</b> — {card.meanings[locale].reversed}.</span>
               </span>
-            </Link>)}
+              </>;
+              return card.hasPage
+                ? <Link key={card.slug} href={`/tarot/cards/${card.slug}`} lang={locale} className={styles.card} aria-label={card.name[locale]}>{content}</Link>
+                : <div key={card.slug} lang={locale} className={styles.card}>{content}</div>;
+            })}
           </div>
         </section>;
       })}

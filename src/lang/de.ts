@@ -1,0 +1,168 @@
+import type { Dictionary } from "./en";
+
+const de = {
+  header: {
+    logo: "Kaelis AI",
+    nav: {
+      tarotSpreads: "Tarot-Legungen",
+      tarotCards: "Tarotkarten",
+      articles: "Artikel",
+      faq: "Häufige Fragen",
+      termsOfUse: "Nutzungsbedingungen"
+    },
+    allTarotSpreads: "Alle Tarot-Legungen",
+    tarotReading: "Tarot-Legung"
+  },
+  hero: {
+    titleLine1: "Dein Weg",
+    titleToThe: "in die",
+    titleHighlight: "Tarotwelt",
+    titleWorld: "",
+    description: "Tarot-Legungen mit KI, die dir helfen, Klarheit zu gewinnen, Orientierung zu finden und dich selbst besser kennenzulernen.",
+    cta: "Wähle eine Legung für den Einstieg",
+    ctaHover: "Legung starten"
+  },
+  readingConfirmation: {
+    leaveMessage: "Wenn du die Seite verlässt, gehen deine Frage und die begonnene Legung verloren.",
+    leaveConfirm: "Legung verlassen",
+    title: "Bist du sicher?",
+    message: "Wenn du die Legung wechselst, werden deine Frage und die aktuelle Legung gelöscht.",
+    confirm: "Legung wechseln",
+    cancel: "Legung fortsetzen"
+  },
+  notFound: {
+    eyebrow: "Fehler 404",
+    title: "Seite nicht gefunden",
+    description: "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    action: "Zur Startseite"
+  },
+  error: {
+    eyebrow: "Etwas ist schiefgelaufen",
+    title: "Die Seite konnte nicht geladen werden",
+    description: "Versuche es erneut. Wenn das Problem weiterhin besteht, kehre zur Startseite zurück.",
+    action: "Erneut versuchen"
+  },
+  cards: {
+    love: "Liebe",
+    yesNo: "Ja oder Nein",
+    oneCard: "Eine Karte",
+    threeCards: "Drei Karten",
+    work: "Beruf",
+    family: "Familie",
+    money: "Geld"
+  },
+  topBlock: {
+    eyebrow: "Mit KI",
+    titleLine1: "Lerne dich kennen,",
+    titleLine2: "Schritt für Schritt",
+    description: "Erkunde deine Gedanken, Gefühle und Gewohnheiten mit KI-gestützter Reflexion, persönlichen Legungen und Übungen zur Selbstwahrnehmung."
+  },
+  categoriesList: {
+    eyebrow: "Entdecken",
+    title: "Themen",
+    description: "Wähle ein Thema wie Liebe, Beruf oder eine Entscheidung. Auf der Themenseite kannst du eine eigene Frage stellen oder eine Legung für eine bestimmte Situation öffnen."
+  },
+  categoryCopy: {
+    question: "Deine Frage:",
+    getReading: "Meine Legung anzeigen",
+    tryQuestion: "Probiere eine Frage aus",
+    aboutCard: "Mehr über diese Karte",
+    learnHeading: "So funktioniert die Legung „{name}“",
+    explore: "Tarot-Legungen entdecken: {name}",
+    spreadsHeading: "Wähle eine Tarot-Legung: {name}",
+    spreadsDescription: "Finde eine Legung für die Frage, die dich beschäftigt.",
+    heroDescription: "Stell eine eigene Frage zu Dating oder Beziehungen oder wähle eine Legung für deine Situation.",
+    breadcrumbs: "Seitennavigation"
+  },
+  categoryPage: {
+    categoryLabel: "Thema",
+    returnToMain: "Zurück zum Tarot",
+    returnToPrefix: "Zurück zu",
+    getYourReadings: "Legung starten",
+    topBlock: {
+      changeQuestion: "Frage ändern",
+      categoryPrefix: "Thema:",
+      askTitle: "Stell eine Frage",
+      askDescription: "Konzentriere dich auf eine Situation. Namen und andere persönliche Angaben kannst du weglassen.",
+      placeholder: "Schreib deine Frage…",
+      continue: "Weiter",
+      chooseTitle: "Wähle {count} {cards}",
+      loadingMessages: [
+        {
+          title: "Die Zeichen lesen",
+          description: "Die Karten ordnen sich"
+        },
+        {
+          title: "Ein Flüstern des Schicksals",
+          description: "Deine Botschaft nimmt Form an"
+        },
+        {
+          title: "Hinter das Offensichtliche blicken",
+          description: "Das Verborgene nimmt Gestalt an"
+        }
+      ],
+      cardWordOne: "Karte",
+      cardWordFew: "Karten",
+      cardWordMany: "Karten",
+      chooseDescription: "Diese Frage möchte ich den Karten stellen.",
+      findTitle: "Finde Antworten",
+      revealTitle: "Deine Antwort steht in den Sternen",
+      readingAnswer: "Antwort",
+      closeCard: "Kartendetails schließen",
+      tapToReveal: "Tippe auf die Karte, um sie aufzudecken",
+      answerQuestion: "Antwort ansehen",
+      truthTitle: "Die Wahrheit",
+      truthDescription: "Diese Frage möchte ich den Karten stellen.",
+      startOver: "Neu starten",
+      moreInfo: "Mehr erfahren",
+      cardDescription: "Der Ritter der Stäbe steht für Energie, Leidenschaft und Abenteuerlust. Er zeigt den Drang, ein Ziel zu verfolgen, und lädt dich ein, mutig zu handeln.",
+      analyst: "Analyst",
+      guides: {
+        analyst: "Analyst",
+        witch: "Hexe",
+        psychologist: "Psychologe",
+        friend: "Freund"
+      },
+      guideDescriptions: {
+        analyst: "Präzise, logische Analyse anhand von Daten",
+        witch: "Archetypen des Unterbewusstseins und bedeutsame Zufälle",
+        psychologist: "Denk- und Verhaltensmuster",
+        friend: "Ein ehrlicher, warmherziger und einfühlsamer Blick"
+      }
+    }
+  },
+  footer: {
+    logo: "Kaelis AI",
+    links: {
+      childrensPrivacyPolicy: "Datenschutz für Kinder",
+      refundSubscriptionPolicy: "Erstattungen und Abos",
+      privacyPolicy: "Datenschutzerklärung"
+    }
+  },
+  cookieConsent: {
+    title: "Cookies und Analyse",
+    description: "Mit deiner Einwilligung verwenden wir Analyse-Cookies, um die Nutzung unserer Website zu verstehen. Ohne Einwilligung können weiterhin in begrenztem Umfang Analysesignale ohne Cookies gesendet werden.",
+    policy: "Datenschutzerklärung",
+    accept: "Analyse zulassen",
+    reject: "Ablehnen"
+  },
+  termsOfUse: {
+    eyebrow: "Rechtliche Hinweise"
+  },
+  articles: {
+    latest: "Neueste Artikel",
+    recommended: "Weiterlesen",
+    read: "Artikel lesen",
+    all: "Alle Artikel",
+    title: "Artikel",
+    description: "Entdecke mystische Praktiken und vertiefe dein Wissen mit unseren Fachartikeln.",
+    searchPlaceholder: "Artikel suchen…",
+    clearSearch: "Suche leeren",
+    empty: "Keine Artikel gefunden",
+    allCategories: "Alle Kategorien",
+    found: "Ergebnisse",
+    published: "Veröffentlicht"
+  }
+} satisfies Dictionary;
+
+export default de;

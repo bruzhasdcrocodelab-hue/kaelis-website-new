@@ -61,16 +61,26 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 230px);
+  grid-auto-rows: 1fr;
   column-gap: 60px;
   row-gap: 0px;
   padding-bottom: 48px;
   margin-top: -4.444vw;
 }
 
-/* Odd columns sit raised; the middle column drops so the stars interleave
-   between rows, matching the mock's staggered brick layout. */
-.cellLowered {
-  margin-top: 64px;
+.cell {
+  display: flex;
+}
+
+@media (width > 900px) {
+  /* Reserve the same space in every cell while staggering the middle column. */
+  .cell:not(.cellLowered) {
+    margin-bottom: 64px;
+  }
+
+  .cellLowered {
+    margin-top: 64px;
+  }
 }
 
 .cellLastColumn {
@@ -98,9 +108,7 @@
     margin-top: 0;
   }
 
-  .cellLowered,
   .cellLastColumn {
-    margin-top: 0;
     grid-column-start: auto;
   }
 
@@ -133,17 +141,18 @@
     row-gap: 32px;
     padding-bottom: 0;
     margin-top: 0;
-    /* width: 100%; */
   }
 
-  .cell {
-    display: flex;
-  }
-
-  .cellLowered,
   .cellLastColumn {
-    margin-top: 0;
     grid-column-start: auto;
   }
 
+}
+
+@media (max-width: 319px) {
+  .titleThreeLines {
+    margin-inline: 0;
+    padding-inline: 0;
+    font-size: clamp(var(--text-2xl), 12.5vw, var(--text-4xl));
+  }
 }

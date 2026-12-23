@@ -86,6 +86,17 @@
   font-family: var(--font-cormorant-garamond);
 }
 
+:global(html:is([lang|="pl"], [lang|="de"], [lang|="fr"])) .cardTitleYesNo {
+  width: 88cqw;
+  line-height: 0.9;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+:global(html[lang|="pl"]) .cardTitle {
+  font-size: 10.65cqh;
+}
+
 .cardTitleBack {
   top: 7.195%;
   left: 50%;

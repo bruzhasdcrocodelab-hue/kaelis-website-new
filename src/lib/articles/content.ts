@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { articleSlugBase, isUrlLocale, toLocale, toUrlLocale } from "@/lib/routing";
 import type { Locale } from "@/lang";
 import { sanityClient } from "./client";
 import { selectArticles } from "./recommendations";
@@ -105,12 +107,12 @@ function mapPreview(article: RawPreview, categories: RawCategory[]): ArticlePrev
 async function fetchCategories(locale: Locale) {
   return sanityClient.fetch<RawCategory[]>(
     `*[_type == "blogCategory" && language == $locale] | order(title asc){ _id, title }`,
-    { locale: locale === "uk" ? "ua" : locale },
+    { locale: toUrlLocale(locale) },
   );
 }
 
 async function fetchArticles(locale: Locale) {
-  const sanityLocale = locale === "uk" ? "ua" : locale;
+  const sanityLocale = toUrlLocale(locale);
   const [articles, categories] = await Promise.all([
     sanityClient.fetch<RawArticle[]>(`*[_type == "articlesItem" && language == $locale] | order(date desc){ ${articleProjection} }`, { locale: sanityLocale }),
     fetchCategories(locale),
@@ -124,7 +126,7 @@ async function fetchArticles(locale: Locale) {
 export const getArticles = fetchArticles;
 
 export async function getRecommendedArticles(locale: Locale, pageId?: string) {
-  const language = locale === "uk" ? "ua" : locale;
+  const language = toUrlLocale(locale);
   // Share one cached pool per language across all pages. Selection stays server-side.
   const { articles, categories } = await sanityClient.fetch<{
     articles: Array<RawPreview & { tarotPageIds?: string[] | null }>;
@@ -150,10 +152,10 @@ export async function getRecommendedArticles(locale: Locale, pageId?: string) {
 }
 
 async function fetchArticle(locale: Locale, slug: string): Promise<ArticleDocument | null> {
-  const sanityLocale = locale === "uk" ? "ua" : locale;
+  const sanityLocale = toUrlLocale(locale);
   const [article, categories] = await Promise.all([
     sanityClient.fetch<RawArticle | null>(
-      `*[_type == "articlesItem" && language == $locale && slug.current == $slug][0]{
+      `*[_type == "articlesItem" && language == $locale && slug.current in [$slug, $legacySlug] && defined(date) && defined(title)][0]{
         ${articleProjection},
         content[]{
           ...,
@@ -173,7 +175,7 @@ async function fetchArticle(locale: Locale, slug: string): Promise<ArticleDocume
           "image": image ${imageProjection}
         }
       }`,
-      { locale: sanityLocale, slug: `/${slug}` },
+      { locale: sanityLocale, slug, legacySlug: `/${slug}` },
     ),
     fetchCategories(locale),
   ]);
@@ -199,14 +201,19 @@ async function fetchArticle(locale: Locale, slug: string): Promise<ArticleDocume
 export const getArticle = fetchArticle;
 
 async function fetchArticleSlugs(): Promise<ArticleSlug[]> {
-  const rows = await sanityClient.fetch<Array<{ language: "en" | "ru" | "ua"; slug?: string; _updatedAt: string }>>(
-    `*[_type == "articlesItem" && defined(slug.current)]{ language, "slug": slug.current, _updatedAt }`,
+  const rows = await sanityClient.fetch<Array<{ language: string; slug?: string; _updatedAt: string }>>(
+    `*[_type == "articlesItem" && defined(slug.current) && defined(date) && defined(title)]{ language, "slug": slug.current, _updatedAt }`,
   );
-  return rows.flatMap(row => row.slug ? [{
-    locale: row.language === "ua" ? "uk" : row.language,
-    slug: row.slug.replace(/^\//, ""),
-    updatedAt: row._updatedAt,
-  }] : []);
+  return rows.flatMap(row => {
+    const slug = row.slug?.replace(/^\//, "");
+    if (!slug || !isUrlLocale(row.language) || !/^[a-z0-9][a-z0-9-]*$/.test(slug) || !slug.endsWith(`-${row.language}`)) return [];
+    return [{ locale: toLocale(row.language), slug, updatedAt: row._updatedAt }];
+  });
 }
 
-export const getArticleSlugs = fetchArticleSlugs;
+export const getArticleSlugs = cache(fetchArticleSlugs);
+
+export async function getArticleTranslations(slug: string) {
+  const base = articleSlugBase(slug);
+  return (await getArticleSlugs()).filter(article => articleSlugBase(article.slug) === base);
+}

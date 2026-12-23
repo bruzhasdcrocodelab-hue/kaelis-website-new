@@ -127,14 +127,19 @@
     height: auto;
     max-height: 1390px;
     max-width: 86px;
+    aspect-ratio: 78 / 1234;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
   }
 
   .patternMobile.patternLeft {
     left: 1.5%;
+    background-image: url("/images/backgrounds/mobile/patterns-left-gradient.svg");
   }
 
   .patternMobile.patternRight {
     left: auto;
     right: 1.5%;
+    background-image: url("/images/backgrounds/mobile/patterns-right-gradient.svg");
   }
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { DesktopGradientPatterns } from "@/components/main-page/HomePatterns/HomePatterns";
 import type { Dictionary, Locale } from "@/lang";
@@ -20,6 +19,7 @@ export interface CategoriesListViewProps {
   dictionary: Dictionary;
   locale: Locale;
   children?: ReactNode;
+  publishedSlugs: string[];
   categoryCards: Record<string, Pick<TarotPageContent["hero"], "shortDescription">>;
 }
 
@@ -28,6 +28,7 @@ export default function CategoriesListView({
   locale,
   children,
   categoryCards,
+  publishedSlugs,
 }: CategoriesListViewProps) {
   const { state, retry } = useCategories();
   return (
@@ -38,22 +39,18 @@ export default function CategoriesListView({
         left={`${styles.patternLeft} ${styles.patternDesktop}`}
         right={`${styles.patternRight} ${styles.patternDesktop}`}
       />
-      <Image
-        src="/images/backgrounds/mobile/patterns-left-gradient.svg"
-        alt=""
-        width={78}
-        height={1234}
-        className={`${styles.patternLeft} ${styles.patternMobile}`}
-        priority
-      />
-      <Image
-        src="/images/backgrounds/mobile/patterns-right-gradient.svg"
-        alt=""
-        width={78}
-        height={1234}
-        className={`${styles.patternRight} ${styles.patternMobile}`}
-        priority
-      />
+      {["left", "right"].map(side => (
+        <link
+          key={side}
+          rel="preload"
+          as="image"
+          href={`/images/backgrounds/mobile/patterns-${side}-gradient.svg`}
+          media="(max-width: 768px)"
+          fetchPriority="high"
+        />
+      ))}
+      <div className={`${styles.patternLeft} ${styles.patternMobile}`} aria-hidden />
+      <div className={`${styles.patternRight} ${styles.patternMobile}`} aria-hidden />
       <StarField />
       <div className={styles.content}>
         <Header dictionary={dictionary.header} locale={locale} />
@@ -66,6 +63,7 @@ export default function CategoriesListView({
           locale={locale}
           categories={state.data}
           categoryCards={categoryCards}
+          publishedSlugs={publishedSlugs}
         />}
         {state.status !== "success" && <div className={styles.pending}><CatalogStatus locale={locale} status={state.status} retry={retry} /></div>}
         {state.status === "success" && state.data.length === 0 && <CatalogStatus locale={locale} status="empty" />}

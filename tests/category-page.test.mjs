@@ -1,4 +1,4 @@
-import { routing, seoContent } from "./routing-fixture.mjs";
+import { routing } from "./routing-fixture.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -23,7 +23,8 @@ async function loadComponent(path, dependencies) {
 
 const marker = name => function Marker() { return createElement("div", { "data-component": name }); };
 const hero = (await loadComponent("../src/components/categories-page/CategoryHeroSection/CategoryHeroSection.tsx", {
-  "@/lib/seo": { getSeo: (locale, path) => seoContent[locale][path] },
+  "@/components/reading/ReadingLink": ({ children }) => createElement("a", null, children),
+  "@/lang": { dictionaries: { en: { categoryCopy: { heroDescription: "" } }, ru: { categoryCopy: { heroDescription: "" } } } },
   "next/navigation": { useRouter: () => ({ replace() {} }) },
   "@/components/global/MainButton": ({ children }) => createElement("button", null, children),
   "@/components/categories-page/SubcategoryRing": marker("ring"),
@@ -35,7 +36,7 @@ const success = data => ({ status: "success", data });
 const spread = (id, slug, count = 4) => ({ id, slug, name: slug, site_description: "", description: "", matrix: Object.fromEntries(Array.from({ length: count }, (_, i) => [i, [i, 0]])) });
 const triplet = spread("62", "triplet");
 const familySpreads = [spread("11", "my-family", 14), spread("12", "children", 10)];
-const dictionary = { header: {}, footer: {}, categoryPage: { topBlock: {}, categoryLabel: "Category", getYourReadings: "Read" } };
+const dictionary = { categoryCopy: { explore: "Explore {name} Tarot Spreads" }, header: {}, footer: {}, categoryPage: { topBlock: {}, categoryLabel: "Category", getYourReadings: "Read" } };
 const content = {
   hero: { h1: "Other", shortDescription: "", description: "" },
   learning: { content: [] },

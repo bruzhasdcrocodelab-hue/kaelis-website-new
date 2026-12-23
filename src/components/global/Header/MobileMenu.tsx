@@ -123,6 +123,7 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
             role="menu"
             style={{
               top: menuTop,
+              maxHeight: `calc(100dvh - ${menuTop}px - 16px)`,
               backdropFilter: "blur(var(--blur-panel))",
               WebkitBackdropFilter: "blur(var(--blur-panel))",
             }}
@@ -201,6 +202,15 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
               onClick={closeMenu}
             >
               {dictionary.nav.faq}
+            </Link>
+            <div className={styles.divider} />
+            <Link
+              href="/tarot/answer"
+              role="menuitem"
+              className={`font-instrument-sm-emphasized ${styles.item} ${styles.tarotReading}`}
+              onClick={closeMenu}
+            >
+              {dictionary.tarotReading}
             </Link>
           </div>,
           document.body

@@ -7,6 +7,8 @@ import {
 import { faqTextToPlainText } from "./faq/content";
 import "server-only";
 import { sanityClient } from "@/lib/articles/client";
+import { cache } from "react";
+import { isUrlLocale, toLocale, toUrlLocale, type UrlLocale } from "@/lib/routing";
 import type { Locale } from "@/lang";
 import { getCard } from "@/lib/tarotCardPage";
 import {
@@ -73,7 +75,7 @@ export type TarotCardEditorialContent = {
 };
 
 export type TarotCardPageRecord = {
-  language: "en" | "ru" | "ua";
+  language: UrlLocale;
   cardSlug: string;
   content: TarotCardEditorialContent;
   seo?: {
@@ -92,10 +94,6 @@ export type TarotDeckInfo = {
   categories: Record<TarotCardSection, string>;
 };
 
-function sanityLocale(locale: Locale) {
-  return locale === "uk" ? "ua" : locale;
-}
-
 export async function getTarotCardPage(locale: Locale, cardSlug: string) {
   // Published legacy documents only have the hero and two orientations in common.
   return sanityClient.fetch<TarotCardPageRecord | null>(
@@ -108,7 +106,7 @@ export async function getTarotCardPage(locale: Locale, cardSlug: string) {
       },
       seo {title,description,keywords,ogType,twitterCard,noIndex,"image":image{"alt":altText,"url":image.asset->url}}
     }`,
-    { locale: sanityLocale(locale), cardSlug },
+    { locale: toUrlLocale(locale), cardSlug },
   );
 }
 
@@ -117,7 +115,7 @@ export async function getTarotDeckInfo(
 ): Promise<TarotDeckInfo | null> {
   return sanityClient.fetch<TarotDeckInfo | null>(
     `*[_type == "tarotDeckInfo" && language == $locale][0]{deckName, categories}`,
-    { locale: sanityLocale(locale) },
+    { locale: toUrlLocale(locale) },
   );
 }
 
@@ -131,10 +129,11 @@ export async function getTarotGuideCards(
       image?: string;
       alt?: string;
       name?: string;
+      hasPage: boolean;
     }>
   >(
-    `*[_type == "tarotCardPage" && language == $locale]{cardSlug,"name":hero.h1,"alt":hero.image.altText,meaning{searchKeywords,upright{keywords},reversed{keywords}}, "image": hero.image.asset->url}`,
-    { locale: sanityLocale(locale) },
+    `*[_type == "tarotCardPage" && language == $locale]{cardSlug,"hasPage":defined(hero.h1) && defined(meaning.upright) && defined(meaning.reversed),"name":hero.h1,"alt":hero.image.altText,meaning{searchKeywords,upright{keywords},reversed{keywords}}, "image": hero.image.asset->url}`,
+    { locale: toUrlLocale(locale) },
   );
   const pageBySlug = new Map(pages.map((page) => [page.cardSlug, page]));
 
@@ -151,6 +150,7 @@ export async function getTarotGuideCards(
         [locale]: page?.name || localizedCard.name[locale],
       },
       alt: page?.alt,
+      hasPage: page?.hasPage ?? false,
       image: page?.image || localizedCard.image,
       keywords: searchKeywords.length ? searchKeywords : localizedCard.keywords,
       meanings: {
@@ -176,14 +176,20 @@ export async function getTarotGuideCards(
   });
 }
 
-export async function getTarotCardSeoIndex(): Promise<
+export const getTarotCardSeoIndex = cache(async (): Promise<
   Array<{
-    language: "en" | "ru" | "ua";
+    language: UrlLocale;
     cardSlug: string;
     noIndex?: boolean;
   }>
-> {
+> => {
   return sanityClient.fetch(
-    `*[_type == "tarotCardPage"]{language, cardSlug, "noIndex": seo.noIndex}`,
+    `*[_type == "tarotCardPage" && defined(hero.h1) && defined(meaning.upright) && defined(meaning.reversed)]{language, cardSlug, "noIndex": seo.noIndex}`,
+  );
+});
+
+export function getIndexableCardLocales(pages: Awaited<ReturnType<typeof getTarotCardSeoIndex>>, slug: string) {
+  return pages.flatMap(page =>
+    page.cardSlug === slug && !page.noIndex && isUrlLocale(page.language) ? [toLocale(page.language)] : [],
   );
 }

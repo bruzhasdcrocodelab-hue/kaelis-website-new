@@ -10,12 +10,14 @@ import { dictionaries, type Locale } from "@/lang";
 import { cardPageCopy, getCard } from "@/lib/tarotCardPage";
 import {
   getTarotCardPage,
+  getTarotCardSeoIndex,
+  getIndexableCardLocales,
   getTarotDeckInfo,
   getTarotGuideCards,
 } from "@/lib/tarotCardPages";
 import { tarotGuideCards } from "@/lib/tarotCards";
-import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
-import { ogImagePath, siteOrigin } from "@/lib/seo";
+import { isUrlLocale, languageAlternates, localizedHref, toLocale } from "@/lib/routing";
+import { ogImagePath, openGraphLocale, siteOrigin } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -53,11 +55,29 @@ const seoCopy = {
     description: (name: string) =>
       `Що означає карта Таро «${name}» у прямому та перевернутому положенні, у коханні й роботі. Приклади читання в розкладах і поєднання з іншими картами.`,
   },
+  es: {
+    title: (name: string) => `${name}: significado en el tarot – Kaelis`,
+    description: (name: string) => `Qué significa ${name} al derecho y al revés. Explora su papel en una tirada y su sentido en el amor y el trabajo.`,
+  },
+  pl: {
+    title: (name: string) => `${name}: znaczenie karty tarota – Kaelis`,
+    description: (name: string) => `Poznaj znaczenie karty ${name} w pozycji prostej i odwróconej, w miłości, pracy oraz w rozkładach.`,
+  },
+  de: {
+    title: (name: string) => `${name}: Bedeutung im Tarot – Kaelis`,
+    description: (name: string) => `Was bedeutet ${name} aufrecht und umgekehrt? Erfahre, wie du die Karte in Legungen zu Liebe und Beruf deutest.`,
+  },
+  fr: {
+    title: (name: string) => `${name} : signification au tarot – Kaelis`,
+    description: (name: string) => `Découvrez le sens de la carte ${name} à l’endroit et à l’envers, en amour, au travail et dans un tirage.`,
+  },
 } as const;
 
-export function generateStaticParams() {
-  return ["en", "ru", "ua"].flatMap((locale) =>
-    tarotGuideCards.map((card) => ({ locale, slug: card.slug })),
+export async function generateStaticParams() {
+  const pages = await getTarotCardSeoIndex();
+  return tarotGuideCards.flatMap(card =>
+    pages.filter(page => page.cardSlug === card.slug && isUrlLocale(page.language))
+      .map(page => ({ locale: page.language, slug: card.slug })),
   );
 }
 
@@ -88,11 +108,12 @@ const resolveCard = cache(async (language: Locale, slug: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  if (!isUrlLocale(locale)) return {};
+  if (!isUrlLocale(locale)) notFound();
   const language = toLocale(locale);
   const data = await resolveCard(language, slug);
-  if (!data) return {};
+  if (!data) notFound();
   const { name, path, title, description, canonical, seo, hero } = data;
+  const available = getIndexableCardLocales(await getTarotCardSeoIndex(), slug);
   const image = openGraphImageUrl(
     seo?.image?.url || hero?.image?.url || ogImagePath,
   );
@@ -108,20 +129,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: seo?.noIndex ? { index: false, follow: false } : undefined,
     alternates: {
       canonical,
-      languages: {
-        en: localizedHref("en", path),
-        ru: localizedHref("ru", path),
-        uk: localizedHref("uk", path),
-        "x-default": localizedHref("en", path),
-      },
+      languages: languageAlternates(target => available.includes(target) ? path : undefined),
     },
     openGraph: {
       type: seo?.ogType ?? "article",
       title,
       description,
       url: canonical,
-      locale:
-        language === "uk" ? "uk_UA" : language === "ru" ? "ru_RU" : "en_US",
+      locale: openGraphLocale(language),
       images: [
         {
           url: image,
@@ -152,6 +167,8 @@ export default async function TarotCardPage({ params }: Props) {
   if (!data) notFound();
   const { card, hero, name, title, description, canonical, path } = data;
   const index = cards.findIndex((entry) => entry.slug === slug);
+  const previous = cards.slice(0, index).findLast(entry => entry.hasPage);
+  const next = cards.slice(index + 1).find(entry => entry.hasPage);
   const image = hero?.image?.url || cards[index]?.image || card.image;
   const dictionary = dictionaries[language];
   const breadcrumbs = [
@@ -222,8 +239,8 @@ export default async function TarotCardPage({ params }: Props) {
           name: { ...card.name, [language]: name },
         }}
         breadcrumbs={breadcrumbs}
-        previous={cards[index - 1]}
-        next={cards[index + 1]}
+        previous={previous}
+        next={next}
         cards={cards}
         content={content}
         deckInfo={deckInfo ?? undefined}

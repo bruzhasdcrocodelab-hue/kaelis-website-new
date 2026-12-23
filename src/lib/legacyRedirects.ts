@@ -59,11 +59,12 @@ function articleRedirect(pathname: string): Redirect | undefined {
     }
   }
   if (!parsed.hasArticles) return undefined;
+  if (parsed.pathLocale && isUrlLocale(parsed.pathLocale) && parsed.suffix === parsed.pathLocale) return undefined;
   return { destination: `/${articleLocale(parsed.pathLocale, parsed.suffix)}/articles`, status: 301 };
 }
 
 function policyRedirect(pathname: string): Redirect | undefined {
-  const rootMatch = pathname.match(/^\/policy\/(.+)-(en|ru|ua|uk)$/);
+  const rootMatch = pathname.match(/^\/policy\/(.+)-([a-z]{2})$/);
   if (rootMatch) {
     const locale = canonicalLocale(rootMatch[2]);
     const key = policyKeys.find(candidate => candidate === rootMatch[1]);
@@ -71,8 +72,8 @@ function policyRedirect(pathname: string): Redirect | undefined {
       return { destination: `/${locale}/policy/${key}-${locale}`, status: 308 };
     }
   }
-  const match = pathname.match(/^\/(en|ru|ua)\/(?:policy\/)?(.+)$/);
-  if (!match) return undefined;
+  const match = pathname.match(/^\/([a-z]{2})\/(?:policy\/)?(.+)$/);
+  if (!match || !isUrlLocale(match[1])) return undefined;
   const key = policyKeys.find(candidate => match[2] === candidate ||
     (match[2].startsWith(`${candidate}-`) && /^[a-z]{2}$/.test(match[2].slice(candidate.length + 1))));
   if (!key) return undefined;

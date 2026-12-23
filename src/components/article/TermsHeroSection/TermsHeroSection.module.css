@@ -22,7 +22,7 @@
 }
 
 .eyebrow {
-  margin-bottom: -1.389vw;
+  margin-bottom: -8px;
   color: var(--color-white);
   white-space: nowrap;
   line-height: normal;
@@ -71,9 +71,9 @@
     gap: 20px;
   }
 
-  .eyebrow {
+  /* .eyebrow {
     margin-bottom: -20px;
-  }
+  } */
 
 }
 

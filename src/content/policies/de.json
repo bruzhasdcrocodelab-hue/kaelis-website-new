@@ -1,0 +1,3028 @@
+[
+  {
+    "_id": "children-s-privacy-policy-de",
+    "_rev": "3yAWN9uYeyS9jUpYnU9MEp",
+    "title": "Datenschutzerklärung für Kinder",
+    "published": "Zuletzt aktualisiert: 8. September 2025",
+    "language": "de",
+    "slug": {
+      "current": "children-s-privacy-policy-de"
+    },
+    "content": [
+      {
+        "_key": "f491d09fa9fb-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kaelis AI: Tarot & Astrology achtet die Privatsphäre junger Menschen. Der Schutz personenbezogener Daten von Kindern ist uns besonders wichtig.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f4f808a93777-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Altersbeschränkung",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "988cced8fc26-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst ist ausschließlich für Erwachsene ab 18 Jahren bestimmt.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0557f41d8bde-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir erheben, nutzen oder teilen wissentlich keine personenbezogenen Daten von Personen unter 18 Jahren.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "460f03f87b75-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Daten von Kindern",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ce60b49cd4ea-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir fragen keine personenbezogenen Daten von Kindern ab und erheben oder verarbeiten sie nicht.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7705c912b8ce-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Versucht eine Person unter 18 Jahren, ein Konto anzulegen, ergreifen wir Maßnahmen, um es zu sperren oder zu löschen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ecb5135ac4b1-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Eltern und Erziehungsberechtigte",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d93d6a0f1ae1-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wenn Sie als Elternteil oder erziehungsberechtigte Person vermuten, dass Ihr Kind uns personenbezogene Daten mitgeteilt hat, schreiben Sie uns bitte umgehend an info.kaelis@gmail.com.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c08231738160-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nach der Überprüfung löschen wir diese Daten unverzüglich.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1de573b7ed32-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Einhaltung des COPPA",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "26a67d2b6367-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir halten den Children’s Online Privacy Protection Act (COPPA) sowie internationale Vorschriften zum Schutz der Privatsphäre von Kindern ein.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "53b5c99001fc-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst richtet sich nicht an Personen unter 18 Jahren und ist ausdrücklich Erwachsenen vorbehalten.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "54d2c809b349-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Änderungen dieser Richtlinie",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir können diese Richtlinie aufgrund gesetzlicher Anforderungen aktualisieren. Änderungen veröffentlichen wir auf unserer Website.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0213c6707747-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kontakt",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nBei Fragen zu unseren Datenschutzpraktiken für Kinder wenden Sie sich bitte an uns:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "terms-of-use-de",
+    "_rev": "3yAWN9uYeyS9jUpYnU7Gkx",
+    "title": "Nutzungsbedingungen",
+    "published": "Zuletzt aktualisiert: 8. September 2025",
+    "language": "de",
+    "slug": {
+      "current": "terms-of-use-de"
+    },
+    "content": [
+      {
+        "_key": "2a359a5ceadd-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Willkommen bei Kaelis AI: Tarot & Astrology („Dienst“). Diese Nutzungsbedingungen („Bedingungen“) sind eine rechtsverbindliche Vereinbarung zwischen Ihnen („Nutzer“) und Kaelis AI („Unternehmen“, „wir“, „uns“). Durch den Zugriff auf den Dienst oder dessen Nutzung akzeptieren Sie die Bedingungen. Sind Sie damit nicht einverstanden, nutzen Sie den Dienst bitte nicht.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e5769769db7e-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Mindestalter",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bb958256d0ff-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst ist für Personen ab 18 Jahren bestimmt.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9c5b665b72a0-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Mit der Nutzung des Dienstes bestätigen Sie, mindestens 18 Jahre alt zu sein.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "3f873113d714-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nutzungslizenz",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir erteilen Ihnen eine beschränkte, nicht ausschließliche, nicht übertragbare und widerrufliche Lizenz zur persönlichen, nicht kommerziellen Nutzung des Dienstes nach diesen Bedingungen.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9bc7a0f3812c-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Einschränkungen",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nSie verpflichten sich, Folgendes zu unterlassen:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0c649fe7e27e-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Den Dienst kopieren, verändern oder abgeleitete Werke daraus erstellen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "44b6efcd93d7-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Reverse Engineering betreiben, den Dienst dekompilieren oder versuchen, den Quellcode zu extrahieren.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "72da7f4e375c-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Den Dienst für rechtswidrige oder schädliche Zwecke verwenden.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6bee4f4f1850-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Den Betrieb, die Server oder die Sicherheit des Dienstes beeinträchtigen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f8f76c153ccc-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements und Zahlungen",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e179cd60e362-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst folgt einem Freemium-Modell mit automatisch verlängerbaren Monats- oder Jahresabonnements.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "feb7bc5b9c77-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor dem Verlängerungstermin gekündigt werden.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "65a0928aa582-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Informationen zur Verwaltung von Abonnements und zur Beantragung von Erstattungen finden Sie in unserer Richtlinie für Erstattungen und Abonnements.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1120bc62be9f-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nutzerinhalte",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "714b4f3fc6ad-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nutzer können Fragen, Tagebucheinträge und Legungen im Dienst speichern.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5befc866eb65-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sie bleiben Inhaber Ihrer Inhalte. Mit der Nutzung des Dienstes erteilen Sie uns eine beschränkte Lizenz zur Speicherung, Verarbeitung und Anzeige dieser Inhalte ausschließlich zur Bereitstellung der Funktionen des Dienstes.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "69a4c3200769-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sie sind dafür verantwortlich, dass Ihre Inhalte dem geltenden Recht und unserer Inhaltsrichtlinie entsprechen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7040951ce38a-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Hinweis zu fachlicher Beratung",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d6140f531fce-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst bietet Inhalte zu Lebensstil, Unterhaltung und Selbstreflexion.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "59cc44f8013e-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sie ersetzt keine medizinische, psychologische, rechtliche oder finanzielle Beratung.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5545c73d479a-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Stützen Sie gesundheitliche, finanzielle oder rechtliche Entscheidungen nicht auf den Dienst.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c7929eebc750-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Haftungsbeschränkung",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nSoweit gesetzlich zulässig:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "babee693c68e-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir haften nicht für mittelbare, zufällige, besondere oder Folgeschäden aus der Nutzung des Dienstes.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "60af1ea244df-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Unsere Gesamthaftung übersteigt nicht den Betrag, den Sie in den letzten zwölf Monaten gegebenenfalls für die Nutzung des Dienstes gezahlt haben.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6b5bc7b30ad8-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Beendigung",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nBei einem Verstoß gegen diese Bedingungen oder geltendes Recht können wir Ihren Zugang jederzeit sperren oder beenden. Mit der Beendigung erlischt Ihre Nutzungslizenz sofort.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "63262d6fe7c7-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Anwendbares Recht und Gerichtsbarkeit",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a3b9b8aff325-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Diese Bedingungen unterliegen polnischem Recht.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "532b495b3f14-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Für Nutzer aus der EU und dem EWR gelten zusätzlich die zwingenden lokalen Verbraucherschutzvorschriften.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "497d7d80e4b1-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nutzer in anderen Rechtsordnungen können nach lokalem Recht zusätzliche Rechte haben.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9a191c12bf2c-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Änderungen der Bedingungen",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir können diese Bedingungen gelegentlich aktualisieren. Über wesentliche Änderungen informieren wir Sie auf unserer Website oder per E-Mail. Wenn Sie den Dienst anschließend weiter nutzen, stimmen Sie den geänderten Bedingungen zu.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2c9a6db73d32-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kontakt",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWenn Sie Fragen zu diesen Bedingungen haben, wenden Sie sich bitte an uns:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "content-policy-de",
+    "_rev": "Iur60F15On6N7EF4TY9mUk",
+    "title": "Inhaltsrichtlinie",
+    "published": "Zuletzt aktualisiert: 8. September 2025",
+    "language": "de",
+    "slug": {
+      "current": "content-policy-de"
+    },
+    "content": [
+      {
+        "_key": "3f72e57bfa46-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kaelis AI: Tarot & Astrology („Dienst“) soll eine sichere und respektvolle Umgebung für Selbstreflexion und Unterhaltung bieten. Mit der Nutzung des Dienstes akzeptieren Sie die folgenden Regeln für nutzergenerierte Inhalte.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0bc710963da8-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nutzerinhalte",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b7c43b283d51-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nutzer können Tarotfragen, Legungen, Tagebucheinträge und andere persönliche Notizen im Dienst speichern.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bd348858d1df-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sie bleiben Inhaber Ihrer Inhalte. Sie erteilen uns jedoch eine beschränkte Lizenz zur Speicherung, Verarbeitung und Anzeige dieser Inhalte ausschließlich zur Bereitstellung der Funktionen des Dienstes.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b87b3d224f98-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Verbotene Inhalte",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nSie dürfen keine Inhalte erstellen, speichern oder teilen, die:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7fcfdf74f3da-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Hassrede, Belästigungen oder beleidigende Sprache enthalten.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b672aefb9f05-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Zu Gewalt, Selbstverletzung oder rechtswidrigen Handlungen anstiften.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9936fedf6aae-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sexuell explizites, pornografisches oder obszönes Material enthalten.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "17b44e1bee91-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Urheberrechte, Markenrechte oder andere Rechte des geistigen Eigentums verletzen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e5e814b0c02d-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Personenbezogene Daten Dritter ohne deren Einwilligung weitergeben.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "aed0c1803735-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Darauf abzielen, andere auszunutzen, zu täuschen oder zu schädigen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a3ba5806f7e9-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Überprüfung und Durchsetzung",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "35bdde7065bf-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir behalten uns das Recht vor, Inhalte zu prüfen und zu entfernen, die gegen diese Richtlinie oder geltendes Recht verstoßen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ff8a792b9ed6-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Bei schwerwiegenden Verstößen können wir Ihr Konto ohne Vorankündigung sperren oder schließen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9bd15810251c-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Inhalte melden",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWenn Sie Inhalte entdecken, die gegen diese Richtlinie verstoßen, können Sie diese unter info.kaelis@gmail.com melden.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "43569430febd-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Beschränkung der Verantwortlichkeit",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "42c9a7a1c8be-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir sind für im Dienst gespeicherte Nutzerinhalte nicht verantwortlich.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "4d5c7890c552-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sie allein sind dafür verantwortlich, dass Ihre Einträge und Fragen dieser Richtlinie und dem in Ihrem Land geltenden Recht entsprechen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fda6c8c61a51-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Änderungen dieser Richtlinie",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir können diese Richtlinie gelegentlich aktualisieren. Über wesentliche Änderungen informieren wir Nutzer auf unserer Website oder per E-Mail.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "04da1eaa97c0-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kontakt",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "end-user-license-agreement-eula-de",
+    "_rev": "3yAWN9uYeyS9jUpYnU0Fst",
+    "title": "Endnutzer-Lizenzvereinbarung (EULA)",
+    "published": "Zuletzt aktualisiert: 8. September 2025",
+    "language": "de",
+    "slug": {
+      "current": "end-user-license-agreement-eula-de"
+    },
+    "content": [
+      {
+        "_key": "ad9711be41ab-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Diese Endnutzer-Lizenzvereinbarung („Vereinbarung“) gilt zwischen Ihnen („Nutzer“) und Kaelis AI („Unternehmen“, „wir“, „uns“) für die Nutzung des Dienstes Kaelis AI: Tarot & Astrology („Dienst“). Durch die Nutzung des Dienstes erklären Sie sich mit der Vereinbarung einverstanden.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a264bb9bd955-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Lizenzerteilung",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "56189628347a-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir erteilen Ihnen eine beschränkte, nicht ausschließliche, nicht übertragbare und widerrufliche Lizenz zur persönlichen, nicht kommerziellen Nutzung des Dienstes gemäß dieser Vereinbarung.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e3bfe1dc60d9-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sie erwerben keine Eigentumsrechte am Dienst.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ead7da81108a-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Einschränkungen",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nFolgendes ist untersagt:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "918941f6cfd8-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Den Dienst oder Teile davon kopieren, vervielfältigen, verändern oder verbreiten.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "53a772f5c530-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Reverse Engineering betreiben, dekompilieren, disassemblieren oder versuchen, den Quellcode zu extrahieren.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "42fcc8ec7d18-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Den Dienst vermieten, verleasen, verkaufen, unterlizenzieren oder übertragen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e62202cf8fab-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Den Dienst für rechtswidrige Zwecke oder unter Verstoß gegen geltendes Recht nutzen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "689ccfe363ab-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Eigentum",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8deb6208cd16-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst einschließlich sämtlicher Rechte des geistigen Eigentums ist und bleibt ausschließliches Eigentum des Unternehmens.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8029fe34d3e9-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Alle Marken, Logos und Dienstleistungsmarken gehören dem Unternehmen oder seinen Lizenzgebern.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "655b420f2cf4-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Updates und Änderungen",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0a6443730260-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir können Updates, Fehlerbehebungen oder neue Funktionen bereitstellen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "62cd7c720e6a-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Diese Vereinbarung gilt für alle Updates, sofern keine gesonderte Lizenz erteilt wird.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8562d16f6f8e-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Hinweis zum Leistungsumfang",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c2b8dae2874e-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst bietet ausschließlich Dienstleistungen zu Lebensstil und Unterhaltung.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2b7532c80d74-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sie bietet keine medizinische, psychologische, rechtliche oder finanzielle Beratung.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6d6418a8ef4a-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sie nutzen den Dienst auf eigenes Risiko.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8fa48d82d151-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Haftungsbeschränkung",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nSoweit gesetzlich zulässig:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bbe822f2edfc-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Das Unternehmen haftet nicht für mittelbare, zufällige oder Folgeschäden.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b73196e39b4d-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Unsere Gesamthaftung ist auf den Betrag begrenzt, den Sie in den letzten zwölf Monaten gegebenenfalls für die Nutzung des Dienstes gezahlt haben.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2c2772763154-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Beendigung",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "cf4a6170437c-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Diese Vereinbarung gilt bis zu ihrer Beendigung.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "209c31320281-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Bei Verstoß gegen diese Vereinbarung können wir Ihren Zugang sperren oder beenden.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fa49c78b0643-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nach Beendigung müssen Sie die Nutzung des Dienstes einstellen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "dc74416a4910-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Anwendbares Recht",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "aedd8580b6ee-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Diese Vereinbarung unterliegt polnischem Recht und wird danach ausgelegt, ohne Berücksichtigung kollisionsrechtlicher Grundsätze.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "944a74fea9bf-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nutzer aus anderen Regionen behalten ihre Rechte nach dem jeweils geltenden lokalen Recht.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f81a159f4086-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kontakt",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWenn Sie Fragen zu dieser Vereinbarung haben, wenden Sie sich bitte an uns:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "refund-and-subscription-policy-de",
+    "_rev": "3yAWN9uYeyS9jUpYnTwlE7",
+    "title": "Richtlinie für Erstattungen und Abonnements",
+    "published": "Zuletzt aktualisiert: 8. September 2025",
+    "language": "de",
+    "slug": {
+      "current": "refund-and-subscription-policy-de"
+    },
+    "content": [
+      {
+        "_key": "81c21d67b3fe-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Diese Richtlinie erläutert Abonnements, Verlängerungen, Kündigungen und Erstattungen für Kaelis AI: Tarot & Astrology („Dienst“).",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "aff0d0077570-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f57973cac7e4-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst folgt einem Freemium-Modell mit kostenlosen Grundfunktionen und optionalen kostenpflichtigen Monats- oder Jahresabonnements.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "12c230a0bb24-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kostenpflichtige Abonnements schalten Premiumfunktionen frei, darunter ausführlichere Tarot-Legungen und astrologische Deutungen, mehrere Interpretationsstile und persönliche Einsichten.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8e7cf5523b9c-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Automatische Verlängerung",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "27f947d4fa45-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements verlängern sich automatisch.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f25ce02f78d9-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Das Abonnement verlängert sich am Ende jedes Abrechnungszeitraums automatisch, wenn Sie es nicht mindestens 24 Stunden vor dem Verlängerungstermin kündigen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b2c0012ec4ea-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kostenlose Probezeiträume",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "58b45d2c99ae-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Einige Tarife können einen kostenlosen Probezeitraum umfassen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "87525e0baade-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wenn Sie vor Ende des Probezeitraums nicht kündigen, wird das gewählte Abonnement automatisch in Rechnung gestellt.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6d44cbe4ea42-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements verwalten",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nSie können Ihr Abonnement jederzeit verwalten oder kündigen.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9a2b0931c9a2-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Erstattungen",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bdb2d04b3adc-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Bei Fragen zu Erstattungen wenden Sie sich bitte über die unten angegebenen Kontaktdaten an uns.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0951a712ad4a-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Fehlgeschlagene Zahlungen",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2b9a82fab433-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Schlägt eine Zahlung fehl, kann das Abonnement bis zur erfolgreichen Verarbeitung der Zahlung ausgesetzt werden.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6bb499ecfbff-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Preisänderungen",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "43c5b00a8e98-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir können Abonnementpreise gelegentlich anpassen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5d2d6ae6b564-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Bei Preisänderungen werden Sie vor dem nächsten Abrechnungszeitraum informiert.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "317d6794a18d-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kontakt",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWenden Sie sich bei Fragen zu dieser Richtlinie bitte an uns:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "_id": "privacy-policy-de",
+    "_rev": "VpX2k84cVdOjTtltVqLUtW",
+    "title": "Datenschutzerklärung",
+    "published": "Zuletzt aktualisiert: 8. September 2025",
+    "language": "de",
+    "slug": {
+      "current": "privacy-policy-de"
+    },
+    "content": [
+      {
+        "_key": "529e2cb39f51-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Diese Datenschutzerklärung erläutert, wie Kaelis AI („Unternehmen“, „wir“, „uns“) Ihre personenbezogenen Daten erhebt, nutzt, speichert und schützt, wenn Sie den Dienst Kaelis AI: Tarot & Astrology („Dienst“) verwenden.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5128986c2473-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir schützen Ihre Privatsphäre gemäß der Datenschutz-Grundverordnung (DSGVO), dem kalifornischen Verbraucherdatenschutzrecht (CCPA/CPRA), dem Children’s Online Privacy Protection Act (COPPA) und weiteren anwendbaren internationalen Vorschriften.",
+            "marks": []
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b8130a80cccb-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Erhobene Daten",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nBei der Nutzung des Dienstes können wir die folgenden Datenkategorien erheben:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c1ec04d0f4d4-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Konto- und Anmeldedaten:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " E-Mail-Adresse, Anmeldung über Apple-ID, Google oder soziale Netzwerke.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "95417298be56-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Profildaten:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Name, Geschlecht, Geburtsdatum, Geburtszeit, Zeitzone bei Geburt und Geburtsort einschließlich Breiten- und Längengrad.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "35665525f99b-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Nutzungsdaten:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Tarotfragen, Legungen, Tagebucheinträge, Sprach- und Stilpräferenzen sowie Verhalten im Dienst.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1f55eba7b059-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Gerätedaten:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Modell, Betriebssystemversion, Token für Push-Mitteilungen und Analysekennungen des Dienstes.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7567848c92e6-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Zahlungsdaten:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Die Verarbeitung erfolgt durch Zahlungsdienstleister. Wir speichern keine Zahlungsdaten.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bf131517c0b8-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Verwendung Ihrer Daten",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir verarbeiten Daten, um:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "4c92843729f7-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Legungen und astrologische Deutungen bereitzustellen und zu personalisieren.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "030eac469376-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Anmeldung, Abonnements und das persönliche Tagebuch zu ermöglichen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1730428d9dbf-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Push-Mitteilungen zu senden, falls diese aktiviert sind.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a037d37f7563-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Den Dienst durch Analysen zu verbessern.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2b89df30aa78-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Gesetzliche und regulatorische Anforderungen zu erfüllen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1d6c7eb66882-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Rechtsgrundlagen der Verarbeitung (DSGVO)",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir verarbeiten personenbezogene Daten auf folgenden Rechtsgrundlagen:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "018d6fade36d-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Einwilligung:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Geburtsdaten, Geschlecht und Push-Mitteilungen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "36698dc38cb2-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vertragserfüllung:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Erbringung von Dienstleistungen und Verwaltung von Abonnements.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b25053b0db16-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Berechtigte Interessen:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Analyse, Verbesserung des Dienstes und Betrugsprävention.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "efa576169f20-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Rechtliche Verpflichtung:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Einhaltung geltenden Rechts.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d067dcd62d2c-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Weitergabe von Daten",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir verkaufen Ihre personenbezogenen Daten nicht. Wir können Daten nur weitergeben an:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e66c2d2239e0-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Dienstleister für Hosting, Analyse und Push-Mitteilungen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a7d5d88e3bdc-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Zahlungsdienstleister.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7dd0d482908f-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Zuständige Behörden, sofern gesetzlich vorgeschrieben.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "84dc2679a5fc-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Speicherdauer",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir speichern Ihre Daten, solange Ihr Konto aktiv ist. Nach einem Löschantrag werden personenbezogene Daten innerhalb von 30 Tagen gelöscht. Anonymisierte Nutzungsdaten können zu Analysezwecken länger gespeichert werden.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a2729edcd73a-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Internationale Datenübermittlung",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nIhre Daten können in der Europäischen Union und in anderen Ländern verarbeitet und gespeichert werden. Bei Übermittlungen außerhalb des EWR verwenden wir Schutzmaßnahmen wie:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9facd1d19445-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Standardvertragsklauseln (SCC).",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "48651a871437-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "EU–US Data Privacy Framework, soweit anwendbar.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "18e25732b0ce-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Ihre Rechte",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nJe nach Ihrem Aufenthaltsort stehen Ihnen folgende Rechte zu:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a836c2e86d21-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "EU/EWR (DSGVO):",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Rechte auf Auskunft, Berichtigung und Löschung („Recht auf Vergessenwerden“), Einschränkung der Verarbeitung, Widerspruch, Datenübertragbarkeit und Beschwerde bei Ihrer Datenschutzaufsichtsbehörde.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "3e65508d2be3-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kalifornien, USA (CCPA/CPRA):",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Rechte auf Auskunft über Erhebung und Nutzung personenbezogener Daten, auf Löschung, auf Widerspruch gegen einen Datenverkauf (wir verkaufen keine Daten) sowie auf Nichtdiskriminierung bei Ausübung dieser Rechte.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e76e1e857fc6-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Vereinigtes Königreich (UK GDPR):",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " dieselben Rechte wie nach der DSGVO gemäß dem UK Data Protection Act 2018.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "4597624d0982-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Andere Regionen (Ukraine, GUS, Kanada, Australien usw.):",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": " Sie können uns kontaktieren, um Auskunft, Berichtigung oder Löschung zu beantragen. Wir prüfen und bearbeiten Anträge nach den jeweils geltenden örtlichen Vorschriften.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "55359637ab54-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Datenschutz für Kinder",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0e331e250589-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Der Dienst richtet sich nicht an Personen unter 18 Jahren.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5ce361a0cb11-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir erheben wissentlich keine Daten von Minderjährigen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "62ca44eba931-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wenn Sie vermuten, dass ein Kind personenbezogene Daten übermittelt hat, kontaktieren Sie uns unter info.kaelis@gmail.com. Wir löschen die Daten unverzüglich.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "df56c40598d9-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sicherheit Ihrer Daten",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir setzen technische und organisatorische Schutzmaßnahmen ein, darunter:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "529ccf7de481-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Datenverschlüsselung (SSL/TLS).",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "a78124dc46d0-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Sicheres Hosting mit Zugriffsbeschränkungen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6491c97d5b0c-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Regelmäßige Sicherheitsprüfungen.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "92c4d5e9a626-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kein System ist vollkommen sicher. Wir können keine absolute Sicherheit garantieren.",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "21c4d1f814ed-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Abonnements und Zahlungen",
+            "marks": [
+              "strong"
+            ]
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "3f88e5e43166-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Wir verarbeiten oder speichern keine Kreditkartendaten.",
+            "marks": []
+          }
+        ],
+        "level": 2,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fcf8ae8e66e4-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Änderungen dieser Richtlinie",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nWir können diese Richtlinie gelegentlich aktualisieren. Über wesentliche Änderungen informieren wir Nutzer auf unserer Website oder per E-Mail.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c58b90dc80eb-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Anwendbares Recht und Gerichtsbarkeit",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nDiese Richtlinie unterliegt polnischem Recht. Für Nutzer aus der EU und dem EWR gelten die Rechte der DSGVO. In anderen Rechtsordnungen können zusätzlich lokale Verbraucher- und Datenschutzvorschriften gelten.",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fe4f5046cfaa-de",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1",
+            "_type": "span",
+            "text": "Kontakt",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_key": "2",
+            "_type": "span",
+            "text": "\nBei Fragen, Anträgen oder Beschwerden zu dieser Richtlinie wenden Sie sich bitte an uns:",
+            "marks": []
+          }
+        ],
+        "level": 1,
+        "listItem": "number",
+        "markDefs": [],
+        "style": "normal"
+      }
+    ]
+  }
+]

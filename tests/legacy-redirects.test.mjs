@@ -1,3 +1,4 @@
+import { routing } from "./routing-fixture.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -19,12 +20,12 @@ const [articleSource, redirectsSource, contentSource, policiesSource] = await Pr
   readFile(new URL("../src/lib/policies/catalog.ts", import.meta.url), "utf8"),
 ]);
 const articles = loadCommonJs(articleSource, {});
-const policies = loadCommonJs(policiesSource, {});
+const policies = loadCommonJs(policiesSource, { "../../lang/locales": routing });
 const redirects = loadCommonJs(redirectsSource, {
   "./seo/content.json": { default: JSON.parse(contentSource) },
   "./legacyArticleRedirects": articles,
   "./policies/catalog": policies,
-  "./routing": { isUrlLocale: value => ["en", "ru", "ua"].includes(value) },
+  "./routing": routing,
 });
 
 test("known legacy articles accept missing, alternate and absent articles language segments", () => {
@@ -64,7 +65,8 @@ test("legacy article aliases normalize locale variants before the generic fallba
     destination: "/en/policy/privacy-policy-en",
     status: 308,
   });
-  assert.deepEqual(redirects.legacyRedirect("/en/articles/dfghjhgfdsasdf-en"), { destination: "/en/articles", status: 301 });
+  assert.equal(redirects.legacyRedirect("/en/articles/dfghjhgfdsasdf-en"), undefined);
+  assert.equal(redirects.legacyRedirect("/fr/articles/new-sanity-article-fr"), undefined);
   assert.equal(redirects.legacyRedirect("/ru/unknown-page"), undefined);
 });
 

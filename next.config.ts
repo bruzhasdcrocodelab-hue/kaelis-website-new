@@ -5,6 +5,7 @@ import { urlLocales } from "./src/lib/routing";
 
 const nextConfig: NextConfig = {
   experimental: {
+    cssChunking: "graph",
     turbopackFileSystemCacheForDev: false,
   },
   images: {
@@ -31,6 +32,30 @@ const nextConfig: NextConfig = {
             value: "Bingbot: ai-grounding:disallow",
           },
         ],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      {
+        source: "/contacts",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: `/:locale(${urlLocales.join("|")})/contacts`,
+        destination: "/:locale",
+        permanent: true,
+      },
+      {
+        source: "/download-from-store",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: `/:locale(${urlLocales.join("|")})/download-from-store`,
+        destination: "/:locale",
+        permanent: true,
       },
     ];
   },

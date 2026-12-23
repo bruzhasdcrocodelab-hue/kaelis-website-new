@@ -3,13 +3,12 @@ import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const REQUEST_TIMEOUT_MS = 30000;
-const LOCALES = ["en", "ru", "uk"];
+const LOCALES = ["en", "ru", "uk", "es", "pl", "de", "fr"];
 const API_HEADERS = {
-  "X-Platform": "web",
-  "X-App-Key": "unknown",
-  "X-App-Id": "unknown",
-  "X-App-Build": "1",
-  "X-App-Version": "1.0.0",
+  "X-Platform": "site",
+  "X-App-Id": "kaelisai.com",
+  "X-App-Build": process.env.NEXT_PUBLIC_APP_BUILD || "0.1.0",
+  "X-App-Version": "2",
 };
 
 function isObject(value) {
@@ -80,13 +79,9 @@ async function publicSession(fetchImpl, origin) {
       ...API_HEADERS,
     },
     body: JSON.stringify({
-      device_model: "unknown",
       os_name: "Web",
-      os_version: "unknown",
       timezone: "UTC",
       locale,
-      idfv_hash: null,
-      app_set_id_hash: null,
     }),
   });
   const token = response.body;

@@ -72,9 +72,85 @@ export const faqPageContent: Record<Locale, FaqPageContent> = {
       { question: "Чи може Таро передбачити майбутнє?", answer: "Таро найкраще використовувати як інструмент для роздумів. Воно допомагає помітити закономірності та розглянути варіанти, але не замінює власне рішення чи допомогу фахівця." },
     ],
   },
+  es: {
+    eyebrow: "Ayuda de Kaelis",
+    intro: "Respuestas a las preguntas más habituales sobre Kaelis y las tiradas de tarot con IA.",
+    heading: "Preguntas frecuentes",
+    items: [
+      {
+        question: "¿Dónde encuentro las tiradas de tarot?",
+        answer: [
+          { text: "Explora todas las " },
+          { text: "tiradas de tarot", href: "/tarot" },
+          { text: " y elige una que encaje con tu pregunta." },
+        ],
+      },
+      { question: "¿Qué es Kaelis?", answer: "Kaelis es un espacio de tarot con IA para reflexionar y explorar las preguntas que de verdad te importan." },
+      { question: "¿Cómo funciona una tirada?", answer: "Elige una tirada, céntrate en tu pregunta y selecciona las cartas. Recibirás una interpretación para reflexionar sobre los símbolos y tu situación." },
+      { question: "¿Necesito crear una cuenta?", answer: "Puedes explorar el sitio e iniciar una tirada sin registrarte. Algunas funciones pueden estar disponibles en la aplicación de Kaelis." },
+      { question: "¿Puede el tarot predecir el futuro?", answer: "El tarot sirve sobre todo para reflexionar. Te puede ayudar a reconocer patrones y contemplar alternativas, pero no sustituye tu criterio ni el consejo profesional." },
+    ],
+  },
+  pl: {
+    eyebrow: "Pomoc Kaelis",
+    intro: "Odpowiedzi na częste pytania o Kaelis i rozkłady tarota z AI.",
+    heading: "Najczęściej zadawane pytania",
+    items: [
+      {
+        question: "Gdzie znajdę rozkłady tarota?",
+        answer: [
+          { text: "Przejrzyj wszystkie " },
+          { text: "rozkłady tarota", href: "/tarot" },
+          { text: " i wybierz taki, który pasuje do Twojego pytania." },
+        ],
+      },
+      { question: "Czym jest Kaelis?", answer: "Kaelis to miejsce na rozkłady tarota z AI, refleksję i przyglądanie się pytaniom, które są dla Ciebie ważne." },
+      { question: "Jak działa rozkład tarota?", answer: "Wybierz rozkład, skup się na pytaniu i odkryj karty. Otrzymasz interpretację, która pomoże Ci zastanowić się nad symbolami i swoją sytuacją." },
+      { question: "Czy muszę zakładać konto?", answer: "Możesz przeglądać witrynę i rozpocząć rozkład bez rejestracji. Niektóre funkcje mogą być dostępne w aplikacji Kaelis." },
+      { question: "Czy tarot przewiduje przyszłość?", answer: "Tarot najlepiej traktować jako narzędzie do refleksji. Pomaga dostrzec wzorce i rozważyć możliwości, lecz nie zastępuje własnego osądu ani porady specjalisty." },
+    ],
+  },
+  de: {
+    eyebrow: "Kaelis-Hilfe",
+    intro: "Antworten auf häufige Fragen zu Kaelis und Tarot-Legungen mit KI.",
+    heading: "Häufig gestellte Fragen",
+    items: [
+      {
+        question: "Wo finde ich Tarot-Legungen?",
+        answer: [
+          { text: "Entdecke alle " },
+          { text: "Tarot-Legungen", href: "/tarot" },
+          { text: " und wähle eine, die zu deiner Frage passt." },
+        ],
+      },
+      { question: "Was ist Kaelis?", answer: "Kaelis bietet Tarot-Legungen mit KI und Raum zur Reflexion über Fragen, die dir wichtig sind." },
+      { question: "Wie funktioniert eine Tarot-Legung?", answer: "Wähle eine Legung, konzentriere dich auf deine Frage und suche die Karten aus. Die Deutung lädt dich ein, über die Symbole und deine Situation nachzudenken." },
+      { question: "Brauche ich ein Konto?", answer: "Du kannst die Website erkunden und ohne Registrierung eine Legung starten. Manche Funktionen können über die Kaelis-App verfügbar sein." },
+      { question: "Kann Tarot die Zukunft vorhersagen?", answer: "Tarot eignet sich am besten zur Reflexion. Es kann dir helfen, Muster zu erkennen und Möglichkeiten abzuwägen, ersetzt aber weder dein eigenes Urteil noch fachlichen Rat." },
+    ],
+  },
+  fr: {
+    eyebrow: "Aide Kaelis",
+    intro: "Les réponses aux questions courantes sur Kaelis et les tirages de tarot avec l’IA.",
+    heading: "Questions fréquentes",
+    items: [
+      {
+        question: "Où trouver les tirages de tarot ?",
+        answer: [
+          { text: "Explorez tous les " },
+          { text: "tirages de tarot", href: "/tarot" },
+          { text: " et choisissez celui qui correspond à votre question." },
+        ],
+      },
+      { question: "Qu’est-ce que Kaelis ?", answer: "Kaelis est un espace de tirages de tarot avec l’IA, conçu pour réfléchir aux questions qui vous tiennent à cœur." },
+      { question: "Comment fonctionne un tirage de tarot ?", answer: "Choisissez un tirage, concentrez-vous sur votre question et sélectionnez les cartes. L’interprétation vous aidera à réfléchir aux symboles et à votre situation." },
+      { question: "Dois-je créer un compte ?", answer: "Vous pouvez parcourir le site et commencer un tirage sans inscription. Certaines fonctionnalités peuvent être accessibles dans l’application Kaelis." },
+      { question: "Le tarot peut-il prédire l’avenir ?", answer: "Le tarot est avant tout un outil de réflexion. Il peut vous aider à repérer des schémas et à envisager différentes possibilités, sans remplacer votre jugement ni un avis professionnel." },
+    ],
+  },
 };
 
-const tarotFaqOverrides: Record<Locale, Record<string, FaqItem[]>> = {
+const tarotFaqOverrides: Partial<Record<Locale, Record<string, FaqItem[]>>> = {
   en: {
     "/tarot/decision/yesno": [
       { question: "What kind of question works for this reading?", answer: "Ask one question you could answer with yes or no. For example, “Should I bring up the change in my schedule this week?”" },
@@ -93,7 +169,7 @@ const tarotFaqOverrides: Record<Locale, Record<string, FaqItem[]>> = {
 };
 
 export function tarotFaq(locale: Locale, topic: string, path?: string): FaqItem[] {
-  const specific = path ? tarotFaqOverrides[locale][path] : undefined;
+  const specific = path ? tarotFaqOverrides[locale]?.[path] : undefined;
   if (specific) return specific;
   if (locale === "ru") return [
     { question: `Что можно узнать из расклада «${topic}»?`, answer: "Этот расклад помогает посмотреть на вопрос с разных сторон и заметить детали, которые могут быть важны для вашего следующего шага." },

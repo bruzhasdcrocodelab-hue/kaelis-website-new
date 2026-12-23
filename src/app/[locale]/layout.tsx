@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
-import localFont from "next/font/local";
-import { isUrlLocale, localizedHref, toLocale } from "@/lib/routing";
+import { isUrlLocale, localizedHref, toLocale, urlLocales } from "@/lib/routing";
 import GuestAuth from "@/components/GuestAuth";
 import SiteProviders from "@/components/SiteProviders";
 import JsonLd from "@/components/seo/JsonLd";
@@ -13,7 +12,7 @@ import "../globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant-garamond",
-  subsets: ["latin", "cyrillic"],
+  preload: false,
   style: ["normal", "italic"],
 });
 
@@ -23,14 +22,8 @@ const manrope = Manrope({
   style: "normal",
 });
 
-const baskervvilleSc = localFont({
-  variable: "--font-baskervville-sc",
-  weight: "400",
-  src: "../fonts/BaskervvilleSC-Regular.ttf",
-});
-
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "ru" }, { locale: "ua" }];
+  return urlLocales.map(locale => ({ locale }));
 }
 
 export default async function LocaleLayout({ children, params }: {
@@ -41,7 +34,7 @@ export default async function LocaleLayout({ children, params }: {
   if (!isUrlLocale(locale)) notFound();
   const language = toLocale(locale);
   const url = new URL(localizedHref(language), siteOrigin).toString();
-  return <html lang={htmlLang[language]} className={`${baskervvilleSc.variable} ${cormorantGaramond.variable} ${manrope.variable} h-full antialiased`}>
+  return <html lang={htmlLang[language]} className={`${cormorantGaramond.variable} ${manrope.variable} h-full antialiased`}>
     <head>
       {/* Keep the legacy Bing AI preference during Microsoft's transition. */}
       <meta name="bingbot" content="noarchive" />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/lang";
-import { localizedHref } from "@/lib/routing";
+import { htmlLang, type Locale } from "@/lang/locales";
+import { languageAlternates, localizedHref } from "@/lib/routing";
 import content from "./content.json";
 
 export interface SeoContent {
@@ -28,13 +28,15 @@ const fallbackDescriptions: Record<Locale, (title: string) => string> = {
   en: (title) => `${title} — free online Tarot reading with Kaelis AI.`,
   ru: (title) => `${title} — бесплатный онлайн-расклад Таро с Kaelis AI.`,
   uk: (title) => `${title} — безкоштовний онлайн-розклад Таро з Kaelis AI.`,
+  es: (title) => `${title} — tirada de tarot gratis en línea con Kaelis AI.`,
+  pl: (title) => `${title} — darmowy rozkład tarota online z Kaelis AI.`,
+  de: (title) => `${title} — kostenlose Online-Tarot-Legung mit Kaelis AI.`,
+  fr: (title) => `${title} — tirage de tarot gratuit en ligne avec Kaelis AI.`,
 };
 
-const openGraphLocales: Record<Locale, string> = {
-  en: "en_US",
-  ru: "ru_RU",
-  uk: "uk_UA",
-};
+export function openGraphLocale(locale: Locale) {
+  return htmlLang[locale].replace("-", "_");
+}
 
 function withinLimit(value: string | undefined, limit: number): value is string {
   return Boolean(value && value.length <= limit && !/\p{Extended_Pictographic}/u.test(value));
@@ -46,7 +48,7 @@ function trimTo(value: string, limit: number): string {
 
 function metadataTitle(entry: SeoContent | undefined): string {
   if (withinLimit(entry?.title, 60)) return entry.title.trim();
-  return trimTo(`${entry?.h1?.trim() || "Kaelis"} | Kaelis`, 60);
+  return entry?.h1?.trim() ? trimTo(`${entry.h1.trim()} | Kaelis`, 60) : "Kaelis";
 }
 
 function metadataDescription(locale: Locale, entry: SeoContent | undefined): string {
@@ -75,7 +77,7 @@ export function pageMetadata(locale: Locale, path: string): Metadata {
   return pageMetadataFromEntry(locale, path, entry);
 }
 
-export function pageMetadataFromEntry(locale: Locale, path: string, entry: SeoContent | undefined): Metadata {
+export function pageMetadataFromEntry(locale: Locale, path: string, entry: SeoContent | undefined, languages = languageAlternates(() => path)): Metadata {
   const canonical = localizedHref(locale, path);
   const title = metadataTitle(entry);
   const description = metadataDescription(locale, entry);
@@ -88,19 +90,14 @@ export function pageMetadataFromEntry(locale: Locale, path: string, entry: SeoCo
     robots: entry?.noIndex ? { index: false, follow: false } : undefined,
     alternates: {
       canonical,
-      languages: {
-        en: localizedHref("en", path),
-        ru: localizedHref("ru", path),
-        uk: localizedHref("uk", path),
-        "x-default": localizedHref("en", path),
-      },
+      languages,
     },
     openGraph: {
       type: entry?.ogType ?? "website",
       title,
       description,
       url: canonical,
-      locale: openGraphLocales[locale],
+      locale: openGraphLocale(locale),
       images: [{ url: image.url, width: image.width ?? 1200, height: image.height ?? 630, alt: image.alt }],
     },
     twitter: {

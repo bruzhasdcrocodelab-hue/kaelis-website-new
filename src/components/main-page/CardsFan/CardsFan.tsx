@@ -2,12 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import localFont from "next/font/local";
 import { motion } from "motion/react";
 import type { Dictionary } from "@/lang";
 import styles from "./CardsFan.module.css";
 import AnimatedCardFront from "./AnimatedCardFront";
 import { getCardFrontAssets } from "./cardFrontAssets";
 import type { HomeCardSlug } from "@/lib/tarot/homeCards";
+
+const baskervvilleSc = localFont({
+  variable: "--font-baskervville-sc",
+  weight: "400",
+  src: "../../../app/fonts/BaskervvilleSC-Regular.ttf",
+  preload: false,
+});
 
 export interface CardsFanProps {
   dictionary: Dictionary["cards"];
@@ -80,10 +88,16 @@ function useMediaQuery(query: string) {
     mql.addEventListener("change", update);
     return () => mql.removeEventListener("change", update);
   }, [query]);
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+  // Both layouts are in the initial HTML. CSS selects the visible fan before hydration.
+  return useSyncExternalStore<boolean | null>(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => null,
+  );
 }
 
 const MOBILE_QUERY = "(max-width: 768px)";
+const CARD_SIZES = "(max-width: 390px) 31.025641vw, (max-width: 768px) calc(104.657143px + 4.190476vw), 165px";
 
 interface CardSpec {
   key: string;
@@ -101,11 +115,19 @@ interface CardSpec {
 type CardTitleSide = "back" | "front";
 
 function CardTitle({ title, cardKey, side }: { title: string; cardKey: string; side: CardTitleSide }) {
-  const multiline = cardKey === "oneCard" || cardKey === "threeCards" || cardKey === "OneCard" || cardKey === "ThreeCards";
+  const key = cardKey.toLowerCase();
+  const multiline = key === "onecard" || key === "threecards";
   const words = multiline ? title.split(" ") : [title];
+  const className = [
+    baskervvilleSc.variable,
+    styles.cardTitle,
+    side === "back" ? styles.cardTitleBack : styles.cardTitleFront,
+    multiline && styles.cardTitleMultiline,
+    key === "yesno" && styles.cardTitleYesNo,
+  ].filter(Boolean).join(" ");
 
   return (
-    <span className={`${styles.cardTitle} ${styles[`cardTitle${side[0].toUpperCase()}${side.slice(1)}`]} ${multiline ? styles.cardTitleMultiline : ""}`} aria-hidden="true">
+    <span className={className} aria-hidden="true">
       {words.map((word, index) => <span key={`${word}-${index}`}>{word}</span>)}
     </span>
   );
@@ -281,18 +303,18 @@ function FlippableCard({
   onSelect,
 }: FlippableCardProps) {
   const frontAssets = getCardFrontAssets(card.slug);
+  const [posterReady, setPosterReady] = useState(false);
   const [showFront, setShowFront] = useState(false);
   const [frontReady, setFrontReady] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const shouldShowFront = isHovered && (!frontAssets || posterReady);
 
   useEffect(() => {
-    clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(
-      () => setShowFront(isHovered),
+    const timeout = setTimeout(
+      () => setShowFront(shouldShowFront),
       (FLIP_DURATION * 1000) / 2,
     );
-    return () => clearTimeout(timeoutRef.current);
-  }, [isHovered]);
+    return () => clearTimeout(timeout);
+  }, [shouldShowFront]);
 
   const cardCenterX = card.left + card.width / 2;
   const cardCenterY = card.top + card.height / 2;
@@ -338,7 +360,7 @@ function FlippableCard({
       >
         <motion.div
           className={styles.cardFace}
-          animate={{ scaleX: isHovered === showFront ? 1 : 0 }}
+          animate={{ scaleX: shouldShowFront === showFront ? 1 : 0 }}
           transition={{ duration: FLIP_DURATION / 2, ease: [0.4, 0, 0.2, 1] }}
           onAnimationStart={() => {
             if (frontAssets) setFrontReady(false);
@@ -350,12 +372,26 @@ function FlippableCard({
           }}
         >
           <div className={styles.cardSideInner}>
-            <Image src={showFront && !frontAssets ? card.srcFront : card.srcBack} alt={card.alt} fill sizes="165px"
-              style={{ visibility: showFront && frontAssets ? "hidden" : "visible" }} />
+            <Image
+              src={showFront && !frontAssets ? card.srcFront : card.srcBack}
+              alt={card.alt}
+              fill
+              sizes={CARD_SIZES}
+              loading="eager"
+              fetchPriority="high"
+            />
             {!showFront && <CardTitle title={card.alt} cardKey={card.key} side="back" />}
             {frontAssets && (
               <>
-                <AnimatedCardFront visible={showFront} active={frontReady && isHovered && !suspended} warm={isHovered} suspended={suspended} assets={frontAssets} />
+                <AnimatedCardFront
+                  visible={showFront}
+                  active={frontReady && isHovered && !suspended}
+                  warm={isHovered}
+                  suspended={suspended}
+                  assets={frontAssets}
+                  posterReady={posterReady}
+                  onPosterReady={() => setPosterReady(true)}
+                />
                 {showFront && <CardTitle title={card.alt} cardKey={card.key} side="front" />}
               </>
             )}
@@ -386,7 +422,7 @@ export default function CardsFan({ dictionary, hoveredIndex, onCardHoverChange, 
       ref={fanRef}
       id="cards"
       className={styles.cardsFan}
-      style={isMobile ? undefined : { height: desktopCardsFanHeight(scale) }}
+      style={isMobile === false ? { height: desktopCardsFanHeight(scale) } : undefined}
     >
       {!isMobile && (
         <div
@@ -414,7 +450,7 @@ export default function CardsFan({ dictionary, hoveredIndex, onCardHoverChange, 
           ))}
         </div>
       )}
-      {isMobile && (
+      {isMobile !== false && (
         <MobileCardsFan
           dictionary={dictionary}
           hoveredIndex={hoveredIndex}
@@ -588,20 +624,19 @@ function MobileFlippableCard({
   onSelect,
 }: MobileFlippableCardProps) {
   const frontAssets = getCardFrontAssets(card.slug);
+  const [posterReady, setPosterReady] = useState(false);
   const [showFront, setShowFront] = useState(false);
   const [frontReady, setFrontReady] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const flippable = Boolean(card.slug && card.srcFront);
+  const shouldShowFront = flippable && isHovered && (!frontAssets || posterReady);
 
   useEffect(() => {
-    if (!flippable) return;
-    clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(
-      () => setShowFront(isHovered),
+    const timeout = setTimeout(
+      () => setShowFront(shouldShowFront),
       (FLIP_DURATION * 1000) / 2,
     );
-    return () => clearTimeout(timeoutRef.current);
-  }, [isHovered, flippable]);
+    return () => clearTimeout(timeout);
+  }, [shouldShowFront]);
 
   const left = card.cx - MOBILE_CARD_W / 2;
   const top = card.cy - MOBILE_CARD_H / 2;
@@ -625,7 +660,7 @@ function MobileFlippableCard({
     >
       <motion.div
         className={styles.cardFace}
-        animate={{ scaleX: !flippable || isHovered === showFront ? 1 : 0 }}
+        animate={{ scaleX: shouldShowFront === showFront ? 1 : 0 }}
         transition={{ duration: FLIP_DURATION / 2, ease: [0.4, 0, 0.2, 1] }}
         onAnimationStart={() => {
           if (frontAssets) setFrontReady(false);
@@ -641,13 +676,20 @@ function MobileFlippableCard({
             src={showFront && !frontAssets && card.srcFront ? card.srcFront : card.srcBack}
             alt={card.alt}
             fill
-            sizes="(max-width: 390px) 31.025641vw, (max-width: 768px) calc(104.657143px + 4.190476vw), 165px"
-            style={{ visibility: showFront && frontAssets ? "hidden" : "visible" }}
+            sizes={CARD_SIZES}
           />
           {!showFront && card.slug && <CardTitle title={card.alt} cardKey={card.key} side="back" />}
           {frontAssets && (
             <>
-              <AnimatedCardFront visible={showFront} active={frontReady && isHovered && !suspended} warm={isHovered} suspended={suspended} assets={frontAssets} />
+              <AnimatedCardFront
+                visible={showFront}
+                active={frontReady && isHovered && !suspended}
+                warm={isHovered}
+                suspended={suspended}
+                assets={frontAssets}
+                posterReady={posterReady}
+                onPosterReady={() => setPosterReady(true)}
+              />
               {showFront && <CardTitle title={card.alt} cardKey={card.key} side="front" />}
             </>
           )}
@@ -694,7 +736,7 @@ function MobileCardsFan({ dictionary, hoveredIndex, onCardHoverChange, selectedS
   const { back, front } = buildMobileRows(dictionary);
   const [isDealt, setIsDealt] = useState(false);
   const isMobile = useMediaQuery(MOBILE_QUERY);
-  const { ref: fanRef, scale } = useFanScale(mobileFanScale, isMobile);
+  const { ref: fanRef, scale } = useFanScale(mobileFanScale, isMobile === true);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => setIsDealt(true), MOBILE_DEAL_DURATION);

@@ -11,18 +11,7 @@ const ru: Dictionary = {
       termsOfUse: "Условия использования",
     },
     allTarotSpreads: "Все расклады Таро",
-    downloadApp: "Скачать приложение",
-    language: "RU",
-    languageNames: {
-      en: "En",
-      ru: "Rus",
-      uk: "Ua",
-    },
-    languageShort: {
-      en: "EN",
-      ru: "RU",
-      uk: "UA",
-    },
+    tarotReading: "Расклад",
   },
   hero: {
     titleLine1: "Ваш проводник",
@@ -73,6 +62,18 @@ const ru: Dictionary = {
     eyebrow: "Исследуйте",
     title: "Категории",
     description: "Выберите тему, например отношения или работу. В разделе можно сразу задать свой вопрос или открыть расклад для конкретной ситуации.",
+  },
+  categoryCopy: {
+    question: "Ваш вопрос:",
+    getReading: "Получить расклад",
+    tryQuestion: "Попробуйте вопрос",
+    aboutCard: "Подробнее о карте",
+    learnHeading: "Как работает расклад Таро «{name}»",
+    explore: "Изучить расклады Таро: {name}",
+    spreadsHeading: "Выберите расклад Таро: {name}",
+    spreadsDescription: "Найдите расклад для вопроса, который хотите исследовать.",
+    heroDescription: "Задайте свой вопрос об отношениях или выберите расклад для вашей ситуации.",
+    breadcrumbs: "Хлебные крошки"
   },
   categoryPage: {
     categoryLabel: "Категория",

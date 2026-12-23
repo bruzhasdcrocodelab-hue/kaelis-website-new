@@ -19,7 +19,7 @@ async function requestJson(url: URL, headers: Record<string, string>, init: Requ
   const response = await fetch(url, {
     ...init,
     headers,
-    cache: "no-store",
+    next: { revalidate: 3600 },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   return { status: response.status, body: await response.json().catch(() => null) };
