@@ -303,18 +303,18 @@ function FlippableCard({
   onSelect,
 }: FlippableCardProps) {
   const frontAssets = getCardFrontAssets(card.slug);
+  const [posterReady, setPosterReady] = useState(false);
   const [showFront, setShowFront] = useState(false);
   const [frontReady, setFrontReady] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const shouldShowFront = isHovered && (!frontAssets || posterReady);
 
   useEffect(() => {
-    clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(
-      () => setShowFront(isHovered),
+    const timeout = setTimeout(
+      () => setShowFront(shouldShowFront),
       (FLIP_DURATION * 1000) / 2,
     );
-    return () => clearTimeout(timeoutRef.current);
-  }, [isHovered]);
+    return () => clearTimeout(timeout);
+  }, [shouldShowFront]);
 
   const cardCenterX = card.left + card.width / 2;
   const cardCenterY = card.top + card.height / 2;
@@ -360,7 +360,7 @@ function FlippableCard({
       >
         <motion.div
           className={styles.cardFace}
-          animate={{ scaleX: isHovered === showFront ? 1 : 0 }}
+          animate={{ scaleX: shouldShowFront === showFront ? 1 : 0 }}
           transition={{ duration: FLIP_DURATION / 2, ease: [0.4, 0, 0.2, 1] }}
           onAnimationStart={() => {
             if (frontAssets) setFrontReady(false);
@@ -383,7 +383,15 @@ function FlippableCard({
             {!showFront && <CardTitle title={card.alt} cardKey={card.key} side="back" />}
             {frontAssets && (
               <>
-                <AnimatedCardFront visible={showFront} active={frontReady && isHovered && !suspended} warm={isHovered} suspended={suspended} assets={frontAssets} />
+                <AnimatedCardFront
+                  visible={showFront}
+                  active={frontReady && isHovered && !suspended}
+                  warm={isHovered}
+                  suspended={suspended}
+                  assets={frontAssets}
+                  posterReady={posterReady}
+                  onPosterReady={() => setPosterReady(true)}
+                />
                 {showFront && <CardTitle title={card.alt} cardKey={card.key} side="front" />}
               </>
             )}
@@ -616,20 +624,19 @@ function MobileFlippableCard({
   onSelect,
 }: MobileFlippableCardProps) {
   const frontAssets = getCardFrontAssets(card.slug);
+  const [posterReady, setPosterReady] = useState(false);
   const [showFront, setShowFront] = useState(false);
   const [frontReady, setFrontReady] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const flippable = Boolean(card.slug && card.srcFront);
+  const shouldShowFront = flippable && isHovered && (!frontAssets || posterReady);
 
   useEffect(() => {
-    if (!flippable) return;
-    clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(
-      () => setShowFront(isHovered),
+    const timeout = setTimeout(
+      () => setShowFront(shouldShowFront),
       (FLIP_DURATION * 1000) / 2,
     );
-    return () => clearTimeout(timeoutRef.current);
-  }, [isHovered, flippable]);
+    return () => clearTimeout(timeout);
+  }, [shouldShowFront]);
 
   const left = card.cx - MOBILE_CARD_W / 2;
   const top = card.cy - MOBILE_CARD_H / 2;
@@ -653,7 +660,7 @@ function MobileFlippableCard({
     >
       <motion.div
         className={styles.cardFace}
-        animate={{ scaleX: !flippable || isHovered === showFront ? 1 : 0 }}
+        animate={{ scaleX: shouldShowFront === showFront ? 1 : 0 }}
         transition={{ duration: FLIP_DURATION / 2, ease: [0.4, 0, 0.2, 1] }}
         onAnimationStart={() => {
           if (frontAssets) setFrontReady(false);
@@ -674,7 +681,15 @@ function MobileFlippableCard({
           {!showFront && card.slug && <CardTitle title={card.alt} cardKey={card.key} side="back" />}
           {frontAssets && (
             <>
-              <AnimatedCardFront visible={showFront} active={frontReady && isHovered && !suspended} warm={isHovered} suspended={suspended} assets={frontAssets} />
+              <AnimatedCardFront
+                visible={showFront}
+                active={frontReady && isHovered && !suspended}
+                warm={isHovered}
+                suspended={suspended}
+                assets={frontAssets}
+                posterReady={posterReady}
+                onPosterReady={() => setPosterReady(true)}
+              />
               {showFront && <CardTitle title={card.alt} cardKey={card.key} side="front" />}
             </>
           )}
