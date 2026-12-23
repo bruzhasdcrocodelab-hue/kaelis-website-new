@@ -21,6 +21,7 @@ export default function AdaptiveHeroTitle({ title, locale, className }: {
     let disposed = false;
     const fit = () => {
       if (disposed) return;
+      element.dataset.fitted = "true";
       element.style.removeProperty("font-size");
       const base = parseFloat(getComputedStyle(element).fontSize);
       const maxHeight = parseFloat(getComputedStyle(element).lineHeight) * (words.length > 1 ? 2 : 1) + 1;
@@ -65,7 +66,17 @@ export default function AdaptiveHeroTitle({ title, locale, className }: {
   }, [locale, title, words.length]);
 
   return (
-    <h1 ref={ref} className={className} lang={htmlLang[locale]} style={{ width: "100%", maxWidth: "100%", paddingInline: ".15em" }}>
+    <h1
+      ref={ref}
+      className={className}
+      lang={htmlLang[locale]}
+      style={{
+        width: "100%",
+        maxWidth: "100%",
+        paddingInline: ".15em",
+        "--title-length": Math.max(1, words.join(" ").length),
+      } as React.CSSProperties}
+    >
       {words.map((word, index) => <span key={index}>{index > 0 && " "}<span className={styles.word}>{word}</span></span>)}
     </h1>
   );

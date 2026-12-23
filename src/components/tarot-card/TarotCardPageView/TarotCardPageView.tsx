@@ -27,6 +27,12 @@ export default function TarotCardPageView(props: CardPageProps) {
   };
   return (
     <div className={styles.page}>
+      <link
+        rel="preload"
+        as="image"
+        href="/images/backgrounds/tarot-card-sky.svg"
+        fetchPriority="high"
+      />
       <a className={styles.skip} href="#main">
         {content.skip}
       </a>

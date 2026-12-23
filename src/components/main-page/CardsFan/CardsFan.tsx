@@ -2,12 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import localFont from "next/font/local";
 import { motion } from "motion/react";
 import type { Dictionary } from "@/lang";
 import styles from "./CardsFan.module.css";
 import AnimatedCardFront from "./AnimatedCardFront";
 import { getCardFrontAssets } from "./cardFrontAssets";
 import type { HomeCardSlug } from "@/lib/tarot/homeCards";
+
+const baskervvilleSc = localFont({
+  variable: "--font-baskervville-sc",
+  weight: "400",
+  src: "../../../app/fonts/BaskervvilleSC-Regular.ttf",
+  preload: false,
+});
 
 export interface CardsFanProps {
   dictionary: Dictionary["cards"];
@@ -80,10 +88,16 @@ function useMediaQuery(query: string) {
     mql.addEventListener("change", update);
     return () => mql.removeEventListener("change", update);
   }, [query]);
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+  // Both layouts are in the initial HTML. CSS selects the visible fan before hydration.
+  return useSyncExternalStore<boolean | null>(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => null,
+  );
 }
 
 const MOBILE_QUERY = "(max-width: 768px)";
+const CARD_SIZES = "(max-width: 390px) 31.025641vw, (max-width: 768px) calc(104.657143px + 4.190476vw), 165px";
 
 interface CardSpec {
   key: string;
@@ -101,11 +115,19 @@ interface CardSpec {
 type CardTitleSide = "back" | "front";
 
 function CardTitle({ title, cardKey, side }: { title: string; cardKey: string; side: CardTitleSide }) {
-  const multiline = cardKey === "oneCard" || cardKey === "threeCards" || cardKey === "OneCard" || cardKey === "ThreeCards";
+  const key = cardKey.toLowerCase();
+  const multiline = key === "onecard" || key === "threecards";
   const words = multiline ? title.split(" ") : [title];
+  const className = [
+    baskervvilleSc.variable,
+    styles.cardTitle,
+    side === "back" ? styles.cardTitleBack : styles.cardTitleFront,
+    multiline && styles.cardTitleMultiline,
+    key === "yesno" && styles.cardTitleYesNo,
+  ].filter(Boolean).join(" ");
 
   return (
-    <span className={`${styles.cardTitle} ${styles[`cardTitle${side[0].toUpperCase()}${side.slice(1)}`]} ${multiline ? styles.cardTitleMultiline : ""}`} aria-hidden="true">
+    <span className={className} aria-hidden="true">
       {words.map((word, index) => <span key={`${word}-${index}`}>{word}</span>)}
     </span>
   );
@@ -350,8 +372,15 @@ function FlippableCard({
           }}
         >
           <div className={styles.cardSideInner}>
-            <Image src={showFront && !frontAssets ? card.srcFront : card.srcBack} alt={card.alt} fill sizes="165px"
-              style={{ visibility: showFront && frontAssets ? "hidden" : "visible" }} />
+            <Image
+              src={showFront && !frontAssets ? card.srcFront : card.srcBack}
+              alt={card.alt}
+              fill
+              sizes={CARD_SIZES}
+              loading="eager"
+              fetchPriority="high"
+              style={{ visibility: showFront && frontAssets ? "hidden" : "visible" }}
+            />
             {!showFront && <CardTitle title={card.alt} cardKey={card.key} side="back" />}
             {frontAssets && (
               <>
@@ -386,7 +415,7 @@ export default function CardsFan({ dictionary, hoveredIndex, onCardHoverChange, 
       ref={fanRef}
       id="cards"
       className={styles.cardsFan}
-      style={isMobile ? undefined : { height: desktopCardsFanHeight(scale) }}
+      style={isMobile === false ? { height: desktopCardsFanHeight(scale) } : undefined}
     >
       {!isMobile && (
         <div
@@ -414,7 +443,7 @@ export default function CardsFan({ dictionary, hoveredIndex, onCardHoverChange, 
           ))}
         </div>
       )}
-      {isMobile && (
+      {isMobile !== false && (
         <MobileCardsFan
           dictionary={dictionary}
           hoveredIndex={hoveredIndex}
@@ -641,7 +670,7 @@ function MobileFlippableCard({
             src={showFront && !frontAssets && card.srcFront ? card.srcFront : card.srcBack}
             alt={card.alt}
             fill
-            sizes="(max-width: 390px) 31.025641vw, (max-width: 768px) calc(104.657143px + 4.190476vw), 165px"
+            sizes={CARD_SIZES}
             style={{ visibility: showFront && frontAssets ? "hidden" : "visible" }}
           />
           {!showFront && card.slug && <CardTitle title={card.alt} cardKey={card.key} side="back" />}
@@ -694,7 +723,7 @@ function MobileCardsFan({ dictionary, hoveredIndex, onCardHoverChange, selectedS
   const { back, front } = buildMobileRows(dictionary);
   const [isDealt, setIsDealt] = useState(false);
   const isMobile = useMediaQuery(MOBILE_QUERY);
-  const { ref: fanRef, scale } = useFanScale(mobileFanScale, isMobile);
+  const { ref: fanRef, scale } = useFanScale(mobileFanScale, isMobile === true);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => setIsDealt(true), MOBILE_DEAL_DURATION);

@@ -52,7 +52,16 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
   };
 
   return <section id="category-ask-question" className={styles.section} aria-label={dictionary.categoryPage.topBlock.askTitle}>
-    <Image src="/images/backgrounds/pattern-categories-top-block-2.svg" alt="" width={1627} height={731} className={styles.pattern} aria-hidden />
+    <Image
+      src="/images/backgrounds/pattern-categories-top-block-2.svg"
+      alt=""
+      width={1627}
+      height={731}
+      className={styles.pattern}
+      loading="eager"
+      fetchPriority="high"
+      aria-hidden
+    />
     <div className={styles.content}>
       <div className={styles.headingRow}>
         <div>

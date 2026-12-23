@@ -19,6 +19,16 @@
   font-size: var(--text-sm);
 }
 
+script[data-dismissed] + .panel {
+  display: none;
+}
+
+@media (scripting: none) {
+  .panel {
+    display: none;
+  }
+}
+
 .copy {
   min-width: 0;
 }

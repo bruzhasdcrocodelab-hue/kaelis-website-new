@@ -87,19 +87,19 @@ export default function AnimatedCardFront({ active, visible, warm, suspended, as
 
   return (
     <div ref={rootRef} className={styles.front} style={{ opacity: visible ? 1 : 0 }} aria-hidden="true">
-      <Image
-        className={styles.layer}
-        src={assets.poster}
-        alt=""
-        fill
-        sizes="165px"
-        loading="eager"
-        unoptimized
-      />
+      {(warm || visible) && (
+        <Image
+          className={styles.layer}
+          src={assets.poster}
+          alt=""
+          fill
+          sizes="165px"
+          loading="eager"
+        />
+      )}
       <video
         ref={videoRef}
         className={`${styles.layer} ${styles.video}`}
-        poster={assets.poster}
         width={618}
         height={1098}
         preload="none"

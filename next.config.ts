@@ -5,6 +5,7 @@ import { urlLocales } from "./src/lib/routing";
 
 const nextConfig: NextConfig = {
   experimental: {
+    cssChunking: "graph",
     turbopackFileSystemCacheForDev: false,
   },
   images: {
