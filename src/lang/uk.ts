@@ -11,7 +11,7 @@ const uk: Dictionary = {
       termsOfUse: "Умови використання",
     },
     allTarotSpreads: "Всі розклади Таро",
-    downloadApp: "Завантажити додаток",
+    tarotReading: "Розклад",
   },
   hero: {
     titleLine1: "Ваш провідник",

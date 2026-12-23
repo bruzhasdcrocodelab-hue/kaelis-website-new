@@ -9,7 +9,7 @@ const en = {
       termsOfUse: "Terms of Use",
     },
     allTarotSpreads: "All Tarot Spreads",
-    downloadApp: "Download App",
+    tarotReading: "Tarot Reading",
   },
   hero: {
     titleLine1: "Your Guide",

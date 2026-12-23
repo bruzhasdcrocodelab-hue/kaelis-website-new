@@ -11,7 +11,7 @@ const ru: Dictionary = {
       termsOfUse: "Условия использования",
     },
     allTarotSpreads: "Все расклады Таро",
-    downloadApp: "Скачать приложение",
+    tarotReading: "Расклад",
   },
   hero: {
     titleLine1: "Ваш проводник",

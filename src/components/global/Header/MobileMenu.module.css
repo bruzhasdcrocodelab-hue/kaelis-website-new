@@ -72,11 +72,25 @@
   display: flex;
   align-items: center;
   padding: 8px 4px;
+  border-radius: 8px;
   color: var(--color-white);
   white-space: normal;
   overflow-wrap: anywhere;
   hyphens: auto;
   text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.tarotReading {
+  composes: stroke from "../GradientStroke/GradientStroke.module.css";
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 1.1px solid transparent;
+  border-radius: 30px;
+  background: var(--color-white-5);
+  text-align: center;
 }
 
 .trigger {
@@ -138,16 +152,30 @@
 .gridItem {
   display: flex;
   align-items: center;
-  padding: 8px 0;
+  padding: 8px 4px;
+  border-radius: 8px;
   color: var(--color-white-60);
   white-space: normal;
   overflow-wrap: anywhere;
   hyphens: auto;
   text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.gridItem:hover {
-  color: var(--color-white);
+@media (hover: hover) {
+  .toggle:hover,
+  .item:hover,
+  .gridItem:hover {
+    background-color: var(--color-white-7);
+  }
+
+  .gridItem:hover {
+    color: var(--color-white);
+  }
+
+  .tarotReading:hover {
+    background-color: var(--color-white-15);
+  }
 }
 
 .divider {
@@ -157,6 +185,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .item,
+  .gridItem,
   .chevron,
   .collapsible {
     transition: none;

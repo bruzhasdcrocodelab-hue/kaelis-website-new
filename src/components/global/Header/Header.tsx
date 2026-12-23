@@ -49,10 +49,10 @@ export default function Header({ dictionary, locale }: HeaderProps) {
           <MainButton
             variant="stroke"
             size="medium"
-            type="button"
-            className={styles.downloadApp}
+            href="/tarot/answer"
+            className={styles.tarotReading}
           >
-            {dictionary.downloadApp}
+            {dictionary.tarotReading}
           </MainButton>
           <LanguageSelector
             locale={locale}

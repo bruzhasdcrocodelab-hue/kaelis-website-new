@@ -203,6 +203,15 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
             >
               {dictionary.nav.faq}
             </Link>
+            <div className={styles.divider} />
+            <Link
+              href="/tarot/answer"
+              role="menuitem"
+              className={`font-instrument-sm-emphasized ${styles.item} ${styles.tarotReading}`}
+              onClick={closeMenu}
+            >
+              {dictionary.tarotReading}
+            </Link>
           </div>,
           document.body
         )}
