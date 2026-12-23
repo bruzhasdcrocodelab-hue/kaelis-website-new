@@ -19,7 +19,7 @@
             "_key": "aa7d88735019",
             "_type": "span",
             "marks": [],
-            "text": " (“App,” “we,” “our”) respects the privacy of young people. Protecting children’s personal information is especially important to us."
+            "text": " respects the privacy of young people. Protecting children’s personal information is especially important to us."
           }
         ],
         "markDefs": [],
@@ -51,7 +51,7 @@
             "_key": "4279141188f6",
             "_type": "span",
             "marks": [],
-            "text": "The App is intended for "
+            "text": "The Service is intended for "
           },
           {
             "_key": "bdb771be082d",
@@ -259,7 +259,7 @@
             "_key": "aeb045a28137",
             "_type": "span",
             "marks": [],
-            "text": "Our App is "
+            "text": "Our Service is "
           },
           {
             "_key": "f8561a5f5e3c",
@@ -297,7 +297,7 @@
             "_key": "858f7f509ea2",
             "_type": "span",
             "marks": [],
-            "text": "\nWe may update this Children’s Privacy Policy as required by law or platform rules. Updates will be posted in the App and on our website."
+            "text": "\nWe may update this Children’s Privacy Policy as required by law. Updates will be posted on our website."
           }
         ],
         "level": 1,
@@ -321,15 +321,7 @@
             "_key": "c7949a0ca3ff",
             "_type": "span",
             "marks": [],
-            "text": "\nIf you have questions about our children’s privacy practices, please contact:\n"
-          },
-          {
-            "_key": "0ec08b2efbd5",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Maksim Shamkou\ninfo.kaelis@gmail.com"
+            "text": "\nIf you have questions about our children’s privacy practices, please contact:"
           }
         ],
         "level": 1,
@@ -372,7 +364,7 @@
             "_key": "a1f43f0af4ee",
             "_type": "span",
             "marks": [],
-            "text": " (“App”). These Terms of Use (“Terms”) form a legal agreement between you (“user,” “you”) and "
+            "text": " (“Service”). These Terms of Use (“Terms”) form a legal agreement between you (“user,” “you”) and "
           },
           {
             "_key": "539c0ceefefe",
@@ -380,13 +372,13 @@
             "marks": [
               "strong"
             ],
-            "text": "Maksim Shamkou"
+            "text": "Kaelis AI"
           },
           {
             "_key": "d79f238be5e8",
             "_type": "span",
             "marks": [],
-            "text": " (“Company,” “we,” “our,” or “us”). By downloading, accessing, or using the App, you agree to these Terms. If you do not agree, please do not use the App."
+            "text": " (“Company,” “we,” “our,” or “us”). By accessing or using the Service, you agree to these Terms. If you do not agree, please do not use the Service."
           }
         ],
         "markDefs": [],
@@ -418,7 +410,7 @@
             "_key": "3e42d3fffb4b",
             "_type": "span",
             "marks": [],
-            "text": "The App is intended for individuals "
+            "text": "The Service is intended for individuals "
           },
           {
             "_key": "1edcd6d71839",
@@ -448,7 +440,7 @@
             "_key": "c5f715c200bd",
             "_type": "span",
             "marks": [],
-            "text": "By using the App, you confirm that you are at least 18 years of age."
+            "text": "By using the Service, you confirm that you are at least 18 years of age."
           }
         ],
         "level": 2,
@@ -472,7 +464,7 @@
             "_key": "d6f93ade67cb",
             "_type": "span",
             "marks": [],
-            "text": "\nWe grant you a limited, non-exclusive, non-transferable, revocable license to use the App for personal, non-commercial purposes in accordance with these Terms."
+            "text": "\nWe grant you a limited, non-exclusive, non-transferable, revocable license to use the Service for personal, non-commercial purposes in accordance with these Terms."
           }
         ],
         "level": 1,
@@ -512,7 +504,7 @@
             "_key": "6957c0c616fd",
             "_type": "span",
             "marks": [],
-            "text": "Copy, modify, or create derivative works of the App."
+            "text": "Copy, modify, or create derivative works of the Service."
           }
         ],
         "level": 2,
@@ -544,7 +536,7 @@
             "_key": "c82d7ded3613",
             "_type": "span",
             "marks": [],
-            "text": "Use the App for unlawful or harmful purposes."
+            "text": "Use the Service for unlawful or harmful purposes."
           }
         ],
         "level": 2,
@@ -560,7 +552,7 @@
             "_key": "1a07709c9b4a",
             "_type": "span",
             "marks": [],
-            "text": "Interfere with the App’s functionality, servers, or security."
+            "text": "Interfere with the Service’s functionality, servers, or security."
           }
         ],
         "level": 2,
@@ -594,7 +586,7 @@
             "_key": "646c66386659",
             "_type": "span",
             "marks": [],
-            "text": "The App operates on a "
+            "text": "The Service operates on a "
           },
           {
             "_key": "c3c3dc1fecec",
@@ -609,50 +601,6 @@
             "_type": "span",
             "marks": [],
             "text": " (monthly or yearly)."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "c08ed581b0b6",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "db61b1a3b58c",
-            "_type": "span",
-            "marks": [],
-            "text": "Subscriptions are billed through "
-          },
-          {
-            "_key": "0f9ba77352f4",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Apple App Store"
-          },
-          {
-            "_key": "d2c7ceb61898",
-            "_type": "span",
-            "marks": [],
-            "text": " and "
-          },
-          {
-            "_key": "5012a231482f",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Google Play Billing"
-          },
-          {
-            "_key": "20199197244e",
-            "_type": "span",
-            "marks": [],
-            "text": "."
           }
         ],
         "level": 2,
@@ -684,23 +632,7 @@
             "_key": "92ab1f352d4c",
             "_type": "span",
             "marks": [],
-            "text": "You can manage or cancel subscriptions in your Apple ID or Google Play account settings."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "a65542c6c453",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "d6e81c891954",
-            "_type": "span",
-            "marks": [],
-            "text": "Refunds are subject to Apple’s and Google’s rules. We do not process payments or refunds directly."
+            "text": "For details on managing subscriptions and requesting refunds, see our Refund & Subscription Policy."
           }
         ],
         "level": 2,
@@ -734,7 +666,7 @@
             "_key": "603ff418d58d",
             "_type": "span",
             "marks": [],
-            "text": "Users may save questions, diary entries, and readings in the App."
+            "text": "Users may save questions, diary entries, and readings in the Service."
           }
         ],
         "level": 2,
@@ -750,7 +682,7 @@
             "_key": "31ea4fc3b53f",
             "_type": "span",
             "marks": [],
-            "text": "You remain the owner of your content. By using the App, you grant us a limited license to store, process, and display it solely to provide the App’s functionality."
+            "text": "You remain the owner of your content. By using the Service, you grant us a limited license to store, process, and display it solely to provide the Service’s functionality."
           }
         ],
         "level": 2,
@@ -800,7 +732,7 @@
             "_key": "c25fb0ee2f8c",
             "_type": "span",
             "marks": [],
-            "text": "The App provides "
+            "text": "The Service provides "
           },
           {
             "_key": "56580ee66b66",
@@ -860,7 +792,7 @@
             "_key": "6ac7dd92f926",
             "_type": "span",
             "marks": [],
-            "text": "You should not rely on the App for decisions related to your health, finances, or legal matters."
+            "text": "You should not rely on the Service for decisions related to your health, finances, or legal matters."
           }
         ],
         "level": 2,
@@ -900,7 +832,7 @@
             "_key": "f6fec43228a5",
             "_type": "span",
             "marks": [],
-            "text": "We are not liable for indirect, incidental, special, or consequential damages arising from your use of the App."
+            "text": "We are not liable for indirect, incidental, special, or consequential damages arising from your use of the Service."
           }
         ],
         "level": 2,
@@ -916,7 +848,7 @@
             "_key": "752a16b806f8",
             "_type": "span",
             "marks": [],
-            "text": "Our total liability shall not exceed the amount you paid (if any) for using the App in the last 12 months."
+            "text": "Our total liability shall not exceed the amount you paid (if any) for using the Service in the last 12 months."
           }
         ],
         "level": 2,
@@ -940,7 +872,7 @@
             "_key": "d17b6d02d8cd",
             "_type": "span",
             "marks": [],
-            "text": "\nWe may suspend or terminate your access to the App at any time if you violate these Terms or applicable laws. Upon termination, your license to use the App ends immediately."
+            "text": "\nWe may suspend or terminate your access to the Service at any time if you violate these Terms or applicable laws. Upon termination, your license to use the Service ends immediately."
           }
         ],
         "level": 1,
@@ -1058,7 +990,7 @@
             "_key": "efb83e2b7dc5",
             "_type": "span",
             "marks": [],
-            "text": "\nWe may update these Terms from time to time. If material changes are made, we will notify you via the App or email. Continued use of the App after changes means you accept the updated Terms."
+            "text": "\nWe may update these Terms from time to time. If material changes are made, we will notify you on our website or by email. Continued use of the Service after changes means you accept the updated Terms."
           }
         ],
         "level": 1,
@@ -1082,15 +1014,7 @@
             "_key": "400db1a374d3",
             "_type": "span",
             "marks": [],
-            "text": "\nIf you have questions about these Terms, please contact us:\n"
-          },
-          {
-            "_key": "b44b35eb864b",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Maksim Shamkou\ninfo.kaelis@gmail.com"
+            "text": "\nIf you have questions about these Terms, please contact us:"
           }
         ],
         "level": 1,
@@ -1119,21 +1043,13 @@
             "_key": "a8bc8b769f7f",
             "_type": "span",
             "marks": [],
-            "text": "The "
-          },
-          {
-            "_key": "4a0a51726334",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
             "text": "Kaelis AI: Tarot & Astrology"
           },
           {
             "_key": "62a2b84ff71d",
             "_type": "span",
             "marks": [],
-            "text": " app (“App”) is designed to provide users with a safe and respectful environment for self-discovery and entertainment. By using the App, you agree to follow the rules below regarding user-generated content."
+            "text": " (“Service”) is designed to provide users with a safe and respectful environment for self-discovery and entertainment. By using the Service, you agree to follow the rules below regarding user-generated content."
           }
         ],
         "markDefs": [],
@@ -1163,7 +1079,7 @@
             "_key": "12bb55c1019f",
             "_type": "span",
             "marks": [],
-            "text": "Users may save tarot questions, readings, diary entries, and other personal notes in the App."
+            "text": "Users may save tarot questions, readings, diary entries, and other personal notes in the Service."
           }
         ],
         "level": 2,
@@ -1179,7 +1095,7 @@
             "_key": "9156e471a6dc",
             "_type": "span",
             "marks": [],
-            "text": "You remain the owner of your content. However, you grant us a limited license to store, process, and display it solely for providing the App’s features."
+            "text": "You remain the owner of your content. However, you grant us a limited license to store, process, and display it solely for providing the Service’s features."
           }
         ],
         "level": 2,
@@ -1409,7 +1325,7 @@
             "_key": "974d4f14de90",
             "_type": "span",
             "marks": [],
-            "text": "We are not responsible for user content saved in the App."
+            "text": "We are not responsible for user content saved in the Service."
           }
         ],
         "level": 2,
@@ -1441,7 +1357,7 @@
             "_key": "4abc1f3c3649",
             "_type": "span",
             "marks": [],
-            "text": "Updates to this Policy\nWe may update this Content Policy from time to time. If material changes are made, we will notify users via the App or by email."
+            "text": "Updates to this Policy\nWe may update this Content Policy from time to time. If material changes are made, we will notify users on our website or by email."
           }
         ],
         "level": 1,
@@ -1457,33 +1373,11 @@
             "_key": "c0f36b5d9391",
             "_type": "span",
             "marks": [],
-            "text": "Contact Us\n"
-          },
-          {
-            "_key": "30aec26988f0",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Maksim Shamkou\ninfo.kaelis@gmail.com"
+            "text": "Contact Us"
           }
         ],
         "level": 1,
         "listItem": "number",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "450ff2271679",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "3f2ffe197697",
-            "_type": "span",
-            "marks": [],
-            "text": "\n"
-          }
-        ],
         "markDefs": [],
         "style": "normal"
       }
@@ -1516,13 +1410,13 @@
             "marks": [
               "strong"
             ],
-            "text": "Maksim Shamkou"
+            "text": "Kaelis AI"
           },
           {
             "_key": "8fdf050395ea",
             "_type": "span",
             "marks": [],
-            "text": " (“Company,” “we,” “our,” or “us”) regarding your use of the mobile application "
+            "text": " (“Company,” “we,” “our,” or “us”) regarding your use of Kaelis AI"
           },
           {
             "_key": "3f76b02cf04c",
@@ -1530,13 +1424,13 @@
             "marks": [
               "strong"
             ],
-            "text": "Kaelis AI: Tarot & Astrology"
+            "text": ": Tarot & Astrology"
           },
           {
             "_key": "c026516e8165",
             "_type": "span",
             "marks": [],
-            "text": " (“App”). By downloading, installing, or using the App, you agree to be bound by this Agreement."
+            "text": " (“Service”). By using the Service, you agree to be bound by this Agreement."
           }
         ],
         "markDefs": [],
@@ -1582,7 +1476,7 @@
             "_key": "7ef8b2a68ba0",
             "_type": "span",
             "marks": [],
-            "text": " to use the App for personal, non-commercial purposes in accordance with this Agreement."
+            "text": " to use the Service for personal, non-commercial purposes in accordance with this Agreement."
           }
         ],
         "level": 2,
@@ -1598,7 +1492,7 @@
             "_key": "08b5e151ed9e",
             "_type": "span",
             "marks": [],
-            "text": "You are not granted any rights of ownership in the App."
+            "text": "You are not granted any rights of ownership in the Service."
           }
         ],
         "level": 2,
@@ -1638,7 +1532,7 @@
             "_key": "e247db176dfc",
             "_type": "span",
             "marks": [],
-            "text": "Copy, reproduce, modify, or distribute the App or any part of it."
+            "text": "Copy, reproduce, modify, or distribute the Service or any part of it."
           }
         ],
         "level": 2,
@@ -1670,7 +1564,7 @@
             "_key": "7b587964b2eb",
             "_type": "span",
             "marks": [],
-            "text": "Rent, lease, sell, sublicense, or transfer the App."
+            "text": "Rent, lease, sell, sublicense, or transfer the Service."
           }
         ],
         "level": 2,
@@ -1686,7 +1580,7 @@
             "_key": "ee1cba570f9b",
             "_type": "span",
             "marks": [],
-            "text": "Use the App for unlawful purposes or in violation of applicable laws."
+            "text": "Use the Service for unlawful purposes or in violation of applicable laws."
           }
         ],
         "level": 2,
@@ -1720,7 +1614,7 @@
             "_key": "e145f60d950e",
             "_type": "span",
             "marks": [],
-            "text": "The App, including all intellectual property rights, is and remains the exclusive property of the Company."
+            "text": "The Service, including all intellectual property rights, is and remains the exclusive property of the Company."
           }
         ],
         "level": 2,
@@ -1820,7 +1714,7 @@
             "_key": "362ef62617dc",
             "_type": "span",
             "marks": [],
-            "text": "The App provides "
+            "text": "The Service provides "
           },
           {
             "_key": "4b4d018f28b0",
@@ -1866,7 +1760,7 @@
             "_key": "9ee68c8e65e1",
             "_type": "span",
             "marks": [],
-            "text": "You use the App at your own risk."
+            "text": "You use the Service at your own risk."
           }
         ],
         "level": 2,
@@ -1922,7 +1816,7 @@
             "_key": "fe335482d621",
             "_type": "span",
             "marks": [],
-            "text": "Our total liability is limited to the amount paid (if any) for using the App during the last 12 months."
+            "text": "Our total liability is limited to the amount paid (if any) for using the Service during the last 12 months."
           }
         ],
         "level": 2,
@@ -1988,7 +1882,7 @@
             "_key": "f49df843984d",
             "_type": "span",
             "marks": [],
-            "text": "Upon termination, you must stop using the App and delete all copies."
+            "text": "Upon termination, you must stop using the Service."
           }
         ],
         "level": 2,
@@ -2076,15 +1970,7 @@
             "_key": "2982ffe7ca5f",
             "_type": "span",
             "marks": [],
-            "text": "\nIf you have questions about this Agreement, please contact us:\n"
-          },
-          {
-            "_key": "d2416f3c994c",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Maksim Shamkou\ninfo.kaelis@gmail.com"
+            "text": "\nIf you have questions about this Agreement, please contact us:"
           }
         ],
         "level": 1,
@@ -2127,7 +2013,7 @@
             "_key": "c79e7d854340",
             "_type": "span",
             "marks": [],
-            "text": " (“App”)."
+            "text": " (“Service”)."
           }
         ],
         "markDefs": [],
@@ -2159,7 +2045,7 @@
             "_key": "bba37f693862",
             "_type": "span",
             "marks": [],
-            "text": "The App uses a "
+            "text": "The Service uses a "
           },
           {
             "_key": "9ecc96eb17f3",
@@ -2190,36 +2076,6 @@
             "_type": "span",
             "marks": [],
             "text": "Paid subscriptions unlock premium features, including extended tarot and astrology readings, multiple interpretation styles, and personalized insights."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "e9cc412fe239",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "cb19c2396729",
-            "_type": "span",
-            "marks": [],
-            "text": "All subscriptions are managed through the "
-          },
-          {
-            "_key": "7ce3ba743e89",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Apple App Store or Google Play Store"
-          },
-          {
-            "_key": "eaff96bcd3e1",
-            "_type": "span",
-            "marks": [],
-            "text": "."
           }
         ],
         "level": 2,
@@ -2385,59 +2241,11 @@
             "_key": "a02456c439c4",
             "_type": "span",
             "marks": [],
-            "text": "\nYou can manage or cancel your subscription at any time:"
+            "text": "\nYou can manage or cancel your subscription at any time."
           }
         ],
         "level": 1,
         "listItem": "number",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "effd9348a819",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "40c3334a27d4",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "iOS (Apple App Store)"
-          },
-          {
-            "_key": "e6cf7b74d95c",
-            "_type": "span",
-            "marks": [],
-            "text": ": Open Settings → Apple ID → Subscriptions."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "2abe8acc4726",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "615f1d0c9690",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Android (Google Play)"
-          },
-          {
-            "_key": "18670ba59ad3",
-            "_type": "span",
-            "marks": [],
-            "text": ": Open Google Play Store → Profile → Payments & subscriptions."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
         "markDefs": [],
         "style": "normal"
       },
@@ -2460,66 +2268,6 @@
         "style": "normal"
       },
       {
-        "_key": "65dec346bbf0",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "9a7e1dbcdd93",
-            "_type": "span",
-            "marks": [],
-            "text": "All payments and refunds are handled directly by Apple "
-          },
-          {
-            "_key": "567103a486d1",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "App Store"
-          },
-          {
-            "_key": "382071d9f8c4",
-            "_type": "span",
-            "marks": [],
-            "text": " and "
-          },
-          {
-            "_key": "a4bcfc45aa76",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Google Play Billing"
-          },
-          {
-            "_key": "775058af5ae6",
-            "_type": "span",
-            "marks": [],
-            "text": "."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "40334702a1a3",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "97c0c64e82eb",
-            "_type": "span",
-            "marks": [],
-            "text": "We cannot issue refunds or manage billing disputes ourselves."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
         "_key": "bdb2d04b3adc",
         "_type": "block",
         "children": [
@@ -2527,72 +2275,12 @@
             "_key": "c36c5626100e",
             "_type": "span",
             "marks": [],
-            "text": "To request a refund, please use:"
+            "text": "For questions about refunds, contact us using the details below."
           }
         ],
         "level": 2,
         "listItem": "bullet",
         "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "d8187a5514cc",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "53b7f3df5a7b",
-            "_type": "span",
-            "marks": [],
-            "text": "Apple: "
-          },
-          {
-            "_key": "2ec6c1ff79fe",
-            "_type": "span",
-            "marks": [
-              "e6ca7e27aa38"
-            ],
-            "text": "https://support.apple.com/en-us/HT204084"
-          }
-        ],
-        "level": 3,
-        "listItem": "bullet",
-        "markDefs": [
-          {
-            "_key": "e6ca7e27aa38",
-            "_type": "link",
-            "href": "https://support.apple.com/en-us/HT204084"
-          }
-        ],
-        "style": "normal"
-      },
-      {
-        "_key": "b80a0b457084",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "3a762f47a627",
-            "_type": "span",
-            "marks": [],
-            "text": "Google: "
-          },
-          {
-            "_key": "4c01ea51fb1c",
-            "_type": "span",
-            "marks": [
-              "0e8a9c0738ad"
-            ],
-            "text": "https://support.google.com/googleplay/answer/2479637"
-          }
-        ],
-        "level": 3,
-        "listItem": "bullet",
-        "markDefs": [
-          {
-            "_key": "0e8a9c0738ad",
-            "_type": "link",
-            "href": "https://support.google.com/googleplay/answer/2479637"
-          }
-        ],
         "style": "normal"
       },
       {
@@ -2671,7 +2359,7 @@
             "_key": "073f6c7ba48e",
             "_type": "span",
             "marks": [],
-            "text": "If prices change, you will be notified by Apple or Google before the next billing cycle."
+            "text": "If prices change, you will be notified before the next billing cycle."
           }
         ],
         "level": 2,
@@ -2695,15 +2383,7 @@
             "_key": "e73f834e5966",
             "_type": "span",
             "marks": [],
-            "text": "\nIf you have any questions about this Policy, please contact: \n"
-          },
-          {
-            "_key": "dadc32e61139",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Maksim Shamkou\ninfo.kaelis@gmail.com"
+            "text": "\nIf you have any questions about this Policy, please contact:"
           }
         ],
         "level": 1,
@@ -2740,13 +2420,13 @@
             "marks": [
               "strong"
             ],
-            "text": "Maksim Shamkou"
+            "text": "Kaelis AI"
           },
           {
             "_key": "cfbb489ab8e8",
             "_type": "span",
             "marks": [],
-            "text": " (“Company,” “we,” “our,” or “us”) collects, uses, stores, and protects your personal information when you use our mobile application "
+            "text": " (“Company,” “we,” “our,” or “us”) collects, uses, stores, and protects your personal information when you use Kaelis AI"
           },
           {
             "_key": "df2482aa5bda",
@@ -2754,13 +2434,13 @@
             "marks": [
               "strong"
             ],
-            "text": "Kaelis AI: Tarot & Astrology"
+            "text": ": Tarot & Astrology"
           },
           {
             "_key": "84c4ca1e6691",
             "_type": "span",
             "marks": [],
-            "text": " (“App”)."
+            "text": " (“Service”)."
           }
         ],
         "markDefs": [],
@@ -2830,7 +2510,7 @@
             "_key": "273bf7f5dcf3",
             "_type": "span",
             "marks": [],
-            "text": "Information We CollectWe may collect the following categories of information when you use the App:"
+            "text": "Information We CollectWe may collect the following categories of information when you use the Service:"
           }
         ],
         "level": 1,
@@ -2902,7 +2582,7 @@
             "_key": "c703872b2bf7",
             "_type": "span",
             "marks": [],
-            "text": ": tarot questions, readings, diary entries, language and style preferences, in-app behavior."
+            "text": ": tarot questions, readings, diary entries, language and style preferences, activity on the Service."
           }
         ],
         "level": 2,
@@ -2926,7 +2606,7 @@
             "_key": "2e2be7d0f256",
             "_type": "span",
             "marks": [],
-            "text": ": device model, OS version, push notification token, app analytics identifiers."
+            "text": ": device model, OS version, push notification token, service analytics identifiers."
           }
         ],
         "level": 2,
@@ -2950,7 +2630,7 @@
             "_key": "44c6fe736d77",
             "_type": "span",
             "marks": [],
-            "text": ": processed by Apple App Store and Google Play Billing. We do not store payment details."
+            "text": ": processed by payment processors. We do not store payment details."
           }
         ],
         "level": 2,
@@ -3030,7 +2710,7 @@
             "_key": "45d1fe6d212c",
             "_type": "span",
             "marks": [],
-            "text": "Improve the App through analytics."
+            "text": "Improve the Service through analytics."
           }
         ],
         "level": 2,
@@ -3206,7 +2886,7 @@
             "_key": "cf4a45610356",
             "_type": "span",
             "marks": [],
-            "text": "Payment processors (Apple, Google)."
+            "text": "Payment processors."
           }
         ],
         "level": 2,
@@ -3470,7 +3150,7 @@
             "_key": "50f1b8d7bb2f",
             "_type": "span",
             "marks": [],
-            "text": "This App is "
+            "text": "This Service is "
           },
           {
             "_key": "5f6e8a1161d1",
@@ -3629,50 +3309,6 @@
         "style": "normal"
       },
       {
-        "_key": "23f04f58decc",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "6a724b09fb34",
-            "_type": "span",
-            "marks": [],
-            "text": "Subscriptions are managed by Apple "
-          },
-          {
-            "_key": "54eeefcc714f",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "App Store"
-          },
-          {
-            "_key": "f0d2992013a3",
-            "_type": "span",
-            "marks": [],
-            "text": " and "
-          },
-          {
-            "_key": "0d0b0222fa2f",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Google Play Billing"
-          },
-          {
-            "_key": "d0b57245c167",
-            "_type": "span",
-            "marks": [],
-            "text": "."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
         "_key": "3f88e5e43166",
         "_type": "block",
         "children": [
@@ -3689,22 +3325,6 @@
         "style": "normal"
       },
       {
-        "_key": "ab7c11accb66",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "2c002f72b4d2",
-            "_type": "span",
-            "marks": [],
-            "text": "Refunds and cancellations must be handled through Apple or Google according to their policies."
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
         "_key": "fcf8ae8e66e4",
         "_type": "block",
         "children": [
@@ -3712,7 +3332,7 @@
             "_key": "5807b1fca0c2",
             "_type": "span",
             "marks": [],
-            "text": "Changes to this PolicyWe may update this Policy occasionally. If material changes are made, we will notify users via the App or email."
+            "text": "Changes to this PolicyWe may update this Policy occasionally. If material changes are made, we will notify users on our website or by email."
           }
         ],
         "level": 1,
@@ -3759,14 +3379,6 @@
             "_type": "span",
             "marks": [],
             "text": "Contact UsIf you have any questions, requests, or complaints about this Policy, please contact us:"
-          },
-          {
-            "_key": "b11b4962e4a5",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Maksim Shamkouinfo.kaelis@gmail.com"
           }
         ],
         "level": 1,

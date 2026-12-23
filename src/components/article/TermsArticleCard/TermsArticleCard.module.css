@@ -189,11 +189,6 @@
   margin-top: 32px;
 }
 
-.contactName {
-  color: var(--color-black);
-  line-height: normal;
-}
-
 .body .contactLine {
   color: var(--color-black-75);
   line-height: normal;
