@@ -30,7 +30,11 @@ export function CardTopicsSection({
           <p className={styles.story}>
             <CardText value={topic.question} />
           </p>
-          <MainButton variant="gradient" href={topic.href}>
+          <MainButton
+            variant="gradient"
+            href={topic.href}
+            className={styles.action}
+          >
             {topic.action}
           </MainButton>
         </div>

@@ -11,6 +11,7 @@
 .symbols dt {
   font-weight: 700;
   color: var(--accent);
+  max-width: 150px;
 }
 @media (max-width: 720px) {
   .symbols {
