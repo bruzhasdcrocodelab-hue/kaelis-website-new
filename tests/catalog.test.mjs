@@ -54,7 +54,7 @@ test("loads every category page in API order, normalizes IDs and reuses the toke
     assert.match(url, /^\/api\/kaelis\/v2\/tarot\/categories\?page=\d&per_page=50$/);
     assert.equal(init.headers.get("Authorization"), "Bearer existing");
     assert.equal(init.headers.get("Accept-Language"), "uk");
-    assert.equal(init.headers.get("X-Platform"), "web");
+    assert.equal(init.headers.get("X-Platform"), "site");
   }
 });
 
@@ -75,7 +75,7 @@ test("aggregates category-specific spread endpoints for the global triplet", asy
     const query = new URL(url, window.location.origin);
     assert.ok(["/api/kaelis/v2/tarot/categories", "/api/kaelis/v2/tarot/spreads"].includes(query.pathname));
     assert.equal(init.headers.get("Accept-Language"), "ru");
-    assert.equal(init.headers.get("X-Platform"), "web");
+    assert.equal(init.headers.get("X-Platform"), "site");
     if (query.pathname.endsWith("/categories")) return response([item(4)]);
     assert.equal(query.searchParams.get("category_id"), "4");
     const page = Number(query.searchParams.get("page"));

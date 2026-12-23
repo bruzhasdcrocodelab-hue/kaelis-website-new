@@ -6,7 +6,6 @@ import { BACKEND_API_V2_BASE, BACKEND_ORIGIN } from "@/lib/config/env";
 import {
   API_V2_APP_BUILD,
   API_V2_APP_ID,
-  API_V2_APP_KEY,
   API_V2_APP_VERSION,
   API_V2_PLATFORM,
   REQUEST_TIMEOUT_MS,
@@ -28,13 +27,9 @@ async function requestJson(url: URL, headers: Record<string, string>, init: Requ
 
 async function requestTokenJson(deviceId: string): Promise<ApiResponse> {
   const body = JSON.stringify({
-    device_model: "unknown",
     os_name: "Web",
-    os_version: "unknown",
     timezone: "UTC",
     locale: "en",
-    idfv_hash: null,
-    app_set_id_hash: null,
   });
   return requestJson(new URL(`${BACKEND_API_V2_BASE}/session/bootstrap`), {
     Accept: "application/json",
@@ -42,7 +37,6 @@ async function requestTokenJson(deviceId: string): Promise<ApiResponse> {
     "Accept-Language": "en",
     "X-Platform": API_V2_PLATFORM,
     "X-Device-Id": deviceId,
-    "X-App-Key": API_V2_APP_KEY,
     "X-App-Id": API_V2_APP_ID,
     "X-App-Build": API_V2_APP_BUILD,
     "X-App-Version": API_V2_APP_VERSION,
@@ -168,7 +162,6 @@ async function loadPages<T>(
       "Accept-Language": locale,
       "X-Platform": API_V2_PLATFORM,
       "X-Device-Id": session.deviceId,
-      "X-App-Key": API_V2_APP_KEY,
       "X-App-Id": API_V2_APP_ID,
       "X-App-Build": API_V2_APP_BUILD,
       "X-App-Version": API_V2_APP_VERSION,

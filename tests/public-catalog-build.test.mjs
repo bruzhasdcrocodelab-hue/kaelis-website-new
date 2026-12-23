@@ -24,7 +24,7 @@ test("public catalog verifier checks every locale and category spread endpoint",
   assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/session/bootstrap").length, 1);
   const authorization = calls.find(({ target }) => target.pathname === "/api/v2/session/bootstrap").options;
   assert.equal(authorization.headers["Accept-Language"], "en");
-  assert.equal(authorization.headers["X-Platform"], "web");
+  assert.equal(authorization.headers["X-Platform"], "site");
   assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/categories").length, 3);
   assert.equal(calls.filter(({ target }) => target.pathname === "/api/v2/tarot/spreads").length, 3);
   assert.equal(calls.filter(({ target }) => target.searchParams.has("category_id")).length, 3);

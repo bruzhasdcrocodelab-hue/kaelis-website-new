@@ -20,7 +20,7 @@ beforeEach(async () => {
   calls = [];
   globalThis.window = {
     location: { origin: "http://localhost:3000" },
-    navigator: { language: "en-US" },
+    navigator: { language: "en-US", platform: "Win32", userAgent: "", maxTouchPoints: 0 },
     crypto: { randomUUID: () => "test-device-id" },
     localStorage: {
       getItem: (key) => storage.get(key) ?? null,
@@ -72,20 +72,15 @@ test("creates and reuses a v2 bootstrap session with the v2 account ID", async (
   assert.equal(calls[0].init.method, "POST");
   assert.equal(calls[0].init.credentials, "same-origin");
   assert.deepEqual(JSON.parse(calls[0].init.body), {
-    device_model: "unknown",
-    os_name: "Web",
-    os_version: "unknown",
-    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
-    locale: "en-US",
-    idfv_hash: null,
-    app_set_id_hash: null,
+    os_name: "Windows",
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+    locale: "en",
   });
-  assert.equal(calls[0].init.headers["X-Platform"], "web");
+  assert.equal(calls[0].init.headers["X-Platform"], "site");
   assert.equal(calls[0].init.headers["X-Device-Id"], "test-device-id");
-  assert.equal(calls[0].init.headers["X-App-Key"], "unknown");
-  assert.equal(calls[0].init.headers["X-App-Id"], "unknown");
-  assert.equal(calls[0].init.headers["X-App-Build"], "1");
-  assert.equal(calls[0].init.headers["X-App-Version"], "1.0.0");
+  assert.equal(calls[0].init.headers["X-App-Id"], "kaelisai.com");
+  assert.equal(calls[0].init.headers["X-App-Build"], "0.1.0");
+  assert.equal(calls[0].init.headers["X-App-Version"], "2");
   assert.equal(storage.has(key), false);
 });
 

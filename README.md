@@ -50,15 +50,17 @@ future server-side content integration; they are not consumed by the website yet
 
 ## Kaelis guest authorization
 
-`GuestAuth` initializes the browser sessions on mount. `src/lib/api.ts` shares each
+`GuestAuth` initializes the v2 browser session on mount. `src/lib/api.ts` shares the
 pending authorization request and reuses its versioned session in localStorage
 (`token`, `expiresAt` in milliseconds). Web Locks also coordinate initialization
 across tabs when supported. Storage must be available; storage/network failures
 reject the call and a later API request can retry.
 
 The browser starts a v2 guest session with `POST /api/v2/session/bootstrap`. It
-sends device metadata (`device_model`, `os_name`, `os_version`, `timezone`,
-`locale`, `idfv_hash`, and `app_set_id_hash`) and web platform headers. The v2
+sends `os_name` detected in the browser, the device timezone, and the active
+site locale. Headers identify the site as `site`, use `kaelisai.com` as the app
+ID, and use `NEXT_PUBLIC_APP_BUILD` as the app build (default `0.1.0`; update it
+for each site release). The v2
 response contains `token_type` (`Bearer`), `access_token`, and `account` at the
 top level. The v2 session is stored separately as `kaelis.guest-session.v2`.
 The API response type does not expose a token expiry, so the browser applies a

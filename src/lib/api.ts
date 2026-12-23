@@ -3,12 +3,12 @@ import {
   API_V2_PROXY_BASE,
   API_V2_APP_BUILD,
   API_V2_APP_ID,
-  API_V2_APP_KEY,
   API_V2_PLATFORM,
   API_V2_APP_VERSION,
   GUEST_TOKEN_TTL_MS,
   REQUEST_TIMEOUT_MS,
 } from "./config/constants";
+import type { Locale } from "@/lang";
 const STORAGE_KEY = "kaelis.guest-session";
 const V2_STORAGE_KEY = "kaelis.guest-session.v2";
 const DEVICE_ID_KEY = "kaelis.device-id";
@@ -83,8 +83,24 @@ async function createSession(): Promise<string> {
   return session.token;
 }
 
-async function createV2Session(): Promise<string> {
-  const locale = window.navigator?.language || "en-US";
+function getBrowserLocale(): Locale {
+  const language = window.navigator?.language.toLowerCase() ?? "en";
+  if (language.startsWith("ru")) return "ru";
+  if (language.startsWith("uk")) return "uk";
+  return "en";
+}
+
+function getBrowserOsName(): string {
+  const { platform, userAgent, maxTouchPoints } = window.navigator;
+  if (/android/i.test(userAgent)) return "Android";
+  if (/iPhone|iPad|iPod/i.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1)) return "iOS";
+  if (/Win/i.test(platform)) return "Windows";
+  if (/Mac/i.test(platform)) return "macOS";
+  if (/Linux/i.test(platform)) return "Linux";
+  return "unknown";
+}
+
+async function createV2SessionForLocale(locale: Locale): Promise<string> {
   const deviceId = getV2DeviceId();
   const response = await fetch(`${API_BASE}/session/bootstrap`, {
     method: "POST",
@@ -94,19 +110,14 @@ async function createV2Session(): Promise<string> {
       "Accept-Language": locale,
       "X-Platform": API_V2_PLATFORM,
       "X-Device-Id": deviceId,
-      "X-App-Key": API_V2_APP_KEY,
       "X-App-Id": API_V2_APP_ID,
       "X-App-Build": API_V2_APP_BUILD,
       "X-App-Version": API_V2_APP_VERSION,
     },
     body: JSON.stringify({
-      device_model: "unknown",
-      os_name: "Web",
-      os_version: "unknown",
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+      os_name: getBrowserOsName(),
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
       locale,
-      idfv_hash: null,
-      app_set_id_hash: null,
     }),
     cache: "no-store",
     // Protected previews require the site's access cookie as well.
@@ -162,15 +173,16 @@ export async function getGuestToken(): Promise<string> {
 }
 
 /** v2 bootstrap session; keep separate until the remaining API routes move to v2. */
-export async function getV2GuestToken(): Promise<string> {
+export async function getV2GuestToken(locale?: Locale): Promise<string> {
   if (typeof window === "undefined") {
     throw new Error("Guest authorization requires a browser");
   }
+  const sessionLocale = locale ?? getBrowserLocale();
   const session = readSession(V2_STORAGE_KEY);
   if (session) return session.token;
 
   if (!pendingV2Session) {
-    const initialize = async () => readSession(V2_STORAGE_KEY)?.token ?? createV2Session();
+    const initialize = async () => readSession(V2_STORAGE_KEY)?.token ?? createV2SessionForLocale(sessionLocale);
     const initializeWithLock = async (): Promise<string> => {
       if (window.navigator?.locks) {
         return await window.navigator.locks.request(V2_STORAGE_KEY, initialize);
@@ -202,7 +214,6 @@ export async function apiV2Fetch(path: string, init: ApiV2RequestInit = {}): Pro
   headers.set("Authorization", `Bearer ${token}`);
   headers.set("X-Platform", API_V2_PLATFORM);
   headers.set("X-Device-Id", getV2DeviceId());
-  headers.set("X-App-Key", API_V2_APP_KEY);
   headers.set("X-App-Id", API_V2_APP_ID);
   headers.set("X-App-Build", API_V2_APP_BUILD);
   headers.set("X-App-Version", API_V2_APP_VERSION);

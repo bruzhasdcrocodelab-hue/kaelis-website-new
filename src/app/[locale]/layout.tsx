@@ -62,7 +62,7 @@ export default async function LocaleLayout({ children, params }: {
         url,
         inLanguage: language,
       }} />
-      <GuestAuth />
+      <GuestAuth locale={language} />
       <SiteProviders locale={language}>{children}</SiteProviders>
       <AnalyticsBootstrap measurementId={GOOGLE_ANALYTICS_ID} />
     </body>

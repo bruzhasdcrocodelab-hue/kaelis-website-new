@@ -1,11 +1,10 @@
 export const API_BASE = "/api/kaelis";
 export const API_V2_PROXY_BASE = `${API_BASE}/v2`;
 export const API_PLATFORM = "site";
-export const API_V2_PLATFORM = "web";
-export const API_V2_APP_KEY = "unknown";
-export const API_V2_APP_ID = "unknown";
-export const API_V2_APP_BUILD = "1";
-export const API_V2_APP_VERSION = "1.0.0";
+export const API_V2_PLATFORM = "site";
+export const API_V2_APP_ID = "kaelisai.com";
+export const API_V2_APP_BUILD = process.env.NEXT_PUBLIC_APP_BUILD || "0.1.0";
+export const API_V2_APP_VERSION = "2";
 export const REQUEST_TIMEOUT_MS = 30000;
 export const GUEST_TOKEN_TTL_MS = 86400000;
 export const SOCKET_TIMEOUT_MS = 15000;

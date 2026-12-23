@@ -34,12 +34,12 @@
 Новый v2 контракт из рабочего приложения `Kaelis-2.0` и проверенного staging ответа:
 
 - `POST /api/v2/session/bootstrap`;
-- JSON body: `device_model`, `os_name`, `os_version`, `timezone`, `locale`, `idfv_hash`, `app_set_id_hash`;
-- заголовки платформы/устройства/приложения, включая `X-Platform`, `X-Device-Id`, `X-App-Key`, `X-App-Id`, `X-App-Build`, `X-App-Version`;
+- JSON body: `os_name`, `timezone`, `locale`;
+- заголовки `X-Platform: site`, `X-Device-Id`, `X-App-Id: kaelisai.com`, `X-App-Build` (версия сайта) и `X-App-Version: 2`;
 - успешный ответ `201` — прямой объект с `token_type`, `access_token`, `account` (без `data` конверта); ID берётся из `account.id`;
 - срок действия не возвращён; клиент пока применяет TTL 24 часа.
 
-В v2 сессию сохранять отдельно от v1. Живая проверка показала, что v1 каталог отвечает `403` на v2 токен. Поэтому `apiFetch`, текущий WebSocket и серверная загрузка каталога пока используют v1 сессию. Удалять эту совместимость после миграции зависимых контрактов, не раньше.
+В v2 сессию сохранять отдельно от v1. Живая проверка показала, что v1 каталог отвечает `403` на v2 токен. Сейчас `GuestAuth` при старте создаёт только v2-сессию; WebSocket и серверная загрузка каталога также используют v2. `apiFetch` и v1-сессия оставлены как совместимость для возможных legacy-вызовов.
 
 ### 2. Каталог категорий и раскладов
 
@@ -103,7 +103,7 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 
 | Статус | Метод и endpoint | Назначение | Основной код |
 |---|---|---|---|
-| Ожидает полного перехода | `POST /api/user/anonymous` | v1 сессия для старых маршрутов | `src/lib/api.ts`, `src/lib/categories/server.ts` |
+| Legacy-совместимость | `POST /api/user/anonymous` | v1 сессия для возможных старых вызовов; не запускается при старте сайта | `src/lib/api.ts` |
 | Реализован, ждёт ручной проверки | `POST /api/v2/session/bootstrap` | Отдельная v2 сессия | `src/lib/api.ts`, `src/components/GuestAuth.tsx`, `next.config.ts` |
 | Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/categories` | Категории | `src/lib/categories/catalog.ts`, `src/lib/categories/server.ts`, `scripts/verify-public-catalog.mjs` |
 | Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/tarot/spreads?category_id=…` | Расклады категории и агрегированный список | `src/lib/categories/catalog.ts`, `src/lib/categories/server.ts`, `scripts/verify-public-catalog.mjs` |
@@ -114,7 +114,7 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 | Реализован по контракту; staging retest ждёт backend | v2 `GET /api/v2/configuration` | Reverb host/key/TLS, auth, channel prefix, event | `src/lib/tarot/socket.ts` |
 | Реализован по контракту; staging retest ждёт backend | v2 `POST /api/v2/broadcasting/auth` | Авторизация приватного канала аккаунта | `src/lib/tarot/socket.ts`, `next.config.ts` |
 
-Общие заголовки защищённых запросов сейчас: `Authorization: Bearer …`, `Accept: application/json`, `Accept-Language` и `X-Platform: site`. Браузерный префикс `/api/kaelis` переписывается Next.js на backend-путь `/api/*`; серверные запросы каталога обращаются к backend напрямую.
+Общие заголовки защищённых запросов сейчас: `Authorization: Bearer …`, `Accept: application/json`, `Accept-Language`, `X-Platform: site`, `X-Device-Id`, `X-App-Id`, `X-App-Build` и `X-App-Version`. Браузерный префикс `/api/kaelis` переписывается Next.js на backend-путь `/api/*`; серверные запросы каталога обращаются к backend напрямую. Для браузерной bootstrap-сессии `os_name` определяется через JS, а часовой пояс берётся из IANA timezone устройства. Серверный bootstrap для build-каталога не имеет доступа к устройству посетителя и использует общие значения.
 
 ## Журнал
 
@@ -148,3 +148,4 @@ v2 ответ содержит `spread` (а не `tarot`), `cards`, `chat_id` и
 - **WebSocket v2 — тестовый статус:** mocked config, channel auth body/signature, event forwarding, reconnect/disconnect и отказ для чужого auth URL проверяются. Live Reverb/backend не проверен.
 - **Обязательная перепроверка после backend изменения:** получить v2 config, подписаться v2 guest на `channel_prefix + account.id`, подтвердить auth, получить событие ready/failed по reading ID и проверить polling при отключённом сокете.
 - **Следующий шаг миграции:** финальная интеграционная проверка полной цепочки v2; отдельно повторить все backend retests, ранее отложенные из-за `ONBOARDING_REQUIRED`.
+- **Bootstrap по уточнённому контракту сайта:** browser body сокращён до `os_name`, `timezone`, `locale`; `X-Platform` выставлен в `site`, `X-App-Id` — `kaelisai.com`, `X-App-Version` — `2`, `X-App-Build` берётся из `NEXT_PUBLIC_APP_BUILD` (по умолчанию `0.1.0`). Серверный bootstrap каталога обновлён с теми же app headers и сокращённым телом.

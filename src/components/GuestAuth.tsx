@@ -1,18 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { getGuestToken, getV2GuestToken } from "@/lib/api";
+import { getV2GuestToken } from "@/lib/api";
+import type { Locale } from "@/lang";
 
-export default function GuestAuth() {
+export default function GuestAuth({ locale }: { locale: Locale }) {
   useEffect(() => {
-    void getGuestToken().catch(() => {
-      // Keep the page usable; the next API call will retry and expose its error.
-      console.error("Guest authorization failed. The next API request will retry.");
-    });
-    void getV2GuestToken().catch(() => {
+    void getV2GuestToken(locale).catch(() => {
       console.error("V2 guest bootstrap failed.");
     });
-  }, []);
+  }, [locale]);
 
   return null;
 }
