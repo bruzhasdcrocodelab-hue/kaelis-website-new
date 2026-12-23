@@ -93,7 +93,7 @@ export default function AnimatedCardFront({ active, visible, warm, suspended, as
           src={assets.poster}
           alt=""
           fill
-          sizes="165px"
+          unoptimized
           loading="eager"
         />
       )}
