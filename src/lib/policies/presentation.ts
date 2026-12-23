@@ -25,20 +25,6 @@ export function slicePolicySpans(block: PolicyBlock, start: number, end = Infini
   });
 }
 
-export function withoutContactDetails(block: PolicyBlock): PolicyBlock {
-  const text = block.children.map(span => span.text).join("");
-  if (!/^(Contact Us|Свяжитесь с нами|Зв'яжіться з нами)/.test(text)) return block;
-  const match = /(?:Maksim Shamkou|Максим Шамко)\s*info\.kaelis@gmail\.com/.exec(text);
-  if (!match) return block;
-  return {
-    ...block,
-    children: [
-      ...slicePolicySpans(block, 0, match.index),
-      ...slicePolicySpans(block, match.index + match[0].length).map(span => ({ ...span, _key: span._key + "-after-contact" })),
-    ],
-  };
-}
-
 export function numberedHeadingLength(block: PolicyBlock) {
   const text = block.children.map(span => span.text).join("");
   if (joinedHeadings[block._key]) return joinedHeadings[block._key].length;

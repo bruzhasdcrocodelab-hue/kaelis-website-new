@@ -16,7 +16,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Kaelis AI: Tarot & Astrology («Aplicación», «nosotros») respeta la privacidad de los jóvenes. Proteger los datos personales de los menores es especialmente importante para nosotros.",
+            "text": "Kaelis AI: Tarot & Astrology respeta la privacidad de los jóvenes. Proteger los datos personales de los menores es especialmente importante para nosotros.",
             "marks": []
           }
         ],
@@ -48,7 +48,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación está destinada exclusivamente a personas mayores de edad, a partir de los 18 años.",
+            "text": "El Servicio está destinado exclusivamente a personas mayores de edad, a partir de los 18 años.",
             "marks": []
           }
         ],
@@ -214,7 +214,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación no se dirige a menores de 18 años y está expresamente reservada a personas adultas.",
+            "text": "El Servicio no se dirige a menores de 18 años y está expresamente reservado a personas adultas.",
             "marks": []
           }
         ],
@@ -238,7 +238,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": "\nPodemos actualizar esta política si lo exigen la ley o las normas de la plataforma. Publicaremos los cambios en la Aplicación y en nuestro sitio web.",
+            "text": "\nPodemos actualizar esta política si lo exigen la ley. Publicaremos los cambios en nuestro sitio web.",
             "marks": []
           }
         ],
@@ -290,7 +290,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Te damos la bienvenida a Kaelis AI: Tarot & Astrology («Aplicación»). Estas condiciones de uso («Condiciones») constituyen un acuerdo legal entre tú («usuario») y Maksim Shamkou («Empresa», «nosotros»). Al descargar, abrir o utilizar la Aplicación, aceptas las Condiciones. Si no estás de acuerdo, no la utilices.",
+            "text": "Te damos la bienvenida a Kaelis AI: Tarot & Astrology («Servicio»). Estas condiciones de uso («Condiciones») constituyen un acuerdo legal entre tú («usuario») y Kaelis AI («Empresa», «nosotros»). Al acceder al Servicio o utilizarlo, aceptas las Condiciones. Si no estás de acuerdo, no lo utilices.",
             "marks": []
           }
         ],
@@ -322,7 +322,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación está destinada a personas de 18 años o más.",
+            "text": "El Servicio está destinado a personas de 18 años o más.",
             "marks": []
           }
         ],
@@ -338,7 +338,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Al utilizar la Aplicación confirmas que tienes al menos 18 años.",
+            "text": "Al utilizar el Servicio confirmas que tienes al menos 18 años.",
             "marks": []
           }
         ],
@@ -362,7 +362,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": "\nTe concedemos una licencia limitada, no exclusiva, intransferible y revocable para utilizar la Aplicación con fines personales y no comerciales conforme a estas Condiciones.",
+            "text": "\nTe concedemos una licencia limitada, no exclusiva, intransferible y revocable para utilizar el Servicio con fines personales y no comerciales conforme a estas Condiciones.",
             "marks": []
           }
         ],
@@ -402,7 +402,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Copiar, modificar o crear obras derivadas de la Aplicación.",
+            "text": "Copiar, modificar o crear obras derivadas del Servicio.",
             "marks": []
           }
         ],
@@ -434,7 +434,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Utilizar la Aplicación con fines ilícitos o perjudiciales.",
+            "text": "Utilizar el Servicio con fines ilícitos o perjudiciales.",
             "marks": []
           }
         ],
@@ -450,7 +450,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Interferir en el funcionamiento, los servidores o la seguridad de la Aplicación.",
+            "text": "Interferir en el funcionamiento, los servidores o la seguridad del Servicio.",
             "marks": []
           }
         ],
@@ -484,23 +484,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación ofrece funciones gratuitas y suscripciones mensuales o anuales que se renuevan automáticamente.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "c08ed581b0b6-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Las suscripciones se cobran a través de Apple App Store y Google Play Billing.",
+            "text": "El Servicio ofrece funciones gratuitas y suscripciones mensuales o anuales que se renuevan automáticamente.",
             "marks": []
           }
         ],
@@ -532,23 +516,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Puedes gestionar o cancelar las suscripciones en los ajustes de tu cuenta de Apple ID o Google Play.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "a65542c6c453-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Los reembolsos se rigen por las normas de Apple y Google. No tramitamos directamente pagos ni reembolsos.",
+            "text": "Consulta nuestra Política de reembolsos y suscripciones para saber cómo gestionar tu suscripción y solicitar un reembolso.",
             "marks": []
           }
         ],
@@ -582,7 +550,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Puedes guardar preguntas, anotaciones de diario y tiradas en la Aplicación.",
+            "text": "Puedes guardar preguntas, anotaciones de diario y tiradas en el Servicio.",
             "marks": []
           }
         ],
@@ -598,7 +566,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Conservas la titularidad de tu contenido. Al usar la Aplicación, nos concedes una licencia limitada para almacenarlo, tratarlo y mostrarlo únicamente con el fin de ofrecer las funciones de la Aplicación.",
+            "text": "Conservas la titularidad de tu contenido. Al usar el Servicio, nos concedes una licencia limitada para almacenarlo, tratarlo y mostrarlo únicamente con el fin de ofrecer las funciones del Servicio.",
             "marks": []
           }
         ],
@@ -648,7 +616,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación ofrece contenidos sobre estilo de vida, entretenimiento y autoconocimiento.",
+            "text": "El Servicio ofrece contenidos sobre estilo de vida, entretenimiento y autoconocimiento.",
             "marks": []
           }
         ],
@@ -680,7 +648,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "No debes basar en la Aplicación decisiones sobre salud, finanzas o cuestiones jurídicas.",
+            "text": "No debes basar en el Servicio decisiones sobre salud, finanzas o cuestiones jurídicas.",
             "marks": []
           }
         ],
@@ -720,7 +688,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "No respondemos por daños indirectos, incidentales, especiales o consecuenciales derivados del uso de la Aplicación.",
+            "text": "No respondemos por daños indirectos, incidentales, especiales o consecuenciales derivados del uso del Servicio.",
             "marks": []
           }
         ],
@@ -736,7 +704,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Nuestra responsabilidad total no superará el importe abonado, en su caso, por usar la Aplicación durante los últimos 12 meses.",
+            "text": "Nuestra responsabilidad total no superará el importe abonado, en su caso, por usar el Servicio durante los últimos 12 meses.",
             "marks": []
           }
         ],
@@ -850,7 +818,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": "\nPodemos actualizar las Condiciones periódicamente. Si hay cambios sustanciales, te avisaremos en la Aplicación o por correo electrónico. Si sigues usando la Aplicación tras los cambios, se entenderá que aceptas las nuevas Condiciones.",
+            "text": "\nPodemos actualizar las Condiciones periódicamente. Si hay cambios sustanciales, te avisaremos en nuestro sitio web o por correo electrónico. Si sigues usando el Servicio tras los cambios, se entenderá que aceptas las nuevas Condiciones.",
             "marks": []
           }
         ],
@@ -902,7 +870,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La aplicación Kaelis AI: Tarot & Astrology («Aplicación») ofrece un espacio seguro y respetuoso para el autoconocimiento y el entretenimiento. Al utilizarla, aceptas las siguientes reglas sobre el contenido generado por los usuarios.",
+            "text": "Kaelis AI: Tarot & Astrology («Servicio») ofrece un espacio seguro y respetuoso para el autoconocimiento y el entretenimiento. Al utilizar el Servicio, aceptas las siguientes reglas sobre el contenido generado por los usuarios.",
             "marks": []
           }
         ],
@@ -934,7 +902,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Puedes guardar preguntas de tarot, tiradas, entradas de diario y otras notas personales en la Aplicación.",
+            "text": "Puedes guardar preguntas de tarot, tiradas, entradas de diario y otras notas personales en el Servicio.",
             "marks": []
           }
         ],
@@ -950,7 +918,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Conservas la titularidad de tu contenido. Nos concedes una licencia limitada para almacenarlo, tratarlo y mostrarlo únicamente con el fin de ofrecer las funciones de la Aplicación.",
+            "text": "Conservas la titularidad de tu contenido. Nos concedes una licencia limitada para almacenarlo, tratarlo y mostrarlo únicamente con el fin de ofrecer las funciones del Servicio.",
             "marks": []
           }
         ],
@@ -1178,7 +1146,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "No somos responsables del contenido que los usuarios guarden en la Aplicación.",
+            "text": "No somos responsables del contenido que los usuarios guarden en el Servicio.",
             "marks": []
           }
         ],
@@ -1218,7 +1186,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": "\nPodemos actualizar esta Política periódicamente. Si hay cambios sustanciales, informaremos a los usuarios en la Aplicación o por correo electrónico.",
+            "text": "\nPodemos actualizar esta Política periódicamente. Si hay cambios sustanciales, informaremos a los usuarios en nuestro sitio web o por correo electrónico.",
             "marks": []
           }
         ],
@@ -1264,7 +1232,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Este Contrato de licencia de usuario final («Contrato») se celebra entre tú («Usuario») y Maksim Shamkou («Empresa», «nosotros») en relación con el uso de la aplicación móvil Kaelis AI: Tarot & Astrology («Aplicación»). Al descargar, instalar o usar la Aplicación, aceptas quedar sujeto a este Contrato.",
+            "text": "Este Contrato de licencia de usuario final («Contrato») se celebra entre tú («Usuario») y Kaelis AI («Empresa», «nosotros») en relación con el uso del servicio Kaelis AI: Tarot & Astrology («Servicio»). Al usar el Servicio, aceptas quedar sujeto a este Contrato.",
             "marks": []
           }
         ],
@@ -1296,7 +1264,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Te concedemos una licencia limitada, no exclusiva, intransferible y revocable para usar la Aplicación con fines personales no comerciales conforme a este Contrato.",
+            "text": "Te concedemos una licencia limitada, no exclusiva, intransferible y revocable para usar el Servicio con fines personales no comerciales conforme a este Contrato.",
             "marks": []
           }
         ],
@@ -1312,7 +1280,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "No adquieres ningún derecho de propiedad sobre la Aplicación.",
+            "text": "No adquieres ningún derecho de propiedad sobre el Servicio.",
             "marks": []
           }
         ],
@@ -1352,7 +1320,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Copiar, reproducir, modificar o distribuir la Aplicación o cualquiera de sus partes.",
+            "text": "Copiar, reproducir, modificar o distribuir el Servicio o cualquiera de sus partes.",
             "marks": []
           }
         ],
@@ -1384,7 +1352,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Alquilar, arrendar, vender, sublicenciar o transferir la Aplicación.",
+            "text": "Alquilar, arrendar, vender, sublicenciar o transferir el Servicio.",
             "marks": []
           }
         ],
@@ -1400,7 +1368,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Utilizar la Aplicación con fines ilícitos o infringiendo las leyes aplicables.",
+            "text": "Utilizar el Servicio con fines ilícitos o infringiendo las leyes aplicables.",
             "marks": []
           }
         ],
@@ -1434,7 +1402,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación y todos sus derechos de propiedad intelectual son y seguirán siendo propiedad exclusiva de la Empresa.",
+            "text": "El Servicio y todos sus derechos de propiedad intelectual son y seguirán siendo propiedad exclusiva de la Empresa.",
             "marks": []
           }
         ],
@@ -1534,7 +1502,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación solo ofrece servicios de estilo de vida y entretenimiento.",
+            "text": "El Servicio solo ofrece servicios de estilo de vida y entretenimiento.",
             "marks": []
           }
         ],
@@ -1566,7 +1534,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Utilizas la Aplicación por tu cuenta y riesgo.",
+            "text": "Utilizas el Servicio por tu cuenta y riesgo.",
             "marks": []
           }
         ],
@@ -1622,7 +1590,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Nuestra responsabilidad total se limita al importe abonado, en su caso, por usar la Aplicación en los últimos 12 meses.",
+            "text": "Nuestra responsabilidad total se limita al importe abonado, en su caso, por usar el Servicio en los últimos 12 meses.",
             "marks": []
           }
         ],
@@ -1688,7 +1656,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Al finalizar el Contrato, debes dejar de usar la Aplicación y eliminar todas las copias.",
+            "text": "Al finalizar el Contrato, debes dejar de usar el Servicio.",
             "marks": []
           }
         ],
@@ -1790,7 +1758,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Esta política explica cómo funcionan las suscripciones, renovaciones, cancelaciones y reembolsos en Kaelis AI: Tarot & Astrology («Aplicación»).",
+            "text": "Esta política explica cómo funcionan las suscripciones, renovaciones, cancelaciones y reembolsos en Kaelis AI: Tarot & Astrology («Servicio»).",
             "marks": []
           }
         ],
@@ -1822,7 +1790,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación usa un modelo freemium: funciones básicas gratuitas y suscripciones de pago opcionales, mensuales o anuales.",
+            "text": "El Servicio usa un modelo freemium: funciones básicas gratuitas y suscripciones de pago opcionales, mensuales o anuales.",
             "marks": []
           }
         ],
@@ -1839,22 +1807,6 @@
             "_key": "1",
             "_type": "span",
             "text": "Las suscripciones de pago desbloquean funciones prémium, como tiradas de tarot y lecturas astrológicas ampliadas, diversos estilos de interpretación y análisis personalizados.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "e9cc412fe239-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Todas las suscripciones se gestionan a través de Apple App Store o Google Play Store.",
             "marks": []
           }
         ],
@@ -1978,44 +1930,12 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": "\nPuedes gestionar o cancelar tu suscripción en cualquier momento:",
+            "text": "\nPuedes gestionar o cancelar tu suscripción en cualquier momento.",
             "marks": []
           }
         ],
         "level": 1,
         "listItem": "number",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "effd9348a819-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "iOS (Apple App Store): abre Ajustes → Apple ID → Suscripciones.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "2abe8acc4726-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Android (Google Play): abre Google Play Store → Perfil → Pagos y suscripciones.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
         "markDefs": [],
         "style": "normal"
       },
@@ -2038,111 +1958,19 @@
         "style": "normal"
       },
       {
-        "_key": "65dec346bbf0-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Todos los pagos y reembolsos se tramitan directamente a través de Apple App Store y Google Play Billing.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "40334702a1a3-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "No podemos emitir reembolsos ni resolver disputas de facturación por nuestra cuenta.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
         "_key": "bdb2d04b3adc-es",
         "_type": "block",
         "children": [
           {
             "_key": "1",
             "_type": "span",
-            "text": "Para solicitar un reembolso, utiliza estos enlaces:",
+            "text": "Si tienes preguntas sobre un reembolso, utiliza los datos de contacto que figuran más abajo.",
             "marks": []
           }
         ],
         "level": 2,
         "listItem": "bullet",
         "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "d8187a5514cc-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Apple: ",
-            "marks": []
-          },
-          {
-            "_key": "2",
-            "_type": "span",
-            "text": "https://support.apple.com/en-us/HT204084",
-            "marks": [
-              "e6ca7e27aa38"
-            ]
-          }
-        ],
-        "level": 3,
-        "listItem": "bullet",
-        "markDefs": [
-          {
-            "_key": "e6ca7e27aa38",
-            "_type": "link",
-            "href": "https://support.apple.com/en-us/HT204084"
-          }
-        ],
-        "style": "normal"
-      },
-      {
-        "_key": "b80a0b457084-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Google: ",
-            "marks": []
-          },
-          {
-            "_key": "2",
-            "_type": "span",
-            "text": "https://support.google.com/googleplay/answer/2479637",
-            "marks": [
-              "0e8a9c0738ad"
-            ]
-          }
-        ],
-        "level": 3,
-        "listItem": "bullet",
-        "markDefs": [
-          {
-            "_key": "0e8a9c0738ad",
-            "_type": "link",
-            "href": "https://support.google.com/googleplay/answer/2479637"
-          }
-        ],
         "style": "normal"
       },
       {
@@ -2220,7 +2048,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Si el precio cambia, Apple o Google te avisarán antes del siguiente ciclo de facturación.",
+            "text": "Si el precio cambia, recibirás un aviso antes del siguiente ciclo de facturación.",
             "marks": []
           }
         ],
@@ -2272,7 +2100,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Esta política explica cómo Maksim Shamkou («Empresa», «nosotros») recopila, utiliza, almacena y protege tus datos personales cuando usas la aplicación móvil Kaelis AI: Tarot & Astrology («Aplicación»).",
+            "text": "Esta política explica cómo Kaelis AI («Empresa», «nosotros») recopila, utiliza, almacena y protege tus datos personales cuando usas el servicio Kaelis AI: Tarot & Astrology («Servicio»).",
             "marks": []
           }
         ],
@@ -2308,7 +2136,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": "\nAl usar la Aplicación, podemos recopilar las siguientes categorías de datos:",
+            "text": "\nAl usar el Servicio, podemos recopilar las siguientes categorías de datos:",
             "marks": []
           }
         ],
@@ -2380,7 +2208,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": " preguntas al tarot, tiradas, entradas del diario, preferencias de idioma y estilo y comportamiento en la Aplicación.",
+            "text": " preguntas al tarot, tiradas, entradas del diario, preferencias de idioma y estilo y comportamiento en el Servicio.",
             "marks": []
           }
         ],
@@ -2404,7 +2232,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": " modelo, versión del sistema operativo, token de notificaciones push e identificadores analíticos de la Aplicación.",
+            "text": " modelo, versión del sistema operativo, token de notificaciones push e identificadores analíticos del Servicio.",
             "marks": []
           }
         ],
@@ -2420,7 +2248,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Datos de pago:",
+            "text": "Datos de pago: tratados por proveedores de servicios de pago.",
             "marks": [
               "strong"
             ]
@@ -2428,7 +2256,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": " los tratan Apple App Store y Google Play Billing. No almacenamos los datos de pago.",
+            "text": " No conservamos los datos de pago.",
             "marks": []
           }
         ],
@@ -2516,7 +2344,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Mejorar la Aplicación mediante análisis de uso.",
+            "text": "Mejorar el Servicio mediante análisis de uso.",
             "marks": []
           }
         ],
@@ -2708,7 +2536,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "Proveedores de servicios de pago (Apple, Google).",
+            "text": "Proveedores de servicios de pago.",
             "marks": []
           }
         ],
@@ -2958,7 +2786,7 @@
           {
             "_key": "1",
             "_type": "span",
-            "text": "La Aplicación no se dirige a menores de 18 años.",
+            "text": "El Servicio no se dirige a menores de 18 años.",
             "marks": []
           }
         ],
@@ -3108,22 +2936,6 @@
         "style": "normal"
       },
       {
-        "_key": "23f04f58decc-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Apple App Store y Google Play Billing gestionan las suscripciones.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
         "_key": "3f88e5e43166-es",
         "_type": "block",
         "children": [
@@ -3131,22 +2943,6 @@
             "_key": "1",
             "_type": "span",
             "text": "No tratamos ni guardamos datos de tarjetas de crédito.",
-            "marks": []
-          }
-        ],
-        "level": 2,
-        "listItem": "bullet",
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "ab7c11accb66-es",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "1",
-            "_type": "span",
-            "text": "Los reembolsos y cancelaciones deben gestionarse a través de Apple o Google según sus políticas.",
             "marks": []
           }
         ],
@@ -3170,7 +2966,7 @@
           {
             "_key": "2",
             "_type": "span",
-            "text": "\nPodemos actualizar esta Política periódicamente. Si hay cambios sustanciales, informaremos a los usuarios en la Aplicación o por correo electrónico.",
+            "text": "\nPodemos actualizar esta Política periódicamente. Si hay cambios sustanciales, informaremos a los usuarios en nuestro sitio web o por correo electrónico.",
             "marks": []
           }
         ],

@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import type { PolicyBlock, PolicyDocument } from "@/lib/policies/content";
-import { numberedHeadingLength, slicePolicySpans, withoutContactDetails } from "@/lib/policies/presentation";
+import { numberedHeadingLength, slicePolicySpans } from "@/lib/policies/presentation";
 import styles from "./TermsArticleCard.module.css";
 
 export interface TermsArticleCardProps {
@@ -91,7 +91,6 @@ function renderBlocks(blocks: PolicyBlock[], contactPlate: ReactNode): ReactNode
 export default function TermsArticleCard({ policy }: TermsArticleCardProps) {
   const contactPlate = (
     <div className={styles.contactPlate}>
-      <p className={`font-instrument-base-emphasized ${styles.contactName}`}>{["ru", "uk"].includes(policy.language) ? "Максим Шамко" : "Maksim Shamkou"}</p>
       <a className={`font-instrument-sm ${styles.contactLine}`} href="mailto:info.kaelis@gmail.com">info.kaelis@gmail.com</a>
     </div>
   );
@@ -99,10 +98,7 @@ export default function TermsArticleCard({ policy }: TermsArticleCardProps) {
     <article className={`shadow-medium ${styles.card}`}>
       <p className={`font-instrument-xs ${styles.marker}`}>Kaelis AI {policy.title}</p>
       <div className={`font-instrument-base ${styles.body}`} data-policy-content>
-        {renderBlocks(
-          policy.content.map(withoutContactDetails).filter(block => block.children.some(span => span.text.trim())),
-          contactPlate
-        )}
+        {renderBlocks(policy.content, contactPlate)}
       </div>
     </article>
   );

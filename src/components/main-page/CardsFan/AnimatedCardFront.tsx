@@ -5,7 +5,17 @@ import Image from "next/image";
 import type { CardFrontAssets } from "./cardFrontAssets";
 import styles from "./AnimatedCardFront.module.css";
 
-export default function AnimatedCardFront({ active, visible, warm, suspended, assets }: { active: boolean; visible: boolean; warm: boolean; suspended: boolean; assets: CardFrontAssets }) {
+export default function AnimatedCardFront({
+  active, visible, warm, suspended, assets, posterReady, onPosterReady,
+}: {
+  active: boolean;
+  visible: boolean;
+  warm: boolean;
+  suspended: boolean;
+  assets: CardFrontAssets;
+  posterReady: boolean;
+  onPosterReady: () => void;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -33,7 +43,7 @@ export default function AnimatedCardFront({ active, visible, warm, suspended, as
     };
 
     const update = () => {
-      const shouldLoad = warm && inView && !reducedMotion.matches;
+      const shouldLoad = posterReady && warm && inView && !reducedMotion.matches;
       if (shouldLoad && !video.getAttribute("src")) {
         video.preload = "auto";
         video.src = assets.video;
@@ -83,11 +93,11 @@ export default function AnimatedCardFront({ active, visible, warm, suspended, as
       document.removeEventListener("visibilitychange", update);
       reducedMotion.removeEventListener("change", update);
     };
-  }, [active, assets.video, suspended, warm]);
+  }, [active, assets.video, posterReady, suspended, warm]);
 
   return (
     <div ref={rootRef} className={styles.front} style={{ opacity: visible ? 1 : 0 }} aria-hidden="true">
-      {(warm || visible) && (
+      {(warm || posterReady) && (
         <Image
           className={styles.layer}
           src={assets.poster}
@@ -95,6 +105,7 @@ export default function AnimatedCardFront({ active, visible, warm, suspended, as
           fill
           unoptimized
           loading="eager"
+          onLoad={onPosterReady}
         />
       )}
       <video

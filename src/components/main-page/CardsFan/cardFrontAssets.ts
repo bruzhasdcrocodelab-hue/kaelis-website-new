@@ -8,7 +8,7 @@ const cardFrontAssets = new Map<string, CardFrontAssets>(
     const root = `/images/cards/${slug}-motion/${slug}`;
     return [slug, {
       video: `${root}-motion.mp4`,
-      poster: `${root}-poster.png`,
+      poster: `${root}-poster.webp`,
     }];
   }),
 );
