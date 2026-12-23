@@ -8,6 +8,7 @@ import type { Dictionary, Locale } from "@/lang";
 import { useCategories } from "@/components/categories/CatalogProvider";
 import CatalogStatus from "@/components/categories/CatalogStatus";
 import { categoryHref } from "@/lib/categories/catalog";
+import { useAuthModal } from "@/components/global/AuthModal/AuthModalContext";
 import styles from "./MobileMenu.module.css";
 
 export interface MobileMenuProps {
@@ -33,6 +34,7 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const { state, retry } = useCategories();
+  const { openAuth } = useAuthModal();
   const categories = state.status === "success" ? state.data : [];
 
   useEffect(() => {
@@ -209,6 +211,10 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
               type="button"
               role="menuitem"
               className={`font-instrument-sm-emphasized ${styles.item} ${styles.account}`}
+              onClick={() => {
+                closeMenu();
+                openAuth();
+              }}
             >
               <Image
                 src="/images/auth/user-small.png"

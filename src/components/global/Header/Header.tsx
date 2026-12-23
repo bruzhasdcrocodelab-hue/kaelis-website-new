@@ -1,7 +1,7 @@
 import Link, { ReadingAnchor } from "@/components/reading/ReadingLink";
 import MainButton from "@/components/global/MainButton";
 import LanguageSelector from "@/components/global/LanguageSelector";
-import Image from "next/image";
+import AccountButton from "@/components/global/AuthModal/AccountButton";
 import type { Dictionary, Locale } from "@/lang";
 import styles from "./Header.module.css";
 import TarotSpreadsLink from "./TarotSpreadsLink";
@@ -58,20 +58,7 @@ export default function Header({ dictionary, locale }: HeaderProps) {
           <LanguageSelector
             locale={locale}
           />
-          <button
-            type="button"
-            aria-label={dictionary.account}
-            title={dictionary.account}
-            className={styles.account}
-          >
-            <Image
-              src="/images/auth/user.png"
-              alt=""
-              width={44}
-              height={44}
-              aria-hidden
-            />
-          </button>
+          <AccountButton label={dictionary.account} />
           <div className={styles.menu}>
             <MobileMenu dictionary={dictionary} locale={locale} />
           </div>
