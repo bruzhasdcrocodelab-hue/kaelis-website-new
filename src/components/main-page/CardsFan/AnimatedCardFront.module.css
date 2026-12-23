@@ -1,4 +1,5 @@
 .front {
+  /* The card back remains visible underneath while the poster and video load. */
   position: absolute;
   inset: 0;
   pointer-events: none;

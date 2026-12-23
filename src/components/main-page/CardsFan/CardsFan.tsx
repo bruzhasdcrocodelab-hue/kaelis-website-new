@@ -379,7 +379,6 @@ function FlippableCard({
               sizes={CARD_SIZES}
               loading="eager"
               fetchPriority="high"
-              style={{ visibility: showFront && frontAssets ? "hidden" : "visible" }}
             />
             {!showFront && <CardTitle title={card.alt} cardKey={card.key} side="back" />}
             {frontAssets && (
@@ -671,7 +670,6 @@ function MobileFlippableCard({
             alt={card.alt}
             fill
             sizes={CARD_SIZES}
-            style={{ visibility: showFront && frontAssets ? "hidden" : "visible" }}
           />
           {!showFront && card.slug && <CardTitle title={card.alt} cardKey={card.key} side="back" />}
           {frontAssets && (
