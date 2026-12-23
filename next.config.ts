@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: `/:locale(${urlLocales.join("|")})/contacts`,
+        destination: "/:locale",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
