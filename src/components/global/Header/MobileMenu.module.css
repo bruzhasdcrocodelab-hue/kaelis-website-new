@@ -94,10 +94,34 @@
 
 .accountIcon {
   display: block;
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
+}
+
+.accountLabel {
+  composes: stroke from "../GradientStroke/GradientStroke.module.css";
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1.1px solid transparent;
+  border-radius: 30px;
+  color: var(--color-pink);
+}
+
+.accountChevron {
+  width: 7px;
+  height: 12px;
+  flex: 0 0 7px;
+  background-image: url("/icons/gradient-arrow-right.svg");
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .tarotReading {

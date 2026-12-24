@@ -217,14 +217,17 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
               }}
             >
               <Image
-                src="/images/auth/user-small.png"
+                src="/images/auth/user-small.svg"
                 alt=""
-                width={24}
-                height={24}
+                width={40}
+                height={40}
                 aria-hidden
                 className={styles.accountIcon}
               />
-              <span>{dictionary.account}</span>
+              <span className={styles.accountLabel}>
+                <span>{dictionary.account}</span>
+                <span className={styles.accountChevron} aria-hidden />
+              </span>
             </button>
             <div className={styles.divider} />
             <Link
