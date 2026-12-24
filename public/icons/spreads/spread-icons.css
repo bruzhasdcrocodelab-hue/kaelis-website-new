@@ -180,11 +180,15 @@
 #category-spreads a[href$="/tarot/soul-path/our-souls"],
 #category-spreads a[href$="/tarot/soul-path/our-souls/"] { --spread-icon: url("./soul-path/our-souls.svg"); }
 #category-spreads [data-spread-id="61"],
-#category-spreads a[href$="/tarot/answer/celtic-cross"],
-#category-spreads a[href$="/tarot/answer/celtic-cross/"] { --spread-icon: url("./answer/celtic-cross.svg"); }
+#category-spreads a[href$="/tarot/instant-answer/celtic-cross"],
+#category-spreads a[href$="/tarot/instant-answer/celtic-cross/"] {
+  --spread-icon: url("./instant-answer/celtic-cross.svg");
+}
 #category-spreads [data-spread-id="62"],
-#category-spreads a[href$="/tarot/answer/triplet"],
-#category-spreads a[href$="/tarot/answer/triplet/"] { --spread-icon: url("./answer/triplet.svg"); }
+#category-spreads a[href$="/tarot/instant-answer/triplet"],
+#category-spreads a[href$="/tarot/instant-answer/triplet/"] {
+  --spread-icon: url("./instant-answer/triplet.svg");
+}
 
 #category-spreads .KM5wVa_iconGlyph,
 #category-spreads [data-spread-glyph] {

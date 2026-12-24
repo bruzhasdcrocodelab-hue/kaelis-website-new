@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "@/components/reading/ReadingLink";
 import type { Dictionary, Locale } from "@/lang";
 import { localizedHref } from "@/lib/routing";
-import { cardCount, categoryHref, defaultSpreadSlug, resolveCatalogPath, type CatalogState } from "@/lib/categories/catalog";
+import { cardCount, categoryHref, defaultSpreadSlug, redirectsDefaultSpread, resolveCatalogPath, type CatalogState } from "@/lib/categories/catalog";
 import { useAllSpreads, useCategories, useSpreads } from "@/components/categories/CatalogProvider";
 import CatalogStatus from "@/components/categories/CatalogStatus";
 import Header from "@/components/global/Header";
@@ -44,7 +44,7 @@ function useLastCatalog<T>(state: CatalogState<T>, scope: string) {
 }
 
 export default function CategoryPageView(props: CategoryPageViewProps) {
-  // A new route starts a new reading, including a category's default spread route.
+  // A new route starts a new reading.
   return <ReadingNavigationProvider key={props.path.join("/")} dictionary={props.dictionary.readingConfirmation}>
     <CategoryPageContent {...props} />
   </ReadingNavigationProvider>;
@@ -66,16 +66,23 @@ function CategoryPageContent({
   const category = categories.state.status === "success" ? categories.state.data.find((item) => item.slug === path[0]) : undefined;
   const spreadRequest = useSpreads(category?.id);
   const spreads = { ...spreadRequest, state: useLastCatalog(spreadRequest.state, `${pathKey}:${category?.id}`) };
-  const defaultSlug = path.length === 1 && category && spreads.state.status === "success"
-    ? defaultSpreadSlug(category.slug, spreads.state.data) : undefined;
-  const needsDefaultSpread = defaultSlug !== undefined && spreads.state.status === "success"
+  const defaultSlug = category && spreads.state.status === "success"
+    ? defaultSpreadSlug(category.slug, spreads.state.data)
+    : undefined;
+  const needsDefaultSpread = path.length === 1 && defaultSlug !== undefined && spreads.state.status === "success"
     && !spreads.state.data.some((item) => item.slug === defaultSlug);
   const allSpreadsRequest = useAllSpreads(needsDefaultSpread);
   const allSpreads = { ...allSpreadsRequest, state: useLastCatalog(allSpreadsRequest.state, `${pathKey}:${category?.id}`) };
   const defaultSpread = allSpreads.state.status === "success" ? allSpreads.state.data.find((item) => item.slug === defaultSlug) : undefined;
   const resolved = categories.state.status === "success" && spreads.state.status === "success"
     ? resolveCatalogPath(categories.state.data, spreads.state.data, path, defaultSpread) : null;
-  const hasMultipleSpreads = spreads.state.status === "success" && spreads.state.data.length > 1;
+  const hiddenSpreadSlug = category && redirectsDefaultSpread(category.slug) ? defaultSlug : undefined;
+  const sectionSpreads = spreads.state.status === "success"
+    ? spreads.state.data.filter((spread) => spread.slug !== hiddenSpreadSlug)
+    : [];
+  const showSpreadsSection = spreads.state.status === "success"
+    && spreads.state.data.length > 1
+    && sectionSpreads.length > 0;
   const current = path.length === 2 ? resolved?.spread : category;
   const categoryName = category?.name ?? "";
   const currentName = current?.name ?? "";
@@ -150,7 +157,7 @@ function CategoryPageContent({
                     returnLabel={returnLabel}
                     hero={content.hero}
                     exploreLabel={resolved ? dictionary.categoryCopy.explore.replace("{name}", resolved.category.name) : undefined}
-                    scrollTargetId={hasMultipleSpreads ? "category-spreads" : "category-learning"}
+                    scrollTargetId={showSpreadsSection ? "category-spreads" : "category-learning"}
                   />
                 </div>
                 {resolved?.spread && <CategoryAskBlock dictionary={dictionary} locale={locale} categoryId={resolved.category.id} spreadId={resolved.spread.id} exampleQuestions={content.exampleQuestions} categoryLabel={resolved.category.name} onReadingStarted={setReadingActive} onReadingStart={() => setScrollToReading(true)} />}
@@ -172,7 +179,17 @@ function CategoryPageContent({
         )}
         {!status && !needsDefaultSpread && resolved && !resolved.spread && <CatalogStatus locale={locale} status="empty" />}
         {!status && resolved && spreads.state.status === "success" && <>
-          {hasMultipleSpreads && <CategorySpreadsSection locale={locale} categorySlug={resolved.category.slug} categoryName={resolved.category.name} spreads={spreads.state.data} currentSlug={path.length === 2 ? resolved.spread?.slug : undefined} section={content.spreadsSection} cards={spreadCards} />}
+          {showSpreadsSection && (
+            <CategorySpreadsSection
+              locale={locale}
+              categorySlug={resolved.category.slug}
+              categoryName={resolved.category.name}
+              spreads={sectionSpreads}
+              currentSlug={path.length === 2 ? resolved.spread?.slug : undefined}
+              section={content.spreadsSection}
+              cards={spreadCards}
+            />
+          )}
           <CategoryLearningSection locale={locale} currentName={path.length === 2 ? resolved.spread?.name ?? resolved.category.name : resolved.category.name} spreads={spreads.state.data} exampleQuestion={content.exampleQuestions[0]?.text} learning={content.learning} example={content.example} />
         </>}
         {!status && current && content.faq.length > 0 && (

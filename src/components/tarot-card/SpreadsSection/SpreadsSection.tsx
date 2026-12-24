@@ -64,7 +64,7 @@ export function CardSpreadsSection({
         <blockquote>
           <CardText value={example.quote} />
         </blockquote>
-        <Link className={layout.cta} href="/tarot/answer/triplet">
+        <Link className={layout.cta} href="/tarot/instant-answer/triplet">
           <CardIcon name="star" filled />
           {example.action}
         </Link>

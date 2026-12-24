@@ -33,7 +33,7 @@ const themes = {
   work: {focus: {en: 'your work and career', ru: 'работе и карьере', uk: 'роботі та кар’єрі'}, prompt: {en: 'the next move at work', ru: 'следующем шаге в работе', uk: 'наступному кроці в роботі'}},
   family: {focus: {en: 'your family dynamics', ru: 'семейных отношениях', uk: 'сімейних стосунках'}, prompt: {en: 'a conversation with someone close', ru: 'разговоре с близким человеком', uk: 'розмові з близькою людиною'}},
   money: {focus: {en: 'your finances', ru: 'финансах', uk: 'фінансах'}, prompt: {en: 'a financial choice', ru: 'финансовом выборе', uk: 'фінансовому виборі'}},
-  answer: {focus: {en: 'the question on your mind', ru: 'волнующем вас вопросе', uk: 'питанні, яке вас хвилює'}, prompt: {en: 'the answer you need right now', ru: 'ответе, который вам сейчас нужен', uk: 'відповіді, яка вам зараз потрібна'}},
+  'instant-answer': {focus: {en: 'the question on your mind', ru: 'волнующем вас вопросе', uk: 'питанні, яке вас хвилює'}, prompt: {en: 'the answer you need right now', ru: 'ответе, который вам сейчас нужен', uk: 'відповіді, яка вам зараз потрібна'}},
 }
 
 const defaultTheme = {focus: {en: 'your situation', ru: 'вашей ситуации', uk: 'вашій ситуації'}, prompt: {en: 'what matters to you right now', ru: 'том, что сейчас для вас важно', uk: 'тому, що зараз для вас важливо'}}

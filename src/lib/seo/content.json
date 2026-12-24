@@ -369,17 +369,17 @@
       "description": "Гадание Таро «Наши души» — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Гадание Таро «Наши души»"
     },
-    "/tarot/answer": {
+    "/tarot/instant-answer": {
       "title": "Мгновенный ответ Таро | Kaelis",
       "description": "Мгновенный ответ Таро — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Мгновенный ответ Таро"
     },
-    "/tarot/answer/celtic-cross": {
+    "/tarot/instant-answer/celtic-cross": {
       "title": "Кельтский крест Таро | Kaelis",
       "description": "Кельтский крест Таро — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Кельтский крест Таро"
     },
-    "/tarot/answer/triplet": {
+    "/tarot/instant-answer/triplet": {
       "title": "Гадание Таро «Триплет» | Kaelis",
       "description": "Гадание Таро «Триплет» — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Гадание Таро «Триплет»"
@@ -765,17 +765,17 @@
       "description": "Ворожіння Таро «Наші душі» — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Ворожіння Таро «Наші душі»"
     },
-    "/tarot/answer": {
+    "/tarot/instant-answer": {
       "title": "Миттєва відповідь Таро | Kaelis",
       "description": "Миттєва відповідь Таро — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Миттєва відповідь Таро"
     },
-    "/tarot/answer/celtic-cross": {
+    "/tarot/instant-answer/celtic-cross": {
       "title": "Кельтський хрест Таро | Kaelis",
       "description": "Кельтський хрест Таро — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Кельтський хрест Таро"
     },
-    "/tarot/answer/triplet": {
+    "/tarot/instant-answer/triplet": {
       "title": "Ворожіння Таро «Триплет» | Kaelis",
       "description": "Ворожіння Таро «Триплет» — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Ворожіння Таро «Триплет»"
@@ -1161,17 +1161,17 @@
       "description": "Our Souls Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Our Souls Tarot Reading"
     },
-    "/tarot/answer": {
+    "/tarot/instant-answer": {
       "title": "Instant Answer Tarot | Kaelis",
       "description": "Instant Answer Tarot — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Instant Answer Tarot"
     },
-    "/tarot/answer/celtic-cross": {
+    "/tarot/instant-answer/celtic-cross": {
       "title": "Celtic Cross Tarot | Kaelis",
       "description": "Celtic Cross Tarot — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Celtic Cross Tarot"
     },
-    "/tarot/answer/triplet": {
+    "/tarot/instant-answer/triplet": {
       "title": "Triplet Tarot Reading | Kaelis",
       "description": "Triplet Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Triplet Tarot Reading"

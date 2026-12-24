@@ -90,6 +90,10 @@ function uniquePrefix(value: string, candidates: string[]): string | undefined {
 function tarotRedirect(pathname: string): Redirect | undefined {
   const parts = pathname.slice(1).split("/");
   if (!isUrlLocale(parts[0]) || parts[1] !== "tarot") return undefined;
+  if (parts[2] === "answer" && (parts.length === 3 || parts.length === 4)) {
+    parts[2] = "instant-answer";
+    return { destination: `/${parts.join("/")}`, status: 308 };
+  }
   if (parts.length === 3) {
     const category = uniquePrefix(parts[2], categorySlugs);
     return category ? { destination: `/${parts[0]}/tarot/${category}`, status: 308 } : undefined;
