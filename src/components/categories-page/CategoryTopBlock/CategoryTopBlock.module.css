@@ -118,10 +118,6 @@
   font-size: var(--text-xxs);
 }
 
-.revealMobileCopy {
-  display: none;
-}
-
 .panelReading .wavesLine {
   height: 612px;
   max-height: calc(100% - 2 * 20px);
@@ -311,14 +307,6 @@
 
   .panelReading .askDescription {
     width: min(100%, 260px);
-  }
-
-  .revealDesktopCopy {
-    display: none;
-  }
-
-  .revealMobileCopy {
-    display: inline;
   }
 
   .panelReading .pattern {

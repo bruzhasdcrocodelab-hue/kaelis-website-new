@@ -229,15 +229,16 @@ function SessionContent({
     if (present) onAppearance({ step, hasFan });
   }, [step, hasFan, present, onAppearance]);
 
+  const submittedQuestion = flow.question || flow.reading?.question;
   const stepTitle: Record<Step, string> = {
     ask: dictionary.askTitle,
     choose: "",
-    reveal: dictionary.revealTitle,
+    reveal: dictionary.findTitle,
   };
   const stepDescription: Record<Step, string> = {
     ask: dictionary.askDescription,
     choose: "",
-    reveal: flow.reading?.question ? `“${flow.reading.question}”` : dictionary.askDescription,
+    reveal: submittedQuestion ? `“${submittedQuestion}”` : "",
   };
 
   return (
@@ -321,10 +322,10 @@ function SessionContent({
             </div>
             <div className={styles.askBlock}>
               <p className={`font-bona-topblock-title ${styles.askTitle}`}>
-                {isConfirmed ? <><span className={styles.revealDesktopCopy}>{stepTitle[step]}</span><span className={styles.revealMobileCopy}>{dictionary.findTitle}</span></> : stepTitle[step]}
+                {stepTitle[step]}
               </p>
               <p className={`font-instrument-xs ${styles.askDescription}`}>
-                {isConfirmed ? <><span className={styles.revealDesktopCopy}>{dictionary.askDescription}</span><span className={styles.revealMobileCopy}>{stepDescription[step]}</span></> : stepDescription[step]}
+                {stepDescription[step]}
               </p>
             </div>
           </div>

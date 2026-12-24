@@ -37,13 +37,25 @@
   box-shadow: var(--shadow-medium);
 }
 .actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.actions > button {
+  height: auto;
+  min-height: 52px;
+  padding: 6px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 768px) {
   .panel {
     padding: 28px 20px;
+  }
+
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
   }
 }

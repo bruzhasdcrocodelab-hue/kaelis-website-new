@@ -651,6 +651,10 @@
     font-size: var(--text-sm);
   }
 
+  .mobileControls > button > span:last-child {
+    width: 24px;
+  }
+
 }
 
 .sheetRoot {
