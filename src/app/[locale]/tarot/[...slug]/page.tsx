@@ -17,7 +17,7 @@ type Props = { params: Promise<{ locale: string; slug: string[] }> };
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  const routes = await getTarotPageRoutes();
+  const routes = await getTarotPageRoutes({ includeRedirects: true });
   return routes.map(route => ({
     locale: toUrlLocale(route.locale),
     slug: route.path.slice("/tarot/".length).split("/"),

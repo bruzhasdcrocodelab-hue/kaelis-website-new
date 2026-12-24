@@ -185,15 +185,20 @@ test("a new question requires its own full cycle, and completion survives an ina
   assert.ok(find(app.render(), "RevealCardsStep"));
 });
 
+// Playback takes 15% longer than the original 3600 ms and 3700 ms timelines.
+const desktopCycleMs = 4140;
+const mobileCycleMs = 4255;
+
 for (const mobile of [false, true]) for (const reduced of [false, true]) {
-  test(`clock completes its first ${mobile ? 3700 : 3600} ms cycle once, reduced motion=${reduced}`, async () => {
+  const duration = mobile ? mobileCycleMs : desktopCycleMs;
+  test(`clock completes its first ${duration} ms cycle once, reduced motion=${reduced}`, async () => {
     const app = await mountLoading(mobile, reduced);
     try {
       app.frame(5000);
       assert.equal(app.completed(), 0, "downloads must not consume the first cycle");
       await app.finishDownloads();
-      const duration = mobile ? 3700 : 3600;
-      app.frame(6000); app.frame(6000 + duration - 1);
+      app.frame(6000);
+      app.frame(6000 + duration - 1);
       assert.equal(app.completed(), 0);
       app.frame(6000 + duration);
       assert.equal(app.completed(), 1);
@@ -250,14 +255,18 @@ test("breakpoint changes preserve the completed fraction and do not restart the 
   const app = await mountLoading(true);
   try {
     await app.finishDownloads();
-    app.frame(0); app.frame(1850);
+    const midpoint = mobileCycleMs / 2;
+    const finish = midpoint + desktopCycleMs / 2;
+    app.frame(0);
+    app.frame(midpoint);
     assert.ok(Math.abs(app.progress() - 0.5) < 1e-8);
     app.resize(false);
-    app.frame(3649);
+    app.frame(finish - 1);
     assert.equal(app.completed(), 0);
-    app.frame(3650);
+    app.frame(finish);
     assert.equal(app.completed(), 1);
-    app.resize(true); app.frame(3700);
+    app.resize(true);
+    app.frame(finish + 50);
     assert.equal(app.completed(), 1);
   } finally { app.cleanup(); }
 });
