@@ -5,7 +5,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import MainButton from "@/components/global/MainButton";
-import Link from "@/components/reading/ReadingLink";
 import type { Dictionary, Locale } from "@/lang";
 import { presentCards, type PresentedCard as TarotCard } from "@/lib/tarot/cardPresentation";
 import { tarotDeck } from "@/lib/tarotDeck";
@@ -297,15 +296,18 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
             <ReadingScroll key={selectedPosition} scrollTop={scrollTops.card ?? 0} onScrollTopChange={value => updateScroll("card", value)}>
               <ReadingContent sections={cardSections} locale={locale} card={selectedCard.name[locale]} artwork={<CardArt card={selectedCard} locale={locale} />} openSections={openSections} onOpenChange={updateSection} />
             </ReadingScroll>
-            {selectedCardSlug && <Link
+            {selectedCardSlug && <MainButton
+              variant="default"
+              size="small"
+              icon="/icons/right-arrow.svg"
               className={styles.cardPageLink}
               href={`/tarot/cards/${selectedCardSlug}`}
               target="_blank"
               rel="noopener"
+              muted
             >
               {dictionaries[locale].categoryCopy.aboutCard}
-              <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
-            </Link>}
+            </MainButton>}
           </motion.section>}
         </AnimatePresence>
       </div>
@@ -328,15 +330,18 @@ function RevealSession({ dictionary, locale, reading, onResultVisible, error, on
       {sheet === "card" && selectedCard
         ? <>
           <ReadingContent key={selectedPosition} sections={cardSections} locale={locale} card={selectedCard.name[locale]} artwork={<CardArt card={selectedCard} locale={locale} sizes="calc(100vw - 56px)" />} openSections={openSections} onOpenChange={updateSection} />
-          {selectedCardSlug && <Link
+          {selectedCardSlug && <MainButton
+            variant="default"
+            size="small"
+            icon="/icons/right-arrow.svg"
             className={styles.cardPageLink}
             href={`/tarot/cards/${selectedCardSlug}`}
             target="_blank"
             rel="noopener"
+            muted
           >
             {dictionaries[locale].categoryCopy.aboutCard}
-            <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
-          </Link>}
+          </MainButton>}
         </>
         : <ReadingContent sections={answerSections} locale={locale} openSections={openSections} onOpenChange={updateSection} />}
     </RevealSheet>

@@ -83,10 +83,16 @@ export default function CategoryLearningSection({ locale, currentName, spreads, 
           </div>
         </section>
         <div className={styles.actions}>
-          <Link className={styles.cardPageLink} href={`/tarot/cards/${card.slug}`}>
+          <MainButton
+            variant="default"
+            size="small"
+            icon="/icons/right-arrow.svg"
+            className={styles.cardPageLink}
+            href={`/tarot/cards/${card.slug}`}
+            muted
+          >
             {dictionaries[locale].categoryCopy.aboutCard}
-            <Image src="/icons/right-arrow.svg" alt="" width={16} height={16} />
-          </Link>
+          </MainButton>
           <div className={styles.buttonOutline}>
             <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" iconRotation={-90} onClick={scrollToQuestion}>{content.askLabel}</MainButton>
           </div>
