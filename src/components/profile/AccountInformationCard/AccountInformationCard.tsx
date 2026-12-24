@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useId } from "react";
 import gradientStroke from "@/components/global/GradientStroke/GradientStroke.module.css";
 import styles from "./AccountInformationCard.module.css";
@@ -42,8 +43,17 @@ export default function AccountInformationCard({
               <button
                 className={`${styles.updateButton} ${gradientStroke.stroke}`}
                 type="button"
+                aria-label={updateLabel}
               >
-                {updateLabel}
+                <span className={styles.buttonLabel}>{updateLabel}</span>
+                <Image
+                  className={styles.updateIcon}
+                  src="/icons/gradient-pensil.svg"
+                  alt=""
+                  width={24}
+                  height={24}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           );

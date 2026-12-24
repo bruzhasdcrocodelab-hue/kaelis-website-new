@@ -18,8 +18,10 @@ export default function IdentityCard({ name, email }: IdentityCardProps) {
           height={32}
         />
       </span>
-      <strong>{name}</strong>
-      <span className={styles.email}>{email}</span>
+      <div className={styles.body}>
+        <strong>{name}</strong>
+        <span className={styles.email}>{email}</span>
+      </div>
     </article>
   );
 }

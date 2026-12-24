@@ -5,7 +5,6 @@
   justify-content: center;
   min-width: 0;
   min-height: 184px;
-  aspect-ratio: 2 / 1;
   padding: 32px clamp(24px, 4.4vw, 54px);
   border: 0;
   border-radius: 20px;
@@ -97,4 +96,32 @@
 
 .updateButton:hover {
   filter: brightness(.96);
+}
+
+.updateIcon {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .field {
+    grid-template-columns: minmax(0, 1fr) 50px;
+    gap: 12px;
+  }
+
+  .updateButton {
+    display: grid;
+    width: 50px;
+    min-height: 50px;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+  }
+
+  .buttonLabel {
+    display: none;
+  }
+
+  .updateIcon {
+    display: block;
+  }
 }
