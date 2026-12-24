@@ -67,7 +67,7 @@ const fr = {
     getReading: "Voir mon tirage",
     tryQuestion: "Essayez une question",
     aboutCard: "En savoir plus sur cette carte",
-    learnHeading: "Comment fonctionne le tirage « {name} » ?",
+    learnHeading: "Comment fonctionne le tirage «\u00a0{name}\u00a0» ?",
     explore: "Explorer les tirages de tarot : {name}",
     spreadsHeading: "Choisissez un tirage de tarot : {name}",
     spreadsDescription: "Trouvez un tirage adapté à la question que vous souhaitez explorer.",
