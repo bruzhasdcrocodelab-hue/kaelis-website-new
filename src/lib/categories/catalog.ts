@@ -124,8 +124,14 @@ const DEFAULT_SPREADS: Readonly<Record<string, string>> = {
   work: "my-job",
   family: "celtic-cross",
   money: "celtic-cross",
-  answer: "triplet",
+  "instant-answer": "triplet",
 };
+
+const categoriesWithDefaultSpreadRedirect = new Set(["decision", "health", "trips"]);
+
+export function redirectsDefaultSpread(categorySlug: string): boolean {
+  return categoriesWithDefaultSpreadRedirect.has(categorySlug);
+}
 
 export function defaultSpreadSlug(categorySlug: string, spreads: TarotSpread[]): string | undefined {
   if (Object.hasOwn(DEFAULT_SPREADS, categorySlug)) return DEFAULT_SPREADS[categorySlug];

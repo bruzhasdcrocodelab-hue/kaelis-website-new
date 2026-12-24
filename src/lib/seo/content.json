@@ -7,7 +7,7 @@
     },
     "/tarot": {
       "title": "Бесплатное ИИ-гадание на Таро | Kaelis",
-      "description": "Выберите тему, задайте свой вопрос и получите бесплатный расклад Таро онлайн с толкованием ИИ. Более 60 раскладов на любовь, работу, семью, деньги и другие темы.",
+      "description": "Выберите тему, задайте свой вопрос и получите бесплатный расклад Таро онлайн с толкованием ИИ. Десятки раскладов на любовь, работу, семью, деньги и другие темы.",
       "h1": "Бесплатное ИИ-гадание на Таро",
       "image": {"alt": "Вид сверху: женщина рассматривает несколько раскладов из карт тематической колоды Таро KaelisAI на столе.", "url": "https://cdn.sanity.io/images/jcsmje02/production/c2d72ab492c476281c3b3db86a86d2757609fad5-1200x630.jpg", "width": 1200, "height": 630}
     },
@@ -101,11 +101,6 @@
       "description": "Гадание Таро на путешествия — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Гадание Таро на путешествия"
     },
-    "/tarot/trips/trip": {
-      "title": "Карта Таро для путешествий | Kaelis",
-      "description": "Карта Таро для путешествий — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
-      "h1": "Карта Таро для путешествий"
-    },
     "/tarot/trips/emigration": {
       "title": "Гадание Таро на эмиграцию | Kaelis",
       "description": "Гадание Таро на эмиграцию — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
@@ -135,11 +130,6 @@
       "title": "Гадание Таро на течение болезни | Kaelis",
       "description": "Гадание Таро на течение болезни — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Гадание Таро на течение болезни"
-    },
-    "/tarot/health/health": {
-      "title": "Гадание Таро на здоровье | Kaelis",
-      "description": "Гадание Таро на здоровье — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
-      "h1": "Гадание Таро на здоровье"
     },
     "/tarot/health/surgery": {
       "title": "Гадание Таро на операцию | Kaelis",
@@ -221,11 +211,6 @@
       "title": "Гадание Таро на последствия | Kaelis",
       "description": "Гадание Таро на последствия — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Гадание Таро на последствия"
-    },
-    "/tarot/decision/decision": {
-      "title": "Гадание Таро на решение | Kaelis",
-      "description": "Гадание Таро на решение — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
-      "h1": "Гадание Таро на решение"
     },
     "/tarot/decision/problem": {
       "title": "Гадание Таро на проблему | Kaelis",
@@ -369,17 +354,17 @@
       "description": "Гадание Таро «Наши души» — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Гадание Таро «Наши души»"
     },
-    "/tarot/answer": {
+    "/tarot/instant-answer": {
       "title": "Мгновенный ответ Таро | Kaelis",
       "description": "Мгновенный ответ Таро — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Мгновенный ответ Таро"
     },
-    "/tarot/answer/celtic-cross": {
+    "/tarot/instant-answer/celtic-cross": {
       "title": "Кельтский крест Таро | Kaelis",
       "description": "Кельтский крест Таро — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Кельтский крест Таро"
     },
-    "/tarot/answer/triplet": {
+    "/tarot/instant-answer/triplet": {
       "title": "Гадание Таро «Триплет» | Kaelis",
       "description": "Гадание Таро «Триплет» — Ежедневные точные онлайн-расклады карт от 🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
       "h1": "Гадание Таро «Триплет»"
@@ -497,11 +482,6 @@
       "description": "Ворожіння Таро на подорожі — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Ворожіння Таро на подорожі"
     },
-    "/tarot/trips/trip": {
-      "title": "Карта Таро для подорожей | Kaelis",
-      "description": "Карта Таро для подорожей — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
-      "h1": "Карта Таро для подорожей"
-    },
     "/tarot/trips/emigration": {
       "title": "Ворожіння Таро на еміграцію | Kaelis",
       "description": "Ворожіння Таро на еміграцію — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
@@ -531,11 +511,6 @@
       "title": "Ворожіння Таро на перебіг хвороби | Kaelis",
       "description": "Ворожіння Таро на перебіг хвороби — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Ворожіння Таро на перебіг хвороби"
-    },
-    "/tarot/health/health": {
-      "title": "Ворожіння Таро на здоров’я | Kaelis",
-      "description": "Ворожіння Таро на здоров’я — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
-      "h1": "Ворожіння Таро на здоров’я"
     },
     "/tarot/health/surgery": {
       "title": "Ворожіння Таро на операцію | Kaelis",
@@ -617,11 +592,6 @@
       "title": "Ворожіння Таро на наслідки | Kaelis",
       "description": "Ворожіння Таро на наслідки — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Ворожіння Таро на наслідки"
-    },
-    "/tarot/decision/decision": {
-      "title": "Ворожіння Таро на рішення | Kaelis",
-      "description": "Ворожіння Таро на рішення — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
-      "h1": "Ворожіння Таро на рішення"
     },
     "/tarot/decision/problem": {
       "title": "Ворожіння Таро на проблему | Kaelis",
@@ -765,17 +735,17 @@
       "description": "Ворожіння Таро «Наші душі» — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Ворожіння Таро «Наші душі»"
     },
-    "/tarot/answer": {
+    "/tarot/instant-answer": {
       "title": "Миттєва відповідь Таро | Kaelis",
       "description": "Миттєва відповідь Таро — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Миттєва відповідь Таро"
     },
-    "/tarot/answer/celtic-cross": {
+    "/tarot/instant-answer/celtic-cross": {
       "title": "Кельтський хрест Таро | Kaelis",
       "description": "Кельтський хрест Таро — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Кельтський хрест Таро"
     },
-    "/tarot/answer/triplet": {
+    "/tarot/instant-answer/triplet": {
       "title": "Ворожіння Таро «Триплет» | Kaelis",
       "description": "Ворожіння Таро «Триплет» — Щоденні точні онлайн-розклади карт від 🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
       "h1": "Ворожіння Таро «Триплет»"
@@ -893,11 +863,6 @@
       "description": "Trips Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Trips Tarot Reading"
     },
-    "/tarot/trips/trip": {
-      "title": "Trips Tarot Card | Kaelis ",
-      "description": "Trips Tarot Card — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
-      "h1": "Trips Tarot Card"
-    },
     "/tarot/trips/emigration": {
       "title": "Emigration Tarot Reading | Kaelis",
       "description": "Emigration Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
@@ -927,11 +892,6 @@
       "title": "Course Of Illness Tarot Reading | Kaelis",
       "description": "Course Of Illness Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Course Of Illness Tarot Reading"
-    },
-    "/tarot/health/health": {
-      "title": "Health Tarot Reading | Kaelis",
-      "description": "Health Tarot Reading  — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
-      "h1": "Health Tarot Reading"
     },
     "/tarot/health/surgery": {
       "title": "Surgery Tarot Reading | Kaelis",
@@ -1013,11 +973,6 @@
       "title": "Consequences Tarot Reading | Kaelis",
       "description": "Consequences Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Consequences Tarot Reading"
-    },
-    "/tarot/decision/decision": {
-      "title": "Decision Tarot Reading | Kaelis",
-      "description": "Decision Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
-      "h1": "Decision Tarot Reading"
     },
     "/tarot/decision/problem": {
       "title": "Problem Tarot Reading | Kaelis",
@@ -1161,17 +1116,17 @@
       "description": "Our Souls Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Our Souls Tarot Reading"
     },
-    "/tarot/answer": {
+    "/tarot/instant-answer": {
       "title": "Instant Answer Tarot | Kaelis",
       "description": "Instant Answer Tarot — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Instant Answer Tarot"
     },
-    "/tarot/answer/celtic-cross": {
+    "/tarot/instant-answer/celtic-cross": {
       "title": "Celtic Cross Tarot | Kaelis",
       "description": "Celtic Cross Tarot — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Celtic Cross Tarot"
     },
-    "/tarot/answer/triplet": {
+    "/tarot/instant-answer/triplet": {
       "title": "Triplet Tarot Reading | Kaelis",
       "description": "Triplet Tarot Reading — Daily Online Accurate Card Spreads by 🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
       "h1": "Triplet Tarot Reading"

@@ -29,8 +29,8 @@ test("home cards preserve every API mapping and use dictionary keys for labels",
   const { HOME_CARDS } = await load("../src/lib/tarot/homeCards.ts");
   assert.deepEqual(Object.values(HOME_CARDS).map(card => [card.label, card.category, card.spread]), [
     ["love", "love", "love"], ["yesNo", "decision", "yesno"],
-    ["oneCard", "answer", "triplet"], ["threeCards", "answer", "triplet"],
-    ["work", "work", "my-job"], ["family", "answer", "celtic-cross"], ["money", "answer", "celtic-cross"],
+    ["oneCard", "instant-answer", "triplet"], ["threeCards", "instant-answer", "triplet"],
+    ["work", "work", "my-job"], ["family", "instant-answer", "celtic-cross"], ["money", "instant-answer", "celtic-cross"],
   ]);
 });
 

@@ -157,7 +157,7 @@ test("every known category selects its assigned spread regardless of order, coun
     dreams: "dream", personality: "celtic-cross", education: "opportunities",
     trips: "trip", health: "health", decision: "decision", hidden: "secret",
     forecast: "prediction", "soul-path": "whats-inside", love: "love",
-    work: "my-job", family: "celtic-cross", money: "celtic-cross", answer: "triplet",
+    work: "my-job", family: "celtic-cross", money: "celtic-cross", "instant-answer": "triplet",
   };
   for (const [slug, target] of Object.entries(defaults)) {
     const category = { ...item("4", slug), name: "Translated category" };
