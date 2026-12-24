@@ -3,8 +3,10 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import MainButton from "@/components/global/MainButton";
 import { dictionaries, type Locale } from "@/lang";
+import { localizedHref } from "@/lib/routing";
 import styles from "./AuthModal.module.css";
 
 export type AuthMode = "signUp" | "logIn";
@@ -28,6 +30,7 @@ export default function AuthModal({
   onClose: () => void;
 }) {
   const text = dictionaries[locale].auth;
+  const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [values, setValues] = useState<AuthValues>({
@@ -194,7 +197,11 @@ export default function AuthModal({
           <span />
         </div>
 
-        <button type="button" className={`font-instrument-sm-emphasized ${styles.google}`}>
+        <button
+          type="button"
+          className={`font-instrument-sm-emphasized ${styles.google}`}
+          onClick={() => router.push(localizedHref(locale, "/profile"))}
+        >
           <Image src="/icons/google.svg" alt="" width={19} height={19} aria-hidden />
           <span>{text.continueWithGoogle}</span>
         </button>
