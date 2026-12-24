@@ -48,8 +48,8 @@ function Dialog({ title, message, confirmLabel, cancelLabel, onConfirm, onCancel
         <h2 id={`${id}-title`} className="font-bona-2xl-emphasized">{title}</h2>
         <p id={`${id}-message`} className="font-instrument-sm">{message}</p>
         <div className={styles.actions}>
-          <MainButton type="button" variant="stroke" onClick={onCancel}>{cancelLabel}</MainButton>
-          <MainButton type="button" variant="gradient" onClick={onConfirm}>{confirmLabel}</MainButton>
+          <MainButton type="button" variant="gradient" onClick={onCancel}>{cancelLabel}</MainButton>
+          <MainButton type="button" variant="stroke" onClick={onConfirm}>{confirmLabel}</MainButton>
         </div>
       </motion.div>
     </dialog>

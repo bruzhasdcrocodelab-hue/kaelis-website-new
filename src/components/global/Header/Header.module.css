@@ -82,7 +82,7 @@
   text-align: center;
   text-decoration: none;
   white-space: normal;
-  hyphens: auto;
+  hyphens: none;
   overflow-wrap: anywhere;
   transition: color 0.2s ease;
 }

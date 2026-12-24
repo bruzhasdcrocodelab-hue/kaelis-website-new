@@ -10,6 +10,9 @@ import { mobileLoadingCards, mobileFanTracks, mobileTextTracks, mobileProgressTr
 import styles from "./ChooseCardsStep.module.css";
 
 const ASSETS = ["/images/cards/default-card.png", "/images/backgrounds/pattern-categories-top-block-2.svg", "/images/reading-loading/mobile-mask.svg"];
+const CYCLE_DURATION_MULTIPLIER = 1.15;
+const DESKTOP_CYCLE_DURATION = CYCLE_MS * CYCLE_DURATION_MULTIPLIER;
+const MOBILE_CYCLE_DURATION = MOBILE_CYCLE_MS * CYCLE_DURATION_MULTIPLIER;
 
 export interface ChooseCardsStepProps {
   dictionary: Dictionary["categoryPage"]["topBlock"];
@@ -81,7 +84,7 @@ export default function ChooseCardsStep({
   const visibleProgress = useTransform(progress, time => reducedMotion ? (isMobile ? MOBILE_REST_PROGRESS : 0.2656) : time);
   const lastFrame = useRef<number | null>(null);
   const completedCycles = useRef(restoredCycles);
-  const cycleDuration = useRef(CYCLE_MS);
+  const cycleDuration = useRef(DESKTOP_CYCLE_DURATION);
   const [assetsReady, setAssetsReady] = useState(false);
   const firstCycleComplete = useRef(false);
   const text = readingMessages[locale];
@@ -101,7 +104,7 @@ export default function ChooseCardsStep({
   useEffect(() => {
     if (!answerReady) return;
     // Missing artwork or paused animation frames must not hide a ready answer.
-    const timeout = setTimeout(onFirstCycleComplete, Math.max(CYCLE_MS, MOBILE_CYCLE_MS));
+    const timeout = setTimeout(onFirstCycleComplete, Math.max(DESKTOP_CYCLE_DURATION, MOBILE_CYCLE_DURATION));
     return () => clearTimeout(timeout);
   }, [answerReady, onFirstCycleComplete]);
 
@@ -109,7 +112,7 @@ export default function ChooseCardsStep({
     const query = window.matchMedia("(max-width: 768px)");
     const update = () => {
       setIsMobile(query.matches);
-      cycleDuration.current = query.matches ? MOBILE_CYCLE_MS : CYCLE_MS;
+      cycleDuration.current = query.matches ? MOBILE_CYCLE_DURATION : DESKTOP_CYCLE_DURATION;
     };
     update();
     query.addEventListener("change", update);
