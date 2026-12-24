@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import type { Locale } from "@/lang";
 import { htmlLang } from "@/lang";
+import { splitHeadingWords } from "@/lib/headingWords";
 import styles from "./AdaptiveHeroTitle.module.css";
 
 export default function AdaptiveHeroTitle({ title, locale, className }: {
@@ -11,7 +12,7 @@ export default function AdaptiveHeroTitle({ title, locale, className }: {
   className?: string;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
-  const words = title.replace(/\u00ad/g, "").trim().split(/\s+/);
+  const words = splitHeadingWords(title, locale);
 
   useLayoutEffect(() => {
     const element = ref.current;
