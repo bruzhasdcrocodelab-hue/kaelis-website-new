@@ -42,6 +42,9 @@ export default function Header({ dictionary, locale }: HeaderProps) {
           <Link href="/articles" className={styles.navLink} lang={locale}>
             {dictionary.nav.articles}
           </Link>
+          <Link href="/plans" className={styles.navLink} lang={locale}>
+            {dictionary.nav.plans}
+          </Link>
           <Link href="/faq" className={styles.navLink} lang={locale}>
             {dictionary.nav.faq}
           </Link>

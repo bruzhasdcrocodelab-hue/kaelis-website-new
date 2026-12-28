@@ -199,6 +199,15 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
             </Link>
             <div className={styles.divider} />
             <Link
+              href="/plans"
+              role="menuitem"
+              className={`font-instrument-sm-emphasized ${styles.item}`}
+              onClick={closeMenu}
+            >
+              {dictionary.nav.plans}
+            </Link>
+            <div className={styles.divider} />
+            <Link
               href="/faq"
               role="menuitem"
               className={`font-instrument-sm-emphasized ${styles.item}`}

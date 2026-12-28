@@ -136,3 +136,7 @@
 .chooseButton:hover {
   filter: brightness(.97);
 }
+
+.actionAtBottom {
+  margin-top: auto;
+}

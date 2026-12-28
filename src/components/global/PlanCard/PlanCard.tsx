@@ -10,10 +10,13 @@ export type PlanCardState =
 export interface PlanCardProps {
   name: string;
   price: string;
-  perMonth: string;
+  perMonth?: string;
   description: string;
   features: string[];
   state: PlanCardState;
+  actionDisabled?: boolean;
+  actionAtBottom?: boolean;
+  onAction?: () => void;
 }
 
 export default function PlanCard({
@@ -23,6 +26,9 @@ export default function PlanCard({
   description,
   features,
   state,
+  actionDisabled = false,
+  actionAtBottom = false,
+  onAction,
 }: PlanCardProps) {
   const isCurrent = state.type === "current";
 
@@ -39,7 +45,7 @@ export default function PlanCard({
         <h2>{name}</h2>
         <p className={styles.price}>
           <strong>{price}</strong>
-          <span>{perMonth}</span>
+          {perMonth && <span>{perMonth}</span>}
         </p>
         <p className={styles.description}>{description}</p>
         <ul className={styles.features}>
@@ -48,9 +54,10 @@ export default function PlanCard({
           ))}
         </ul>
         <button
-          className={isCurrent ? styles.currentButton : styles.chooseButton}
+          className={`${isCurrent ? styles.currentButton : styles.chooseButton} ${actionAtBottom ? styles.actionAtBottom : ""}`}
           type="button"
-          disabled={isCurrent}
+          disabled={isCurrent || actionDisabled}
+          onClick={onAction}
         >
           {state.actionLabel}
         </button>
