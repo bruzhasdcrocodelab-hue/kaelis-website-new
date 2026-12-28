@@ -78,6 +78,8 @@ export default function CategoryTopBlock(props: CategoryTopBlockProps) {
           width={1627}
           height={731}
           className={`${styles.pattern} ${isConfirmed ? styles.patternBehind : ""}`}
+          loading="eager"
+          fetchPriority="high"
           aria-hidden
         />
         <AnimatedWaves className={styles.waves} style={{ zIndex: step === "choose" ? 7 : 3 }} active={showEffects} />

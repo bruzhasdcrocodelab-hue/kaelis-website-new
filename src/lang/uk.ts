@@ -52,12 +52,6 @@ const uk: Dictionary = {
     purchaseUnavailable: "Оформлення плану поки недоступне.",
     accountCheckError: "Не вдалося перевірити обліковий запис. Спробуйте ще раз.",
     checkingAccount: "Перевіряємо обліковий запис…",
-    mockPlanOneName: "Преміум — демо-план",
-    mockPlanTwoName: "Максимальний — демо-план",
-    mockPlanDescription: "Тимчасовий приклад для перегляду карток планів.",
-    mockBenefitOne: "Більше розкладів Таро",
-    mockBenefitTwo: "Розширений доступ до функцій",
-    mockBenefitThree: "Пріоритетний доступ до нових функцій",
   },
   hero: {
     titleLine1: "Ваш провідник",

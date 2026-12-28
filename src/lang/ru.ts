@@ -52,12 +52,6 @@ const ru: Dictionary = {
     purchaseUnavailable: "Оформление плана пока недоступно.",
     accountCheckError: "Не удалось проверить аккаунт. Попробуйте ещё раз.",
     checkingAccount: "Проверяем аккаунт…",
-    mockPlanOneName: "Премиум — демо-план",
-    mockPlanTwoName: "Максимальный — демо-план",
-    mockPlanDescription: "Временный пример для просмотра карточек планов.",
-    mockBenefitOne: "Больше раскладов Таро",
-    mockBenefitTwo: "Расширенный доступ к функциям",
-    mockBenefitThree: "Приоритетный доступ к новым функциям",
   },
   hero: {
     titleLine1: "Ваш проводник",

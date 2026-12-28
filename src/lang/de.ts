@@ -52,12 +52,6 @@ const de = {
     purchaseUnavailable: "Der Kauf eines Tarifs ist noch nicht verfügbar.",
     accountCheckError: "Dein Konto konnte nicht geprüft werden. Bitte versuche es erneut.",
     checkingAccount: "Konto wird überprüft…",
-    mockPlanOneName: "Premium-Demotarif",
-    mockPlanTwoName: "Ultimate-Demotarif",
-    mockPlanDescription: "Ein temporärer Beispieltarif zur Vorschau der Tarifkarten.",
-    mockBenefitOne: "Mehr Tarotlegungen",
-    mockBenefitTwo: "Erweiterter Funktionszugriff",
-    mockBenefitThree: "Bevorzugter Zugriff auf neue Funktionen",
   },
   hero: {
     titleLine1: "Dein Weg",

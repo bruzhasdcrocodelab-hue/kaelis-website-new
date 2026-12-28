@@ -52,12 +52,6 @@ const fr = {
     purchaseUnavailable: "L’achat d’une offre n’est pas encore disponible.",
     accountCheckError: "Impossible de vérifier votre compte. Veuillez réessayer.",
     checkingAccount: "Vérification de votre compte…",
-    mockPlanOneName: "Offre démo Premium",
-    mockPlanTwoName: "Offre démo Ultimate",
-    mockPlanDescription: "Offre temporaire pour prévisualiser les cartes.",
-    mockBenefitOne: "Plus de tirages de tarot",
-    mockBenefitTwo: "Accès étendu aux fonctionnalités",
-    mockBenefitThree: "Accès prioritaire aux nouvelles fonctionnalités",
   },
   hero: {
     titleLine1: "Votre guide",

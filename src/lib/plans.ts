@@ -57,3 +57,55 @@ export async function fetchWebsitePlans(
 
   return { plans, currentPlanId };
 }
+
+export async function fetchWebsitePlanOffers(locale: Locale, signal?: AbortSignal): Promise<WebsitePlanOffer[]> {
+  const response = await apiV2Fetch("/paywalls/onboarding", {
+    headers: { "Accept-Language": locale },
+    signal,
+  });
+
+  let body: unknown;
+  try {
+    body = await response.json();
+  } catch {
+    body = null;
+  }
+  if (!response.ok) throw new Error(`Plan offers request failed (${response.status})`);
+
+  const envelope = body as { data?: unknown } | null;
+  const data = envelope?.data && typeof envelope.data === "object" ? envelope.data : envelope;
+  const rawOffers = (data as { offers?: unknown } | null)?.offers;
+  if (!Array.isArray(rawOffers)) throw new Error("Plan offers response is invalid");
+
+  return rawOffers.flatMap((rawOffer): WebsitePlanOffer[] => {
+    if (!rawOffer || typeof rawOffer !== "object") return [];
+
+    const offer = rawOffer as { period?: unknown; plan?: unknown };
+    const periodText = typeof offer.period === "string"
+      ? offer.period.toLowerCase().replace(/[^a-z]/g, "")
+      : "";
+    const period = periodText === "month" || periodText === "monthly"
+      ? "monthly"
+      : periodText === "year" || periodText === "yearly" || periodText === "annual"
+        ? "yearly"
+        : null;
+    const plan = offer.plan as Partial<WebsitePlan> | null;
+
+    if (
+      !period || !plan || typeof plan.id !== "number" || typeof plan.price !== "number" ||
+      typeof plan.name !== "string" || typeof plan.description !== "string" || !Array.isArray(plan.benefits)
+    ) return [];
+
+    return [{
+      period,
+      plan: {
+        id: plan.id,
+        price: plan.price,
+        is_current: plan.is_current === true,
+        name: plan.name,
+        description: plan.description,
+        benefits: plan.benefits,
+      },
+    }];
+  });
+}

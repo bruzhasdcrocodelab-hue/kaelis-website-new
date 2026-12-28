@@ -5,7 +5,8 @@ import PlanCard, { type PlanCardState } from "@/components/global/PlanCard";
 import { useAuthModal } from "@/components/global/AuthModal/AuthModalContext";
 import { dictionaries, type Locale } from "@/lang";
 import { resolveV2AccountType } from "@/lib/api";
-import { fetchWebsitePlans, type WebsitePlan } from "@/lib/plans";
+import { fetchWebsitePlanOffers, type WebsitePlanOffer } from "@/lib/plans";
+import { readingAccessMessages } from "@/lib/tarot/accessMessages";
 import styles from "./PlansCatalog.module.css";
 
 type Props = { locale: Locale };
@@ -18,27 +19,6 @@ function formatPrice(price: number, locale: Locale, freeLabel: string): string {
     style: "currency",
     currency: "USD",
   }).format(price);
-}
-
-function createMockPlans(copy: (typeof dictionaries)[Locale]["plansPage"]): WebsitePlan[] {
-  return [
-    {
-      id: -1,
-      price: 19.99,
-      is_current: false,
-      name: copy.mockPlanOneName,
-      description: copy.mockPlanDescription,
-      benefits: [copy.mockBenefitOne, copy.mockBenefitTwo],
-    },
-    {
-      id: -2,
-      price: 29.99,
-      is_current: false,
-      name: copy.mockPlanTwoName,
-      description: copy.mockPlanDescription,
-      benefits: [copy.mockBenefitOne, copy.mockBenefitTwo, copy.mockBenefitThree],
-    },
-  ];
 }
 
 function getPlanState(isCurrent: boolean, copy: (typeof dictionaries)[Locale]["plansPage"]): PlanCardState {
@@ -60,8 +40,9 @@ function getPlanState(isCurrent: boolean, copy: (typeof dictionaries)[Locale]["p
 export default function PlansCatalog({ locale }: Props) {
   const { openAuth } = useAuthModal();
   const copy = dictionaries[locale].plansPage;
-  const [plans, setPlans] = useState<WebsitePlan[]>([]);
-  const [currentPlanId, setCurrentPlanId] = useState<number | null>(null);
+  const planCopy = readingAccessMessages[locale];
+  const [offers, setOffers] = useState<WebsitePlanOffer[]>([]);
+  const currentPlanId = offers.find(({ plan }) => plan.is_current)?.plan.id ?? null;
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [retryKey, setRetryKey] = useState(0);
   const [actionPendingId, setActionPendingId] = useState<number | null>(null);
@@ -71,12 +52,10 @@ export default function PlansCatalog({ locale }: Props) {
     const controller = new AbortController();
     let active = true;
 
-    void fetchWebsitePlans(locale, controller.signal).then(
+    void fetchWebsitePlanOffers(locale, controller.signal).then(
       (result) => {
         if (!active) return;
-        // Temporary layout fixtures; remove when the backend provides these tiers.
-        setPlans([...result.plans, ...createMockPlans(copy)]);
-        setCurrentPlanId(result.currentPlanId);
+        setOffers(result);
         setStatus("ready");
       },
       () => {
@@ -89,7 +68,7 @@ export default function PlansCatalog({ locale }: Props) {
       active = false;
       controller.abort();
     };
-  }, [copy, locale, retryKey]);
+  }, [locale, retryKey]);
 
   async function handlePlanAction(planId: number) {
     if (actionPendingId !== null) return;
@@ -138,7 +117,12 @@ export default function PlansCatalog({ locale }: Props) {
     );
   }
 
-  if (plans.length === 0) {
+  const orderedOffers = (["monthly", "yearly"] as const).flatMap((period) => {
+    const offer = offers.find((item) => item.period === period);
+    return offer ? [offer] : [];
+  });
+
+  if (orderedOffers.length === 0) {
     return (
       <div className={styles.state} role="status">
         <p>{copy.empty}</p>
@@ -150,9 +134,16 @@ export default function PlansCatalog({ locale }: Props) {
     <>
       {notice && <p className={styles.notice} role="status">{notice}</p>}
       <div className={styles.plans}>
-        {plans.map((plan) => {
+        {orderedOffers.map(({ period, plan }) => {
           const isCurrent = currentPlanId !== null && currentPlanId === plan.id;
-          const state = getPlanState(isCurrent, copy);
+          const isYearly = period === "yearly";
+          const state: PlanCardState = isCurrent
+            ? getPlanState(true, copy)
+            : {
+                type: "bestValue",
+                badgeLabel: isYearly ? planCopy.yearly : planCopy.monthly,
+                actionLabel: copy.choosePlan,
+              };
           const isActionPending = actionPendingId === plan.id;
 
           return (
@@ -160,6 +151,7 @@ export default function PlansCatalog({ locale }: Props) {
               key={plan.id}
               name={plan.name}
               price={formatPrice(plan.price, locale, copy.freePlan)}
+              perMonth={isYearly ? planCopy.perYear : planCopy.perMonth}
               description={plan.description}
               features={plan.benefits.filter(
                 (benefit): benefit is string => typeof benefit === "string" && benefit.trim().length > 0,

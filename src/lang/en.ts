@@ -50,12 +50,6 @@ const en = {
     purchaseUnavailable: "Plan checkout is not available yet.",
     accountCheckError: "We couldn’t check your account. Please try again.",
     checkingAccount: "Checking your account…",
-    mockPlanOneName: "Premium demo plan",
-    mockPlanTwoName: "Ultimate demo plan",
-    mockPlanDescription: "Temporary sample plan for previewing the plan cards.",
-    mockBenefitOne: "More tarot readings",
-    mockBenefitTwo: "Expanded feature access",
-    mockBenefitThree: "Priority access to new features",
   },
   hero: {
     titleLine1: "Your Guide",

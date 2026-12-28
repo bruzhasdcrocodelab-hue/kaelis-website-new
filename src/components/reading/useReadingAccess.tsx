@@ -7,6 +7,9 @@ import type { Locale } from "@/lang";
 import { resolveV2ReadingAccess } from "@/lib/api";
 import { readingAccessMessages } from "@/lib/tarot/accessMessages";
 
+// Temporary switch for verifying the v2 reading request end to end.
+const REQUIRE_ACTIVE_PLAN = true;
+
 export function useReadingAccess(locale: Locale) {
   const { openAuth } = useAuthModal();
   const text = readingAccessMessages[locale];
@@ -28,7 +31,7 @@ export function useReadingAccess(locale: Locale) {
         return;
       }
 
-      if (!access.hasActivePlan) {
+      if (REQUIRE_ACTIVE_PLAN && !access.hasActivePlan) {
         setPlanModalOpen(true);
         return;
       }

@@ -105,16 +105,12 @@ export default function HomeReading({ dictionary, locale, children }: {
   locale: Locale;
   children: React.ReactNode;
 }) {
-  const restored = getHomeSession();
-  const [selection, setSelection] = useState<Selection | null>(restored ? {
-    slug: restored.slug,
-    session: restored.session,
-    opening: restored.opening,
-  } : null);
+  const [selection, setSelection] = useState<Selection | null>(null);
   const [pendingSlug, setPendingSlug] = useState<HomeCardSlug | null>(null);
-  const [entranceComplete, setEntranceComplete] = useState(restored?.entranceComplete ?? false);
-  const session = useRef(restored?.session ?? 0);
-  const opening = useRef(restored?.opening ?? 0);
+  const [entranceComplete, setEntranceComplete] = useState(false);
+  const [sessionRestored, setSessionRestored] = useState(false);
+  const session = useRef(0);
+  const opening = useRef(0);
   const [exiting, setExiting] = useState(false);
   const navigation = useReadingNavigation();
   const { state: categories } = useCategories();
@@ -125,15 +121,30 @@ export default function HomeReading({ dictionary, locale, children }: {
   const open = selection !== null || exiting;
   const activeScroll = useRef<ReturnType<typeof scrollToCards>>(undefined);
   useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const restored = getHomeSession();
+      if (restored) {
+        session.current = restored.session;
+        opening.current = restored.opening;
+        setEntranceComplete(restored.entranceComplete);
+        setSelection({ slug: restored.slug, session: restored.session, opening: restored.opening });
+      } else {
+        completeLocaleSwitch();
+      }
+      setSessionRestored(true);
+    });
+    return () => { active = false; };
+  }, []);
+  useEffect(() => {
+    if (!sessionRestored) return;
     setHomeSession(selection ? { ...selection, entranceComplete } : null);
-  }, [selection, entranceComplete]);
+  }, [selection, entranceComplete, sessionRestored]);
   useEffect(() => () => {
     if (isLocaleSwitchPending()) return;
     clearHomeSession();
   }, []);
-  useEffect(() => {
-    if (!restored) completeLocaleSwitch();
-  }, [restored]);
   useEffect(() => {
     if (window.location.hash !== "#top-block" || selection) {
       pendingCatalogAnchor.current = false;

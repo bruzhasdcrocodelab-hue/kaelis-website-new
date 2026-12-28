@@ -52,12 +52,6 @@ const pl = {
     purchaseUnavailable: "Zakup planu nie jest jeszcze dostępny.",
     accountCheckError: "Nie udało się sprawdzić konta. Spróbuj ponownie.",
     checkingAccount: "Sprawdzanie konta…",
-    mockPlanOneName: "Plan demonstracyjny Premium",
-    mockPlanTwoName: "Plan demonstracyjny Ultimate",
-    mockPlanDescription: "Tymczasowy przykładowy plan do podglądu kart.",
-    mockBenefitOne: "Więcej rozkładów tarota",
-    mockBenefitTwo: "Szerszy dostęp do funkcji",
-    mockBenefitThree: "Priorytetowy dostęp do nowych funkcji",
   },
   hero: {
     titleLine1: "Twój przewodnik",

@@ -52,12 +52,6 @@ const es = {
     purchaseUnavailable: "La compra del plan aún no está disponible.",
     accountCheckError: "No se pudo comprobar tu cuenta. Inténtalo de nuevo.",
     checkingAccount: "Comprobando tu cuenta…",
-    mockPlanOneName: "Plan demo Premium",
-    mockPlanTwoName: "Plan demo Ultimate",
-    mockPlanDescription: "Plan de ejemplo temporal para previsualizar las tarjetas.",
-    mockBenefitOne: "Más tiradas de tarot",
-    mockBenefitTwo: "Acceso ampliado a funciones",
-    mockBenefitThree: "Acceso prioritario a nuevas funciones",
   },
   hero: {
     titleLine1: "Tu guía",
