@@ -19,6 +19,7 @@ const en = {
     checkingAccount: "Checking your account…",
     profileAuthRequired: "Sign in or create an account to view your profile.",
     profileAuthAction: "Sign in or register",
+    googleUnavailable: "Google sign-in is unavailable right now. Please try again later.",
     submitting: "Please wait…",
     requestFailed: "We couldn’t complete the request. Please try again.",
     passwordMismatch: "The passwords do not match.",

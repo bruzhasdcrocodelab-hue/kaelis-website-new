@@ -21,6 +21,7 @@ const de = {
     checkingAccount: "Konto wird überprüft…",
     profileAuthRequired: "Melde dich an oder erstelle ein Konto, um dein Profil zu sehen.",
     profileAuthAction: "Anmelden oder registrieren",
+    googleUnavailable: "Die Google-Anmeldung ist derzeit nicht verfügbar. Bitte versuche es später erneut.",
     submitting: "Bitte warten…",
     requestFailed: "Die Anfrage konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
     passwordMismatch: "Die Passwörter stimmen nicht überein.",

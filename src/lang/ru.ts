@@ -21,6 +21,7 @@ const ru: Dictionary = {
     checkingAccount: "Проверяем аккаунт…",
     profileAuthRequired: "Войдите или зарегистрируйтесь, чтобы открыть профиль.",
     profileAuthAction: "Войти или зарегистрироваться",
+    googleUnavailable: "Вход через Google сейчас недоступен. Попробуйте позже.",
     submitting: "Подождите…",
     requestFailed: "Не удалось выполнить запрос. Попробуйте ещё раз.",
     passwordMismatch: "Пароли не совпадают.",

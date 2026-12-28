@@ -21,6 +21,7 @@ const uk: Dictionary = {
     checkingAccount: "Перевіряємо обліковий запис…",
     profileAuthRequired: "Увійдіть або зареєструйтеся, щоб відкрити профіль.",
     profileAuthAction: "Увійти або зареєструватися",
+    googleUnavailable: "Вхід через Google зараз недоступний. Спробуйте пізніше.",
     submitting: "Зачекайте…",
     requestFailed: "Не вдалося виконати запит. Спробуйте ще раз.",
     passwordMismatch: "Паролі не збігаються.",

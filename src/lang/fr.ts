@@ -21,6 +21,7 @@ const fr = {
     checkingAccount: "Vérification de votre compte…",
     profileAuthRequired: "Connectez-vous ou créez un compte pour voir votre profil.",
     profileAuthAction: "Se connecter ou s’inscrire",
+    googleUnavailable: "La connexion Google est temporairement indisponible. Réessayez plus tard.",
     submitting: "Veuillez patienter…",
     requestFailed: "La demande a échoué. Veuillez réessayer.",
     passwordMismatch: "Les mots de passe ne correspondent pas.",

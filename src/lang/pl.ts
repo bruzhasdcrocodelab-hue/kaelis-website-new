@@ -21,6 +21,7 @@ const pl = {
     checkingAccount: "Sprawdzanie konta…",
     profileAuthRequired: "Zaloguj się lub utwórz konto, aby zobaczyć profil.",
     profileAuthAction: "Zaloguj się lub zarejestruj",
+    googleUnavailable: "Logowanie przez Google jest teraz niedostępne. Spróbuj później.",
     submitting: "Proszę czekać…",
     requestFailed: "Nie udało się wykonać żądania. Spróbuj ponownie.",
     passwordMismatch: "Hasła nie są takie same.",

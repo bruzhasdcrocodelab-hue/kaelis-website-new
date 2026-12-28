@@ -8,6 +8,8 @@ type AuthResponse = {
 };
 
 type AuthCredentials = { email: string; password: string };
+type SocialCredentials = { provider: "google"; identity_token: string };
+type AuthPayload = AuthCredentials | SocialCredentials;
 
 function parseAuthResponse(value: unknown): AuthResponse | null {
   if (!value || typeof value !== "object") return null;
@@ -30,8 +32,8 @@ function parseAuthResponse(value: unknown): AuthResponse | null {
 }
 
 async function authorize(
-  path: "/auth/login" | "/auth/register",
-  credentials: AuthCredentials,
+  path: "/auth/login" | "/auth/register" | "/auth/social",
+  payload: AuthPayload,
   locale: Locale,
 ): Promise<void> {
   await getV2GuestToken(locale);
@@ -39,7 +41,7 @@ async function authorize(
   const response = await apiV2Fetch(path, {
     method: "POST",
     headers: { "Accept-Language": locale },
-    body: JSON.stringify(credentials),
+    body: JSON.stringify(payload),
     // A 401 here means invalid credentials, not an expired guest session.
     skipSessionClear: true,
   });
@@ -76,4 +78,12 @@ export function logIn(credentials: AuthCredentials, locale: Locale): Promise<voi
 
 export function signUp(credentials: AuthCredentials, locale: Locale): Promise<void> {
   return authorize("/auth/register", credentials, locale);
+}
+
+export function signInWithGoogle(identityToken: string, locale: Locale): Promise<void> {
+  return authorize(
+    "/auth/social",
+    { provider: "google", identity_token: identityToken },
+    locale,
+  );
 }

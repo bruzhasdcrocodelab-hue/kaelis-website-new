@@ -21,6 +21,7 @@ const es = {
     checkingAccount: "Comprobando tu cuenta…",
     profileAuthRequired: "Inicia sesión o crea una cuenta para ver tu perfil.",
     profileAuthAction: "Iniciar sesión o registrarse",
+    googleUnavailable: "El inicio de sesión con Google no está disponible ahora. Inténtalo más tarde.",
     submitting: "Espera…",
     requestFailed: "No se pudo completar la solicitud. Inténtalo de nuevo.",
     passwordMismatch: "Las contraseñas no coinciden.",

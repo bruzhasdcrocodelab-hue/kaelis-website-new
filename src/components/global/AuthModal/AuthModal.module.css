@@ -159,6 +159,7 @@
 
 .google {
   display: flex;
+  width: 100%;
   min-height: 54px;
   align-items: center;
   justify-content: center;
@@ -169,6 +170,28 @@
   background: var(--color-white);
   color: var(--color-black-75);
   cursor: pointer;
+}
+
+.googleSlot {
+  position: relative;
+  min-height: 54px;
+}
+
+.googleGis {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+}
+
+.googleGisReady {
+  visibility: visible;
+}
+
+.googleSlot > .google {
+  position: absolute;
+  inset: 0;
 }
 
 .google:disabled {
