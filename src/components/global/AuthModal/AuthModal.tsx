@@ -50,11 +50,13 @@ export default function AuthModal({
   mode,
   onModeChange,
   onClose,
+  onSuccess,
 }: {
   locale: Locale;
   mode: AuthMode;
   onModeChange: (mode: AuthMode) => void;
   onClose: () => void;
+  onSuccess: () => void;
 }) {
   const text = dictionaries[locale].auth;
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -131,7 +133,7 @@ export default function AuthModal({
 
     try {
       await signInWithGoogle(response.credential, locale);
-      onClose();
+      onSuccess();
     } catch (reason) {
       setError(reason instanceof Error && reason.message ? reason.message : text.requestFailed);
     } finally {
@@ -189,7 +191,7 @@ export default function AuthModal({
       } else {
         await logIn(credentials, locale);
       }
-      onClose();
+      onSuccess();
     } catch (reason) {
       setError(reason instanceof Error && reason.message ? reason.message : text.requestFailed);
     } finally {

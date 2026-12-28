@@ -14,8 +14,8 @@
 }
 
 .dialog::backdrop {
-  /* background: var(--color-overlay-dark); */
-  /* backdrop-filter: blur(2px); */
+  background: rgba(27, 20, 40, 0.3);
+  backdrop-filter: blur(8px);
 }
 
 .card {

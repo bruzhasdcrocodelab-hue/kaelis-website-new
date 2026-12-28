@@ -71,7 +71,7 @@ export default function ProfileAuthGuard({
         {status === "error" && copy.error.description}
       </p>
       {status === "guest" && (
-        <MainButton type="button" variant="gradient" size="medium" onClick={openAuth}>
+        <MainButton type="button" variant="gradient" size="medium" onClick={() => void openAuth()}>
           {copy.auth.profileAuthAction}
         </MainButton>
       )}

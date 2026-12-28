@@ -11,6 +11,7 @@ import type { Dictionary, Locale } from "@/lang";
 import { useReading } from "@/lib/tarot/useReading";
 import { readingMessages } from "@/lib/tarot/messages";
 import { speakerGuide } from "@/lib/tarot/styleStore";
+import { useReadingAccess } from "@/components/reading/useReadingAccess";
 import styles from "./CategoryAskBlock.module.css";
 
 export interface CategoryAskBlockProps {
@@ -26,6 +27,7 @@ export interface CategoryAskBlockProps {
 
 export default function CategoryAskBlock({ dictionary, locale, categoryId, spreadId, exampleQuestions, categoryLabel, onReadingStarted, onReadingStart }: CategoryAskBlockProps) {
   const flow = useReading(locale, categoryId, spreadId);
+  const access = useReadingAccess(locale);
   const question = flow.draftQuestion;
   const setQuestion = flow.setDraftQuestion;
   const navigation = useReadingNavigation();
@@ -47,8 +49,10 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
       onReadingStart?.();
       void flow.submit(value);
     };
-    if (started) navigation?.request(submit, "switch");
-    else submit();
+    void access.requestReading(() => {
+      if (started) navigation?.request(submit, "switch");
+      else submit();
+    });
   };
 
   return <section id="category-ask-question" className={styles.section} aria-label={dictionary.categoryPage.topBlock.askTitle}>
@@ -74,15 +78,15 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
         <MainButton variant="default" size="small" className={styles.triggerMobile} icon={speakerIcon} aria-label={speakerLabel} onClick={() => setGuideSheetOpen(true)} disabled={flow.busy || !flow.speakers.length} muted>{speakerLabel}</MainButton>
       </div>
       <label className={`font-instrument-sm ${styles.label}`} htmlFor="category-question">{dictionaries[locale].categoryCopy.question}</label>
-      <textarea id="category-question" className={`font-instrument-sm ${styles.input}`} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={dictionary.categoryPage.topBlock.placeholder} disabled={flow.busy} aria-invalid={!!flow.error} />
+      <textarea id="category-question" className={`font-instrument-sm ${styles.input}`} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={dictionary.categoryPage.topBlock.placeholder} disabled={flow.busy || access.checking} aria-invalid={!!flow.error} />
       <div className={styles.submitWrap}>
-        <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" onClick={() => start(question, true)} disabled={!question.trim() || flow.busy || !flow.speakerId} aria-busy={flow.busy}>{flow.busy ? text.loading : dictionaries[locale].categoryCopy.getReading}</MainButton>
+        <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" onClick={() => start(question, true)} disabled={!question.trim() || flow.busy || access.checking || !flow.speakerId} aria-busy={flow.busy || access.checking}>{flow.busy ? text.loading : access.checking ? access.checkingLabel : dictionaries[locale].categoryCopy.getReading}</MainButton>
       </div>
       <p className={`font-instrument-xs ${styles.tryTitle}`}>{dictionaries[locale].categoryCopy.tryQuestion}</p>
       <div className={styles.presets}>
-        {exampleQuestions.slice(0, 3).map((question) => <button className={`font-instrument-xs ${styles.preset}`} key={question._key} type="button" onClick={() => start(question.text, false)} disabled={flow.busy || !flow.speakerId}><span className={styles.presetIcon} aria-hidden />{question.text}</button>)}
+        {exampleQuestions.slice(0, 3).map((question) => <button className={`font-instrument-xs ${styles.preset}`} key={question._key} type="button" onClick={() => start(question.text, false)} disabled={flow.busy || access.checking || !flow.speakerId}><span className={styles.presetIcon} aria-hidden />{question.text}</button>)}
       </div>
-      {flow.error && <p className={`font-instrument-xs ${styles.error}`} role="alert">{flow.error}</p>}
+      {(flow.error || access.error) && <p className={`font-instrument-xs ${styles.error}`} role="alert">{access.error || flow.error}</p>}
       <span className={styles.category} aria-hidden>{categoryLabel}</span>
       <BottomSheetSelect
         open={guideSheetOpen}
@@ -91,6 +95,7 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
         selectedValue={flow.speakerId}
         onSelect={flow.setSpeakerId}
       />
+      {access.modal}
     </div>
   </section>;
 }

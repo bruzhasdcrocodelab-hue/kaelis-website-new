@@ -321,6 +321,40 @@ export async function resolveV2AccountType(
   return accountType;
 }
 
+export type V2ReadingAccess = {
+  accountType: V2AccountType;
+  hasActivePlan: boolean;
+};
+
+/** Read the server's account and subscription access before starting a Tarot reading. */
+export async function resolveV2ReadingAccess(locale: Locale): Promise<V2ReadingAccess> {
+  const response = await apiV2Fetch("/account", {
+    headers: { "Accept-Language": locale },
+  });
+  if (response.status === 401) return { accountType: "guest", hasActivePlan: false };
+  if (!response.ok) {
+    throw new Error(`Account access lookup failed (${response.status})`);
+  }
+
+  const body = await response.json() as { data?: unknown };
+  const data = body?.data && typeof body.data === "object" ? body.data : body;
+  const wrappedAccount = (data as { account?: unknown }).account;
+  const account = wrappedAccount && typeof wrappedAccount === "object" ? wrappedAccount : data;
+  const registered = (account as { is_registered?: unknown }).is_registered;
+  if (typeof registered !== "boolean") throw new Error("Account response is invalid");
+
+  const access = (account as { access?: unknown }).access;
+  const active = access && typeof access === "object"
+    ? (access as { subscription_active?: unknown }).subscription_active
+    : undefined;
+  if (registered && typeof active !== "boolean") throw new Error("Account access response is invalid");
+
+  return {
+    accountType: registered ? "user" : "guest",
+    hasActivePlan: registered && active === true,
+  };
+}
+
 /** Relative Kaelis API paths only; returns the Response for the caller to handle. */
 export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
   if (!path.startsWith("/") || path.startsWith("//") || /[\\#]/.test(path)) {

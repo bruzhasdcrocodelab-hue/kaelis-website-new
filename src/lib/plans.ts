@@ -15,6 +15,11 @@ export type WebsitePlansResponse = {
   currentPlanId: number | null;
 };
 
+export type WebsitePlanOffer = {
+  period: "monthly" | "yearly";
+  plan: WebsitePlan;
+};
+
 export async function fetchWebsitePlans(
   locale: Locale,
   signal?: AbortSignal,

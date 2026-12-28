@@ -17,6 +17,7 @@ import AskQuestionStep from "./AskQuestionStep/AskQuestionStep";
 import ChooseCardsStep from "./ChooseCardsStep";
 import RevealCardsStep from "./RevealCardsStep";
 import { useReadingNavigation } from "@/components/reading/ReadingNavigationProvider";
+import { useReadingAccess } from "@/components/reading/useReadingAccess";
 import { useReading } from "@/lib/tarot/useReading";
 import { readingMessages } from "@/lib/tarot/messages";
 import { getReadingSession, getReadingUi, isLocaleSwitchPending, setReadingUi } from "@/lib/tarot/readingSession";
@@ -122,6 +123,7 @@ function SessionContent({
   const sessionActive = active && present;
   const navigation = useReadingNavigation();
   const currentFlow = useReading(locale, categoryId, spreadId, sessionActive, sessionKey);
+  const access = useReadingAccess(locale);
   const readingKey = `reading:${sessionKey}`;
   const [preservedPresentation, setPreservedPresentation] = useState<ReturnType<typeof getReadingSession>>();
   const text = readingMessages[locale];
@@ -342,8 +344,10 @@ function SessionContent({
 
         {step === "ask" && (
           <AskQuestionStep dictionary={dictionary} question={flow.question} onChange={flow.setQuestion}
-            disabled={flow.busy || !flow.speakerId} loading={flow.busy} loadingLabel={text.loading}
-            embedded={embedded} error={flow.error} onContinue={() => { void flow.submit(); }} />
+            disabled={flow.busy || access.checking || !flow.speakerId} loading={flow.busy || access.checking} loadingLabel={access.checking ? access.checkingLabel : text.loading}
+            embedded={embedded} error={access.error || flow.error} onContinue={() => {
+              void access.requestReading(() => { void flow.submit(); });
+            }} />
         )}
         {step === "reveal" && flow.reading && (
           <RevealCardsStep
@@ -371,6 +375,7 @@ function SessionContent({
         selectedValue={flow.speakerId}
         onSelect={flow.setSpeakerId}
       />
+      {access.modal}
     </>
   );
 }

@@ -1,0 +1,27 @@
+.trial {
+  margin: -8px 0 0;
+  color: var(--color-pink);
+  font-weight: 600;
+}
+
+.plans {
+  display: grid;
+  width: min(100%, 640px);
+  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  text-align: left;
+}
+
+.notice {
+  margin: 0;
+  color: var(--color-black-60);
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

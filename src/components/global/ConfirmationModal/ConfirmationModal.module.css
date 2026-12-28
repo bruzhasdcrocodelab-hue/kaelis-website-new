@@ -36,6 +36,17 @@
   background: var(--color-greyish-blue);
   box-shadow: var(--shadow-medium);
 }
+
+.widePanel {
+  width: min(100%, 760px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+
+.widePanel .actions {
+  flex-wrap: nowrap;
+}
+
 .actions {
   display: flex;
   justify-content: center;
@@ -45,5 +56,11 @@
 @media (max-width: 768px) {
   .panel {
     padding: 28px 20px;
+  }
+}
+
+@media (max-width: 620px) {
+  .widePanel .actions {
+    flex-wrap: wrap;
   }
 }
