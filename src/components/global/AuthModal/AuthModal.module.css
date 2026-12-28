@@ -137,16 +137,6 @@
   height: auto;
 }
 
-.forgotPassword {
-  align-self: flex-end;
-  margin: -2px 0 8px;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-black-60);
-  cursor: pointer;
-}
-
 .submit {
   width: 100%;
   margin-top: 16px;
@@ -179,6 +169,17 @@
   background: var(--color-white);
   color: var(--color-black-75);
   cursor: pointer;
+}
+
+.google:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.error {
+  margin: 2px 0 0;
+  color: #9a4040;
+  text-align: left;
 }
 
 .switchPrompt {

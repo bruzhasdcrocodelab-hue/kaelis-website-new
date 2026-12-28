@@ -1,0 +1,30 @@
+.state {
+  display: flex;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  color: var(--color-neutral-900);
+  text-align: center;
+}
+
+.state p {
+  margin: 0;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-black-15);
+  border-top-color: var(--color-pink);
+  border-radius: 50%;
+  animation: profile-auth-spin 800ms linear infinite;
+}
+
+@keyframes profile-auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

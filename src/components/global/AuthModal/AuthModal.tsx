@@ -3,16 +3,14 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import MainButton from "@/components/global/MainButton";
 import { dictionaries, type Locale } from "@/lang";
-import { localizedHref } from "@/lib/routing";
+import { logIn, signUp } from "@/lib/auth";
 import styles from "./AuthModal.module.css";
 
 export type AuthMode = "signUp" | "logIn";
 
 type AuthValues = {
-  fullName: string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -30,17 +28,17 @@ export default function AuthModal({
   onClose: () => void;
 }) {
   const text = dictionaries[locale].auth;
-  const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [values, setValues] = useState<AuthValues>({
-    fullName: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -67,11 +65,35 @@ export default function AuthModal({
     onModeChange(nextMode);
     setPasswordVisible(false);
     setConfirmPasswordVisible(false);
+    setError("");
     setValues((current) => ({ ...current, password: "", confirmPassword: "" }));
   }
 
-  function preventSubmit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
+
+    if (mode === "signUp" && values.password !== values.confirmPassword) {
+      setError(text.passwordMismatch);
+      return;
+    }
+
+    setPending(true);
+    setError("");
+
+    try {
+      const credentials = { email: values.email.trim(), password: values.password };
+      if (mode === "signUp") {
+        await signUp(credentials, locale);
+      } else {
+        await logIn(credentials, locale);
+      }
+      onClose();
+    } catch (reason) {
+      setError(reason instanceof Error && reason.message ? reason.message : text.requestFailed);
+    } finally {
+      setPending(false);
+    }
   }
 
   function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
@@ -81,7 +103,6 @@ export default function AuthModal({
   const title = mode === "signUp" ? text.signUp : text.logIn;
   const emailId = `${id}-email`;
   const passwordId = `${id}-password`;
-  const fullNameId = `${id}-full-name`;
   const confirmPasswordId = `${id}-confirm-password`;
 
   if (typeof document === "undefined") return null;
@@ -101,21 +122,7 @@ export default function AuthModal({
           {title}
         </h2>
 
-        <form className={styles.form} onSubmit={preventSubmit}>
-          {mode === "signUp" && (
-            <div className={`${styles.field} ${values.fullName ? styles.fieldFilled : ""}`}>
-              <label className={styles.fieldLabel} htmlFor={fullNameId}>{text.fullName}</label>
-              <input
-                id={fullNameId}
-                type="text"
-                autoComplete="name"
-                value={values.fullName}
-                onChange={(event) => updateValue("fullName", event.target.value)}
-                required
-              />
-            </div>
-          )}
-
+        <form className={styles.form} onSubmit={submit}>
           <div className={`${styles.field} ${values.email ? styles.fieldFilled : ""}`}>
             <label className={styles.fieldLabel} htmlFor={emailId}>{text.email}</label>
             <input
@@ -123,6 +130,7 @@ export default function AuthModal({
               type="email"
               autoComplete="email"
               value={values.email}
+              disabled={pending}
               onChange={(event) => updateValue("email", event.target.value)}
               required
             />
@@ -134,7 +142,9 @@ export default function AuthModal({
               id={passwordId}
               type={passwordVisible ? "text" : "password"}
               autoComplete={mode === "signUp" ? "new-password" : "current-password"}
+              minLength={6}
               value={values.password}
+              disabled={pending}
               onChange={(event) => updateValue("password", event.target.value)}
               required
             />
@@ -142,6 +152,7 @@ export default function AuthModal({
               type="button"
               className={styles.passwordToggle}
               aria-label={passwordVisible ? text.hidePassword : text.showPassword}
+              disabled={pending}
               onClick={() => setPasswordVisible((visible) => !visible)}
             >
               <Image
@@ -161,7 +172,9 @@ export default function AuthModal({
                 id={confirmPasswordId}
                 type={confirmPasswordVisible ? "text" : "password"}
                 autoComplete="new-password"
+                minLength={6}
                 value={values.confirmPassword}
+                disabled={pending}
                 onChange={(event) => updateValue("confirmPassword", event.target.value)}
                 required
               />
@@ -169,6 +182,7 @@ export default function AuthModal({
                 type="button"
                 className={styles.passwordToggle}
                 aria-label={confirmPasswordVisible ? text.hidePassword : text.showPassword}
+                disabled={pending}
                 onClick={() => setConfirmPasswordVisible((visible) => !visible)}
               >
                 <Image
@@ -180,14 +194,19 @@ export default function AuthModal({
                 />
               </button>
             </div>
-          ) : (
-            <button type="button" className={`font-instrument-sm ${styles.forgotPassword}`}>
-              {text.forgotPassword}
-            </button>
-          )}
+          ) : null}
 
-          <MainButton type="submit" variant="gradient" size="large" className={styles.submit}>
-            {title}
+          {error && <p className={`font-instrument-sm ${styles.error}`} role="alert">{error}</p>}
+
+          <MainButton
+            type="submit"
+            variant="gradient"
+            size="large"
+            className={styles.submit}
+            disabled={pending}
+            aria-busy={pending}
+          >
+            {pending ? text.submitting : title}
           </MainButton>
         </form>
 
@@ -200,7 +219,7 @@ export default function AuthModal({
         <button
           type="button"
           className={`font-instrument-sm-emphasized ${styles.google}`}
-          onClick={() => router.push(localizedHref(locale, "/profile"))}
+          disabled
         >
           <Image src="/icons/google.svg" alt="" width={19} height={19} aria-hidden />
           <span>{text.continueWithGoogle}</span>
@@ -211,6 +230,7 @@ export default function AuthModal({
           <button
             type="button"
             className="font-instrument-sm-emphasized"
+            disabled={pending}
             onClick={() => switchMode(mode === "signUp" ? "logIn" : "signUp")}
           >
             {mode === "signUp" ? text.logIn : text.signUp}

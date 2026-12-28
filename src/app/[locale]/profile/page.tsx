@@ -6,6 +6,7 @@ import Header from "@/components/global/Header/Header";
 import PlanCard, { type PlanCardState } from "@/components/global/PlanCard";
 import AccountInformationCard from "@/components/profile/AccountInformationCard";
 import IdentityCard from "@/components/profile/IdentityCard";
+import ProfileAuthGuard from "@/components/profile/ProfileAuthGuard";
 import RouteAnalytics from "@/components/RouteAnalytics";
 import { dictionaries } from "@/lang";
 import { isUrlLocale, toLocale } from "@/lib/routing";
@@ -196,33 +197,35 @@ export default async function ProfilePage({ params }: Props) {
         </div>
       </section>
       <main className={styles.main}>
-        <div className={styles.content}>
-          <section className={styles.accountSection} aria-label={copy.information}>
-            <IdentityCard name="Example" email="Example@gmail.com" />
-            <AccountInformationCard
-              title={copy.information}
-              description={copy.informationDescription}
-              updateLabel={copy.update}
-              fields={[
-                { label: copy.username, value: "Example" },
-                { label: copy.email, value: "Example@gmail.com" },
-              ]}
-            />
-          </section>
-          <section className={styles.plans} aria-label={copy.eyebrow}>
-            {copy.plans.map((plan, index) => (
-              <PlanCard
-                key={plan.name}
-                name={plan.name}
-                price={plan.price}
-                perMonth={copy.perMonth}
-                description={plan.description}
-                features={[1, 2, 3, 4].map((point) => `${copy.point} ${point} Information`)}
-                state={planStates[index]}
+        <ProfileAuthGuard locale={language}>
+          <div className={styles.content}>
+            <section className={styles.accountSection} aria-label={copy.information}>
+              <IdentityCard name="Example" email="Example@gmail.com" />
+              <AccountInformationCard
+                title={copy.information}
+                description={copy.informationDescription}
+                updateLabel={copy.update}
+                fields={[
+                  { label: copy.username, value: "Example" },
+                  { label: copy.email, value: "Example@gmail.com" },
+                ]}
               />
-            ))}
-          </section>
-        </div>
+            </section>
+            <section className={styles.plans} aria-label={copy.eyebrow}>
+              {copy.plans.map((plan, index) => (
+                <PlanCard
+                  key={plan.name}
+                  name={plan.name}
+                  price={plan.price}
+                  perMonth={copy.perMonth}
+                  description={plan.description}
+                  features={[1, 2, 3, 4].map((point) => `${copy.point} ${point} Information`)}
+                  state={planStates[index]}
+                />
+              ))}
+            </section>
+          </div>
+        </ProfileAuthGuard>
       </main>
       <Footer dictionary={dictionary.footer} locale={language} />
     </div>

@@ -10,12 +10,25 @@ import {
 } from "./config/constants";
 import type { Locale } from "@/lang";
 const STORAGE_KEY = "kaelis.guest-session";
-const V2_STORAGE_KEY = "kaelis.guest-session.v2";
+export const V2_STORAGE_KEY = "kaelis.guest-session.v2";
+export const V2_SESSION_CHANGE_EVENT = "kaelis:v2-session-change";
 const DEVICE_ID_KEY = "kaelis.device-id";
 // The API supplies an opaque token with no expiry. This is a client retention policy.
 const TOKEN_TTL_MS = GUEST_TOKEN_TTL_MS;
 
-type GuestSession = { token: string; expiresAt: number; guestId: string };
+function notifyV2SessionChange(): void {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(V2_SESSION_CHANGE_EVENT));
+  }
+}
+
+export type V2AccountType = "guest" | "user";
+type GuestSession = {
+  token: string;
+  expiresAt: number;
+  guestId: string;
+  accountType?: V2AccountType;
+};
 
 let pendingSession: Promise<string> | undefined;
 let pendingV2Session: Promise<string> | undefined;
@@ -30,6 +43,7 @@ function readSession(key = STORAGE_KEY): GuestSession | null {
       typeof session?.token === "string" &&
       session.token.trim() &&
       typeof session.guestId === "string" && !!session.guestId.trim() &&
+      (session.accountType === undefined || session.accountType === "guest" || session.accountType === "user") &&
       Number.isFinite(session.expiresAt) &&
       session.expiresAt > Date.now()
     ) {
@@ -142,8 +156,10 @@ async function createV2SessionForLocale(locale: Locale): Promise<string> {
     token: body.access_token,
     guestId: String(body.account.id),
     expiresAt: Date.now() + TOKEN_TTL_MS,
+    accountType: "guest",
   };
   window.localStorage.setItem(V2_STORAGE_KEY, JSON.stringify(session));
+  notifyV2SessionChange();
   return session.token;
 }
 
@@ -225,6 +241,7 @@ export async function apiV2Fetch(path: string, init: ApiV2RequestInit = {}): Pro
   });
   if (!skipSessionClear && response.status === 401 && readSession(V2_STORAGE_KEY)?.token === token) {
     window.localStorage.removeItem(V2_STORAGE_KEY);
+    notifyV2SessionChange();
   }
   return response;
 }
@@ -241,6 +258,67 @@ export async function getV2GuestSession(): Promise<GuestSession> {
   const session = readSession(V2_STORAGE_KEY);
   if (!session) throw new Error("v2 guest session unavailable");
   return session;
+}
+
+/** Replace the v2 guest token after login or registration. */
+export function saveV2AuthSession(
+  token: string,
+  accountId: string | number,
+  accountType: V2AccountType,
+): void {
+  if (!token.trim() || !String(accountId).trim()) {
+    throw new Error("Invalid v2 auth session");
+  }
+
+  const session: GuestSession = {
+    token,
+    guestId: String(accountId),
+    expiresAt: Date.now() + TOKEN_TTL_MS,
+    accountType,
+  };
+  window.localStorage.setItem(V2_STORAGE_KEY, JSON.stringify(session));
+  notifyV2SessionChange();
+}
+
+export function getV2AccountType(): V2AccountType | null {
+  if (typeof window === "undefined") return null;
+  return readSession(V2_STORAGE_KEY)?.accountType ?? null;
+}
+
+export async function resolveV2AccountType(
+  locale: Locale,
+  forceRefresh = false,
+): Promise<V2AccountType> {
+  const knownType = getV2AccountType();
+  if (knownType && !forceRefresh) return knownType;
+
+  await getV2GuestToken(locale);
+  const bootstrappedType = getV2AccountType();
+  if (bootstrappedType && !forceRefresh) return bootstrappedType;
+
+  const response = await apiV2Fetch("/account", {
+    headers: { "Accept-Language": locale },
+  });
+  if (response.status === 401) {
+    await getV2GuestToken(locale);
+    return "guest";
+  }
+  if (!response.ok) throw new Error(`Account lookup failed (${response.status})`);
+
+  const body = await response.json() as { data?: unknown };
+  const data = body?.data && typeof body.data === "object" ? body.data : body;
+  const wrappedAccount = (data as { account?: unknown }).account;
+  const account = wrappedAccount && typeof wrappedAccount === "object" ? wrappedAccount : data;
+  const isRegistered = (account as { is_registered?: unknown }).is_registered;
+  if (typeof isRegistered !== "boolean") throw new Error("Account response is invalid");
+
+  const accountType: V2AccountType = isRegistered ? "user" : "guest";
+  const session = readSession(V2_STORAGE_KEY);
+  if (session) {
+    window.localStorage.setItem(V2_STORAGE_KEY, JSON.stringify({ ...session, accountType }));
+    notifyV2SessionChange();
+  }
+  return accountType;
 }
 
 /** Relative Kaelis API paths only; returns the Response for the caller to handle. */
