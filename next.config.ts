@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   experimental: {
     cssChunking: "graph",
     turbopackFileSystemCacheForDev: false,
+    useTypeScriptCli: false,
+    workerThreads: true,
   },
   images: {
     qualities: [75, 100],

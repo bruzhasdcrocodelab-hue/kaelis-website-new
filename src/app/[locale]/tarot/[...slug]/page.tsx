@@ -14,7 +14,8 @@ import { getTarotPage, getTarotPageCards, getTarotPageRoutes } from "@/lib/categ
 
 type Props = { params: Promise<{ locale: string; slug: string[] }> };
 
-export const revalidate = 3600;
+// ISR - кеширование: страницы категорий и раскладов, 24 часа.
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const routes = await getTarotPageRoutes({ includeRedirects: true });

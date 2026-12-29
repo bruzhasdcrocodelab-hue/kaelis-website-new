@@ -1,8 +1,8 @@
 {
   "ru": {
     "/": {
-      "title": "Kaelis — Ваш ИИ-проводник в мир Таро",
-      "description": "🌑 Kaelis 🌑 Ваш ИИ-проводник в мир Таро",
+      "title": "Таро с ИИ онлайн | Kaelis",
+      "description": "Задайте свой вопрос и выберите карты Таро. ИИ бесплатно объяснит их значения с учётом позиций в раскладе, сочетаний карт и вашей ситуации.",
       "image": {"alt": "Женщина вытягивает карту из тематической колоды Таро KaelisAI у окна на закате.", "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot": {
@@ -382,8 +382,8 @@
   },
   "uk": {
     "/": {
-      "title": "Kaelis — Ваш ШІ-провідник у світ Таро",
-      "description": "🌑 Kaelis 🌑 Ваш ШІ-провідник у світ Таро",
+      "title": "Таро з ШІ онлайн | Kaelis",
+      "description": "Поставте запитання та виберіть карти Таро. ШІ безкоштовно пояснить їхні значення з урахуванням позицій у розкладі, поєднань карт і вашої ситуації.",
       "image": {"alt": "Жінка витягає карту з тематичної колоди Таро KaelisAI біля вікна на заході сонця.", "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot": {
@@ -763,8 +763,8 @@
   },
   "en": {
     "/": {
-      "title": "Kaelis — Your AI Guide to Tarot",
-      "description": "🌑 Kaelis 🌑 Your AI Guide to the World of Tarot",
+      "title": "AI Tarot Reader — Personalized Card Interpretations | Kaelis",
+      "description": "Ask a question and draw your tarot cards. Get a free AI interpretation based on your situation, each card’s position, and how the cards work together.",
       "image": {"alt": "A woman draws a card from KaelisAI’s themed tarot deck by a window at sunset.", "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg", "width": 1200, "height": 630}
     },
     "/tarot": {
@@ -1145,7 +1145,7 @@
   "es": {
     "/": {
       "title": "Tarot con IA en línea – Kaelis",
-      "description": "Explora las tiradas de tarot con IA de Kaelis. Elige un tema, formula tu pregunta y encuentra nuevas perspectivas.",
+      "description": "Haz tu pregunta y elige las cartas del tarot. La IA interpreta gratis cada carta según su posición, su relación con las demás y tu situación.",
       "image": {
         "alt": "Una mujer saca una carta de tarot junto a una ventana al atardecer.",
         "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg",
@@ -1178,7 +1178,7 @@
   "pl": {
     "/": {
       "title": "Tarot z AI online – Kaelis",
-      "description": "Poznaj rozkłady tarota z AI w Kaelis. Wybierz temat, zadaj pytanie i spójrz na swoją sytuację z nowej perspektywy.",
+      "description": "Zadaj pytanie i wybierz karty tarota. AI bezpłatnie wyjaśni ich znaczenie, uwzględniając pozycje w rozkładzie, powiązania między kartami i Twoją sytuację.",
       "image": {
         "alt": "Kobieta losuje kartę tarota przy oknie o zachodzie słońca.",
         "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg",
@@ -1211,7 +1211,7 @@
   "de": {
     "/": {
       "title": "Tarot online mit KI – Kaelis",
-      "description": "Entdecke Tarot-Legungen mit KI auf Kaelis. Wähle ein Thema, stell eine Frage und gewinne neue Perspektiven.",
+      "description": "Stell deine Frage und zieh deine Tarotkarten. Die KI deutet sie kostenlos und berücksichtigt dabei ihre Positionen, ihr Zusammenspiel und deine Situation.",
       "image": {
         "alt": "Eine Frau zieht am Fenster bei Sonnenuntergang eine Tarotkarte.",
         "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg",
@@ -1244,7 +1244,7 @@
   "fr": {
     "/": {
       "title": "Tarot en ligne avec l’IA – Kaelis",
-      "description": "Découvrez les tirages de tarot avec l’IA de Kaelis. Choisissez un thème, posez une question et explorez de nouvelles perspectives.",
+      "description": "Posez votre question et tirez vos cartes de tarot. L’IA les interprète gratuitement selon leur position, leurs liens et votre situation.",
       "image": {
         "alt": "Une femme tire une carte de tarot près d’une fenêtre au coucher du soleil.",
         "url": "https://cdn.sanity.io/images/jcsmje02/production/5aacc96dea2ca6dd3b12f9a961ecf290e3c41f23-1200x630.jpg",

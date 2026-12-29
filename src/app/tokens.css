@@ -212,8 +212,8 @@
   --color-loading-progress-surface: #fff;
   --mask-solid: linear-gradient(#fff 0 0);
   /* ---- Typography: font families ---- */
-  --font-cormorant-garamond: "Cormorant Garamond", serif;
-  --font-manrope: "Manrope", sans-serif;
+  --font-cormorant-garamond: "Cormorant Garamond Variable", serif;
+  --font-manrope: "Manrope Variable", sans-serif;
   --leading-heading: 1.2;
   --leading-interface: 1.25;
   /* ---- Typography: shared type scale (px) ---- */
