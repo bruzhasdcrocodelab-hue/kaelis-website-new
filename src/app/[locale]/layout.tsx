@@ -1,10 +1,8 @@
 import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
-import { isUrlLocale, localizedHref, toLocale, urlLocales } from "@/lib/routing";
+import { isUrlLocale, toLocale, urlLocales } from "@/lib/routing";
 import GuestAuth from "@/components/GuestAuth";
 import SiteProviders from "@/components/SiteProviders";
-import JsonLd from "@/components/seo/JsonLd";
-import { siteOrigin } from "@/lib/seo";
 import { htmlLang } from "@/lang";
 import { GOOGLE_ANALYTICS_ID } from "@/lib/config/constants";
 import AnalyticsBootstrap from "@/components/AnalyticsBootstrap";
@@ -33,7 +31,6 @@ export default async function LocaleLayout({ children, params }: {
   const { locale } = await params;
   if (!isUrlLocale(locale)) notFound();
   const language = toLocale(locale);
-  const url = new URL(localizedHref(language), siteOrigin).toString();
   return <html lang={htmlLang[language]} className={`${cormorantGaramond.variable} ${manrope.variable} h-full antialiased`}>
     <head>
       {/* Keep the legacy Bing AI preference during Microsoft's transition. */}
@@ -42,19 +39,6 @@ export default async function LocaleLayout({ children, params }: {
       <meta name="p:domain_verify" content="b5232c348e81fab7431587158e2e07e5" />
     </head>
     <body className="min-h-full flex flex-col">
-      <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "Kaelis",
-        url: siteOrigin,
-      }} />
-      <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "Kaelis",
-        url,
-        inLanguage: language,
-      }} />
       <GuestAuth />
       <SiteProviders locale={language}>{children}</SiteProviders>
       <AnalyticsBootstrap measurementId={GOOGLE_ANALYTICS_ID} />
