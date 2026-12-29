@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+import "@fontsource-variable/manrope";
 import { isUrlLocale, toLocale, urlLocales } from "@/lib/routing";
 import GuestAuth from "@/components/GuestAuth";
 import SiteProviders from "@/components/SiteProviders";
@@ -7,18 +9,6 @@ import { htmlLang } from "@/lang";
 import { GOOGLE_ANALYTICS_ID } from "@/lib/config/constants";
 import AnalyticsBootstrap from "@/components/AnalyticsBootstrap";
 import "../globals.css";
-
-const cormorantGaramond = Cormorant_Garamond({
-  variable: "--font-cormorant-garamond",
-  preload: false,
-  style: ["normal", "italic"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin", "cyrillic"],
-  style: "normal",
-});
 
 export function generateStaticParams() {
   return urlLocales.map(locale => ({ locale }));
@@ -31,7 +21,7 @@ export default async function LocaleLayout({ children, params }: {
   const { locale } = await params;
   if (!isUrlLocale(locale)) notFound();
   const language = toLocale(locale);
-  return <html lang={htmlLang[language]} className={`${cormorantGaramond.variable} ${manrope.variable} h-full antialiased`}>
+  return <html lang={htmlLang[language]} className="h-full antialiased">
     <head>
       {/* Keep the legacy Bing AI preference during Microsoft's transition. */}
       <meta name="bingbot" content="noarchive" />

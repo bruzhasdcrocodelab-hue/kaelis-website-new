@@ -7,7 +7,7 @@ import de from "./de";
 import fr from "./fr";
 import type { Locale } from "./locales";
 
-export { htmlLang, type Locale } from "./locales";
+export { htmlLang, locales, type Locale } from "./locales";
 export type { Dictionary };
 
 export const defaultLocale: Locale = "en";
