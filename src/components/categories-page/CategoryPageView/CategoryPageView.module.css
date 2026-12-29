@@ -67,7 +67,7 @@
   z-index: 2;
 }
 
-.breadcrumbs {
+.heroCopy > .breadcrumbs {
   justify-content: flex-start;
   width: 100%;
   margin: 0;
@@ -180,11 +180,6 @@
   .hero::before {
     opacity: .3;
     background: radial-gradient(ellipse 22% 25% at 90% 35%, rgb(236 200 238 / .3) 0%, transparent 72%);
-  }
-
-  .breadcrumbs {
-    width: 100%;
-    margin: 0;
   }
 
   .heroCopy {

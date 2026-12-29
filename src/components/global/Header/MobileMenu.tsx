@@ -240,7 +240,7 @@ export default function MobileMenu({ dictionary, locale }: MobileMenuProps) {
             </button>
             <div className={styles.divider} />
             <Link
-              href="/tarot/answer"
+              href="/tarot/instant-answer"
               role="menuitem"
               className={`font-instrument-sm-emphasized ${styles.item} ${styles.tarotReading}`}
               onClick={closeMenu}

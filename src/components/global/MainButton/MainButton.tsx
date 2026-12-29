@@ -31,6 +31,8 @@ export interface MainButtonProps
   iconRotation?: number;
   /** When set, renders as a `next/link` with the same styling instead of a `<button>`. */
   href?: string;
+  target?: string;
+  rel?: string;
   /** When true, forces the label and icon to `--color-black-75` regardless of `variant`. */
   muted?: boolean;
 }
@@ -113,6 +115,8 @@ export default function MainButton({
   icon,
   iconRotation,
   href,
+  target,
+  rel,
   muted,
   children,
   className,
@@ -177,6 +181,8 @@ export default function MainButton({
     return (
       <Link
         href={href}
+        target={target}
+        rel={rel}
         className={buttonClasses}
         style={style}
         aria-label={rest["aria-label"]}

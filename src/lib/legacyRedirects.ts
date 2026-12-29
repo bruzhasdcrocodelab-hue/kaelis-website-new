@@ -11,7 +11,13 @@ const articleSlugs = Object.keys(legacyArticleRedirects).reduce((entries, source
   return entries;
 }, new Set<string>());
 
-const tarotPaths = Object.keys(content.en).filter(path => path.startsWith("/tarot/"));
+const tarotPaths = [
+  ...Object.keys(content.en).filter(path => path.startsWith("/tarot/")),
+  // Keep abbreviated legacy URLs working after removing these pages from the SEO catalog.
+  "/tarot/decision/decision",
+  "/tarot/health/health",
+  "/tarot/trips/trip",
+];
 const categorySlugs = [...new Set(tarotPaths.map(path => path.split("/")[2]))];
 const legacyArticleAliases: Readonly<Record<string, string>> = {
   "exploring-the-mystical-connection-between-tarot-and-numerology":
@@ -90,6 +96,10 @@ function uniquePrefix(value: string, candidates: string[]): string | undefined {
 function tarotRedirect(pathname: string): Redirect | undefined {
   const parts = pathname.slice(1).split("/");
   if (!isUrlLocale(parts[0]) || parts[1] !== "tarot") return undefined;
+  if (parts[2] === "answer" && (parts.length === 3 || parts.length === 4)) {
+    parts[2] = "instant-answer";
+    return { destination: `/${parts.join("/")}`, status: 308 };
+  }
   if (parts.length === 3) {
     const category = uniquePrefix(parts[2], categorySlugs);
     return category ? { destination: `/${parts[0]}/tarot/${category}`, status: 308 } : undefined;

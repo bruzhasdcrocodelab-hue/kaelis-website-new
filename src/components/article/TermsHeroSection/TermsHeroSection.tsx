@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Dictionary, Locale } from "@/lang";
 import { htmlLang } from "@/lang";
+import { splitHeadingWords } from "@/lib/headingWords";
 import styles from "./TermsHeroSection.module.css";
 
 export interface TermsHeroSectionProps {
@@ -14,8 +15,8 @@ export default function TermsHeroSection({ dictionary, locale }: TermsHeroSectio
   const ref = useRef<HTMLHeadingElement>(null);
   const [wrapped, setWrapped] = useState(false);
 
-  const title = dictionary.title.replace(/\u00ad/g, "");
-  const words = title.trim().split(/\s+/);
+  const title = dictionary.title;
+  const words = splitHeadingWords(title, locale);
 
   useLayoutEffect(() => {
     const el = ref.current;

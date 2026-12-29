@@ -193,7 +193,7 @@ export default function TarotCardsPageView({ dictionary, locale, cards }: { dict
             <h2>{t.guideTitle}</h2>
             <p>{t.guideText}</p>
             <div className={styles.guideButton}>
-              <MainButton variant="gradient" size="medium" href="/tarot/answer" icon="/icons/right-arrow.svg">{t.button}</MainButton>
+              <MainButton variant="gradient" size="medium" href="/tarot/instant-answer" icon="/icons/right-arrow.svg">{t.button}</MainButton>
             </div>
           </div>
           <div className={styles.facts}>

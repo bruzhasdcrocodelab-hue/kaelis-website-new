@@ -30,6 +30,7 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
   const access = useReadingAccess(locale);
   const question = flow.draftQuestion;
   const setQuestion = flow.setDraftQuestion;
+  const submitDisabled = !question.trim() || flow.busy || access.checking || !flow.speakerId;
   const navigation = useReadingNavigation();
   const [guideSheetOpen, setGuideSheetOpen] = useState(false);
   const text = readingMessages[locale];
@@ -54,6 +55,7 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
       else submit();
     });
   };
+  const submitQuestion = () => start(question, true);
 
   return <section id="category-ask-question" className={styles.section} aria-label={dictionary.categoryPage.topBlock.askTitle}>
     <Image
@@ -78,13 +80,46 @@ export default function CategoryAskBlock({ dictionary, locale, categoryId, sprea
         <MainButton variant="default" size="small" className={styles.triggerMobile} icon={speakerIcon} aria-label={speakerLabel} onClick={() => setGuideSheetOpen(true)} disabled={flow.busy || !flow.speakers.length} muted>{speakerLabel}</MainButton>
       </div>
       <label className={`font-instrument-sm ${styles.label}`} htmlFor="category-question">{dictionaries[locale].categoryCopy.question}</label>
-      <textarea id="category-question" className={`font-instrument-sm ${styles.input}`} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={dictionary.categoryPage.topBlock.placeholder} disabled={flow.busy || access.checking} aria-invalid={!!flow.error} />
+      <textarea
+        id="category-question"
+        className={`font-instrument-sm ${styles.input}`}
+        value={question}
+        onChange={(event) => setQuestion(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          if (!submitDisabled && !event.repeat) submitQuestion();
+        }}
+        placeholder={dictionary.categoryPage.topBlock.placeholder}
+        disabled={flow.busy || access.checking}
+        aria-invalid={!!flow.error}
+      />
       <div className={styles.submitWrap}>
-        <MainButton variant="gradient" size="small" icon="/icons/right-arrow.svg" onClick={() => start(question, true)} disabled={!question.trim() || flow.busy || access.checking || !flow.speakerId} aria-busy={flow.busy || access.checking}>{flow.busy ? text.loading : access.checking ? access.checkingLabel : dictionaries[locale].categoryCopy.getReading}</MainButton>
+        <MainButton
+          variant="gradient"
+          size="small"
+          icon="/icons/right-arrow.svg"
+          onClick={submitQuestion}
+          disabled={submitDisabled}
+          aria-busy={flow.busy || access.checking}
+        >
+          {flow.busy ? text.loading : access.checking ? access.checkingLabel : dictionaries[locale].categoryCopy.getReading}
+        </MainButton>
       </div>
       <p className={`font-instrument-xs ${styles.tryTitle}`}>{dictionaries[locale].categoryCopy.tryQuestion}</p>
       <div className={styles.presets}>
-        {exampleQuestions.slice(0, 3).map((question) => <button className={`font-instrument-xs ${styles.preset}`} key={question._key} type="button" onClick={() => start(question.text, false)} disabled={flow.busy || access.checking || !flow.speakerId}><span className={styles.presetIcon} aria-hidden />{question.text}</button>)}
+        {exampleQuestions.slice(0, 3).map((question) => (
+          <button
+            className={`font-instrument-xs ${styles.preset}`}
+            key={question._key}
+            type="button"
+            onClick={() => start(question.text, false)}
+            disabled={flow.busy || access.checking || !flow.speakerId}
+          >
+            {question.text}
+            <span className={styles.presetIcon} aria-hidden />
+          </button>
+        ))}
       </div>
       {(flow.error || access.error) && <p className={`font-instrument-xs ${styles.error}`} role="alert">{access.error || flow.error}</p>}
       <span className={styles.category} aria-hidden>{categoryLabel}</span>

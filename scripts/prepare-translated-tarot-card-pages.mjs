@@ -282,7 +282,7 @@ function makeDocument(card, index) {
           {_key: 'upright', title: locale === 'en' ? 'Upright' : 'Пряме положення', text: upText},
           {_key: 'reversed', title: locale === 'en' ? 'Reversed' : 'Перевернуте положення', text: revText},
         ],
-        askLabel: copy.askLabel, readingHref: '/tarot/answer/triplet',
+        askLabel: copy.askLabel, readingHref: '/tarot/instant-answer/triplet',
       },
       cards: copy.spreadNames.map((spreadName, spreadIndex) => ({
         _key: `spread-${spreadIndex === 0 ? 'triplet' : 'celtic-cross'}`,
@@ -292,10 +292,10 @@ function makeDocument(card, index) {
           ? `Read ${name} in the context of the question and its position. The other cards add detail; together, they can help you identify a practical next step.`
           : `Читайте карту «${name}» з огляду на запитання та її позицію. Інші карти додають подробиці, а разом вони допомагають визначити практичний наступний крок.`, `${locale}-spread-${spreadIndex + 1}-${card.slug}`),
         positions: positions[spreadIndex].map((text, positionIndex) => ({_key: `position-${spreadIndex + 1}-${positionIndex + 1}`, title: positionLabels[spreadIndex][positionIndex], text})),
-        readingHref: spreadIndex === 0 ? '/tarot/answer/triplet' : '/tarot/answer/celtic-cross',
+        readingHref: spreadIndex === 0 ? '/tarot/instant-answer/triplet' : '/tarot/instant-answer/celtic-cross',
         buttonLabel: copy.spreadButtons[spreadIndex],
       })),
-      relatedLinks: copy.linkLabels.map((label, linkIndex) => ({_key: `related-${['triplet', 'celtic-cross', 'tarot'][linkIndex]}`, label, href: ['/tarot/answer/triplet', '/tarot/answer/celtic-cross', '/tarot'][linkIndex]})),
+      relatedLinks: copy.linkLabels.map((label, linkIndex) => ({_key: `related-${['triplet', 'celtic-cross', 'tarot'][linkIndex]}`, label, href: ['/tarot/instant-answer/triplet', '/tarot/instant-answer/celtic-cross', '/tarot'][linkIndex]})),
     },
     symbols: {heading: copy.symbolsHeading(name), description: copy.symbolsDescription(name), items: symbolsDescription, note: copy.symbolsNote(name)},
     combinations: {
@@ -315,7 +315,7 @@ function makeDocument(card, index) {
         answer: block(copy.faqAnswers(name, upright, reversed)[faqIndex], `faq-a-${locale}-${card.slug}-${faqIndex + 1}`),
       })),
     },
-    action: {heading: copy.actionHeading(name), description: copy.actionDescription(name), link: {label: copy.actionLabel, href: '/tarot/answer/triplet'}},
+    action: {heading: copy.actionHeading(name), description: copy.actionDescription(name), link: {label: copy.actionLabel, href: '/tarot/instant-answer/triplet'}},
     seo: {
       title,
       description: seoDescription,

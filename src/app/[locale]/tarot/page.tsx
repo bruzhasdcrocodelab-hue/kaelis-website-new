@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const count = groups.reduce((total, group) => total + group.links.length, 0);
   const form = new Intl.PluralRules(language).select(count);
   const noun = form === "one" ? "расклад" : form === "few" ? "расклада" : "раскладов";
-  const description = entry.description.replace("Более 60 раскладов", `${count} ${noun}`);
+  const description = entry.description.replace("Десятки раскладов", `${count} ${noun}`);
   return pageMetadataFromEntry(language, "/tarot", { ...entry, description });
 }
 
