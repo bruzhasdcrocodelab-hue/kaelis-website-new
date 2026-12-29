@@ -97,7 +97,7 @@ export default function ReadingPlansModal({ open, locale, onClose }: Props) {
             {orderedOffers.map(({ period, plan }) => {
               const isYearly = period === "yearly";
               const state: PlanCardState = {
-                type: "available",
+                type: "bestValue",
                 badgeLabel: isYearly ? copy.yearly : copy.monthly,
                 actionLabel: copy.choosePlan,
               };

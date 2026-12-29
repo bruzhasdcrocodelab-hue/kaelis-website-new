@@ -4,6 +4,7 @@
   --background: var(--color-white);
   --foreground: var(--color-neutral-900);
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 @theme inline {
