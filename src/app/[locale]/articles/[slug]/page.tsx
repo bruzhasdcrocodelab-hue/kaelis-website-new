@@ -8,7 +8,8 @@ import { getArticle, getArticleSlugs, getArticleTranslations } from "@/lib/artic
 import { isUrlLocale, languageAlternates, localizedHref, toLocale, toUrlLocale } from "@/lib/routing";
 import { ogImagePath, openGraphLocale, siteOrigin } from "@/lib/seo";
 
-export const revalidate = 3600;
+// ISR - кеширование: страницы статей, 7 дней.
+export const revalidate = 604800;
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 

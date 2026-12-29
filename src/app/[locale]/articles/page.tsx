@@ -6,7 +6,8 @@ import { getArticles } from "@/lib/articles/content";
 import { isUrlLocale, languageAlternates, localizedHref, toLocale } from "@/lib/routing";
 import { openGraphLocale, siteOrigin } from "@/lib/seo";
 
-export const revalidate = 3600;
+// ISR - кеширование: каталог статей, 6 часов.
+export const revalidate = 21600;
 
 type Props = { params: Promise<{ locale: string }> };
 

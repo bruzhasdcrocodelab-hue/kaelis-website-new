@@ -10,7 +10,8 @@ import { loadPublicTarotCatalog } from "@/lib/categories/server";
 import { getSeo, pageMetadata, pageMetadataFromEntry, pageTitle } from "@/lib/seo";
 import { getTarotCategoryCards, getTarotPageRoutes } from "@/lib/categories/tarotPageContent";
 
-export const revalidate = 3600;
+// ISR - кеширование: каталог категорий и раскладов, 24 часа.
+export const revalidate = 86400;
 
 const getCatalogIndex = cache(async (language: Locale) => {
   const [catalog, routes] = await Promise.all([

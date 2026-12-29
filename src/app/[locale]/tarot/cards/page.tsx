@@ -10,7 +10,8 @@ import { isUrlLocale, languageAlternates, localizedHref, toLocale } from "@/lib/
 import { ogImagePath, openGraphLocale, siteOrigin } from "@/lib/seo";
 import { getTarotGuideCards } from "@/lib/tarotCardPages";
 
-export const revalidate = 3600;
+// ISR - кеширование: каталог карт Таро, 24 часа.
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ locale: string }> };
 

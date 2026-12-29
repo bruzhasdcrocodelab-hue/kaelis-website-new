@@ -19,7 +19,8 @@ import { tarotGuideCards } from "@/lib/tarotCards";
 import { isUrlLocale, languageAlternates, localizedHref, toLocale } from "@/lib/routing";
 import { ogImagePath, openGraphLocale, siteOrigin } from "@/lib/seo";
 
-export const revalidate = 3600;
+// ISR - кеширование: страницы карт Таро, 7 дней.
+export const revalidate = 604800;
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 

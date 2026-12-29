@@ -8,7 +8,8 @@ import { tarotGuideCards } from "@/lib/tarotCards";
 import { policyHref, policyKeys } from "@/lib/policies/catalog";
 import { siteOrigin } from "@/lib/seo";
 
-export const revalidate = 3600;
+// ISR - кеширование: sitemap, 24 часа.
+export const revalidate = 86400;
 
 const staticPaths = ["/", "/faq", "/tarot", "/tarot/cards", "/articles"];
 

@@ -141,7 +141,8 @@ export async function getRecommendedArticles(locale: Locale, pageId?: string) {
       "categories": *[_type == "blogCategory" && language == $language]{ _id, title }
     }`,
     { language },
-    { next: { revalidate: 3600 } },
+    // ISR - кеширование: пул рекомендаций статей, 24 часа.
+    { next: { revalidate: 86400 } },
   );
   const candidates = articles.flatMap((article) => {
     const preview = mapPreview(article, categories);
