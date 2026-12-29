@@ -97,7 +97,7 @@ try {
     let submissions = 0;
     await page.route('**/api/kaelis/**', async route => {
       const path = new URL(route.request().url()).pathname;
-      const base = { id: 4, slug: 'answer', name: 'Answer', site_description: 'Reading', image: null, need_new_plan: false };
+      const base = { id: 4, slug: 'instant-answer', name: 'Answer', site_description: 'Reading', image: null, need_new_plan: false };
       let body;
       if (path.endsWith('/user/anonymous')) body = { data: { token_type: 'Bearer', access_token: 'test-only', guest: { id: 1 } } };
       else if (path.endsWith('/tarot/category')) body = { data: [base, { ...base, id: 5, slug: 'family', name: 'Family' }], meta: { current_page: 1, last_page: 1 } };

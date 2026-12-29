@@ -170,13 +170,13 @@ function makeDocument(card, index) {
           {_key: 'upright', title: 'Прямое положение', text: uprightText},
           {_key: 'reversed', title: 'Перевёрнутое положение', text: reversedText},
         ],
-        askLabel: 'Попробовать расклад «Триплет»', readingHref: '/tarot/answer/triplet',
+        askLabel: 'Попробовать расклад «Триплет»', readingHref: '/tarot/instant-answer/triplet',
       },
       cards: [
-        {_key: 'spread-triplet', heading: 'Расклад «Триплет»', question: `Как тема карты ${name} проявляется в моей ситуации и какой шаг будет полезен?`, description: block(`Поставьте ${name} рядом с двумя картами расклада и прочитайте их как последовательность: контекст, развитие и возможное направление действий.`, `triplet-${card.slug}`), positions: [{_key: 'position-context', title: 'Контекст', text: `Что в ситуации связано с темой «${upright[0]}».`}, {_key: 'position-next-step', title: 'Следующий шаг', text: `Проверьте вывод на практике и выберите действие.`}], readingHref: '/tarot/answer/triplet', buttonLabel: 'Попробовать «Триплет»'},
-        {_key: 'spread-celtic-cross', heading: 'Кельтский крест', question: `Что важно учесть в ситуации, которую описывает карта ${name}?`, description: block(`В Кельтском кресте учитывайте позицию ${name}, пересекающую карту и общий контекст расклада. Не отделяйте одно значение от остальных карт.`, `celtic-${card.slug}`), positions: [{_key: 'position-present', title: 'Ситуация сейчас', text: `Определите, как тема «${upright[0]}» проявляется в настоящем.`}, {_key: 'position-influence', title: 'Влияние', text: `Проверьте, как тема «${reversed[0]}» влияет на решение.`}], readingHref: '/tarot/answer/celtic-cross', buttonLabel: 'Попробовать «Кельтский крест»'},
+        {_key: 'spread-triplet', heading: 'Расклад «Триплет»', question: `Как тема карты ${name} проявляется в моей ситуации и какой шаг будет полезен?`, description: block(`Поставьте ${name} рядом с двумя картами расклада и прочитайте их как последовательность: контекст, развитие и возможное направление действий.`, `triplet-${card.slug}`), positions: [{_key: 'position-context', title: 'Контекст', text: `Что в ситуации связано с темой «${upright[0]}».`}, {_key: 'position-next-step', title: 'Следующий шаг', text: `Проверьте вывод на практике и выберите действие.`}], readingHref: '/tarot/instant-answer/triplet', buttonLabel: 'Попробовать «Триплет»'},
+        {_key: 'spread-celtic-cross', heading: 'Кельтский крест', question: `Что важно учесть в ситуации, которую описывает карта ${name}?`, description: block(`В Кельтском кресте учитывайте позицию ${name}, пересекающую карту и общий контекст расклада. Не отделяйте одно значение от остальных карт.`, `celtic-${card.slug}`), positions: [{_key: 'position-present', title: 'Ситуация сейчас', text: `Определите, как тема «${upright[0]}» проявляется в настоящем.`}, {_key: 'position-influence', title: 'Влияние', text: `Проверьте, как тема «${reversed[0]}» влияет на решение.`}], readingHref: '/tarot/instant-answer/celtic-cross', buttonLabel: 'Попробовать «Кельтский крест»'},
       ],
-      relatedLinks: [{_key: 'related-triplet', label: 'Расклад «Триплет»', href: '/tarot/answer/triplet'}, {_key: 'related-celtic-cross', label: 'Кельтский крест', href: '/tarot/answer/celtic-cross'}, {_key: 'related-tarot', label: 'Все расклады Таро', href: '/tarot'}],
+      relatedLinks: [{_key: 'related-triplet', label: 'Расклад «Триплет»', href: '/tarot/instant-answer/triplet'}, {_key: 'related-celtic-cross', label: 'Кельтский крест', href: '/tarot/instant-answer/celtic-cross'}, {_key: 'related-tarot', label: 'Все расклады Таро', href: '/tarot'}],
     },
     symbols: {
       heading: `Символы карты ${name}`,
@@ -202,7 +202,7 @@ function makeDocument(card, index) {
         [`Как читать «${name}» в раскладе?`, `Начните с формулировки вопроса и значения конкретной позиции, затем прочитайте ${name} вместе с соседними картами.`],
       ].map(([question, answer], faqIndex) => ({_key: `faq-${faqIndex + 1}`, question: block(question, `faq-q-${card.slug}-${faqIndex + 1}`), answer: block(answer, `faq-a-${card.slug}-${faqIndex + 1}`)})),
     },
-    action: {heading: `Обдумайте свой вопрос с картой ${name}`, description: `Сформулируйте конкретный вопрос и рассмотрите ${name} вместе с другими картами, чтобы увидеть возможные точки для размышления.`, link: {label: 'Начать расклад «Триплет»', href: '/tarot/answer/triplet'}},
+    action: {heading: `Обдумайте свой вопрос с картой ${name}`, description: `Сформулируйте конкретный вопрос и рассмотрите ${name} вместе с другими картами, чтобы увидеть возможные точки для размышления.`, link: {label: 'Начать расклад «Триплет»', href: '/tarot/instant-answer/triplet'}},
     seo: {title, description: seoDescription, keywords: [`${name} Таро`, `значение карты ${name}`, `${name} сочетание карт`, ...upright, ...reversed].join(', '), ogType: 'website', twitterCard: 'summary_large_image', noIndex: false},
   }
 }

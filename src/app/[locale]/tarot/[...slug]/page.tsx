@@ -1,11 +1,11 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { isUrlLocale, languageAlternates, localizedHref, toLocale, toUrlLocale } from "@/lib/routing";
 import RouteAnalytics from "@/components/RouteAnalytics";
 import CatalogProvider from "@/components/categories/CatalogProvider";
 import CategoryPageView from "@/components/categories-page/CategoryPageView";
 import ArticleSection from "@/components/article/ArticleSection/ArticleSection";
 import { dictionaries } from "@/lang";
-import { defaultSpreadSlug, resolveCatalogPath } from "@/lib/categories/catalog";
+import { categoryHref, defaultSpreadSlug, redirectsDefaultSpread, resolveCatalogPath } from "@/lib/categories/catalog";
 import { loadPublicCategories, loadPublicSpreads } from "@/lib/categories/server";
 import { pageMetadataFromEntry, siteOrigin } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
@@ -17,7 +17,7 @@ type Props = { params: Promise<{ locale: string; slug: string[] }> };
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  const routes = await getTarotPageRoutes();
+  const routes = await getTarotPageRoutes({ includeRedirects: true });
   return routes.map(route => ({
     locale: toUrlLocale(route.locale),
     slug: route.path.slice("/tarot/".length).split("/"),
@@ -49,13 +49,16 @@ export default async function Category({ params }: Props) {
   const category = categories.find((item) => item.slug === slug[0]);
   if (!category) notFound();
   const spreads = await loadPublicSpreads(language, category.id);
-  const defaultSlug = slug.length === 1 ? defaultSpreadSlug(category.slug, spreads) : undefined;
-  const allSpreads = defaultSlug && !spreads.some((spread) => spread.slug === defaultSlug)
+  const defaultSlug = defaultSpreadSlug(category.slug, spreads);
+  const allSpreads = slug.length === 1 && defaultSlug && !spreads.some((spread) => spread.slug === defaultSlug)
     ? await loadPublicSpreads(language, null)
     : undefined;
   const defaultSpread = allSpreads?.find((spread) => spread.slug === defaultSlug);
   const resolved = resolveCatalogPath(categories, spreads, slug, defaultSpread);
   if (!resolved) notFound();
+  if (slug.length === 2 && redirectsDefaultSpread(category.slug) && slug[1] === defaultSlug) {
+    permanentRedirect(categoryHref(category.slug, language));
+  }
   const current = resolved.spread ?? resolved.category;
   const categoryName = resolved.category.name;
   const currentName = current.name;

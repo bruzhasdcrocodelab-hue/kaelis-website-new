@@ -18,6 +18,8 @@ export interface AskQuestionStepProps {
 }
 
 export default function AskQuestionStep({ dictionary, onContinue, question, onChange, disabled, loading, loadingLabel, error, embedded = false }: AskQuestionStepProps) {
+  const submitDisabled = disabled || loading || !question.trim();
+
   return (
     <div className={styles.inputArea}>
       <textarea
@@ -26,6 +28,11 @@ export default function AskQuestionStep({ dictionary, onContinue, question, onCh
         rows={1}
         value={question}
         onChange={event => onChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          if (!submitDisabled && !event.repeat) onContinue();
+        }}
         disabled={loading}
         aria-label={dictionary.placeholder}
         aria-invalid={!!error}
@@ -45,7 +52,7 @@ export default function AskQuestionStep({ dictionary, onContinue, question, onCh
           size="small"
           icon="/icons/right-arrow.svg"
           onClick={onContinue}
-          disabled={disabled || !question.trim()}
+          disabled={submitDisabled}
           aria-busy={loading}
         >
           {loading ? loadingLabel : dictionary.continue}

@@ -3,6 +3,7 @@ import { cache } from "react";
 import { isUrlLocale, toLocale, toUrlLocale } from "@/lib/routing";
 import type {Locale} from "@/lang";
 import {sanityClient} from "@/lib/articles/client";
+import { defaultSpreadSlug, redirectsDefaultSpread } from "./catalog";
 import type {TarotPageContent} from "./tarotPage";
 
 type RawImage = {
@@ -137,14 +138,21 @@ export async function getTarotCategoryCards(locale: Locale): Promise<Record<stri
   return Object.fromEntries(pages.flatMap((page) => page.categorySlug && page.hero?.shortDescription ? [[page.categorySlug, page.hero]] : []));
 }
 
-export const getTarotPageRoutes = cache(async (): Promise<Array<{ locale: Locale; path: string; updatedAt: string; noIndex?: boolean }>> => {
+export const getTarotPageRoutes = cache(async (
+  options?: { includeRedirects?: boolean },
+): Promise<Array<{ locale: Locale; path: string; updatedAt: string; noIndex?: boolean }>> => {
   const pages = await sanityClient.fetch<Array<{ language?: string; noIndex?: boolean; categorySlug?: string; spreadSlug?: string; _updatedAt: string }>>(
     `*[_type == "tarotPage" && defined(categorySlug) && defined(hero.h1) && defined(hero.shortDescription) && (count(hero.descriptionContent) > 0 || defined(hero.description)) && count(learning.content) > 0 && defined(seo.title) && defined(seo.description)]{ language, categorySlug, spreadSlug, _updatedAt, "noIndex": seo.noIndex }`,
   );
-  return pages.flatMap((page) => page.language && isUrlLocale(page.language) && page.categorySlug ? [{
-    locale: toLocale(page.language),
-    path: `/tarot/${page.categorySlug}${page.spreadSlug ? `/${page.spreadSlug}` : ""}`,
-    updatedAt: page._updatedAt,
-    noIndex: page.noIndex,
-  }] : []);
+  return pages.flatMap((page) => {
+    if (!page.language || !isUrlLocale(page.language) || !page.categorySlug) return [];
+    if (!options?.includeRedirects && page.spreadSlug && redirectsDefaultSpread(page.categorySlug)
+      && page.spreadSlug === defaultSpreadSlug(page.categorySlug, [])) return [];
+    return [{
+      locale: toLocale(page.language),
+      path: `/tarot/${page.categorySlug}${page.spreadSlug ? `/${page.spreadSlug}` : ""}`,
+      updatedAt: page._updatedAt,
+      noIndex: page.noIndex,
+    }];
+  });
 });

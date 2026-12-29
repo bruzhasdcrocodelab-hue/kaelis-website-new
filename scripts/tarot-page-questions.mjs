@@ -1,5 +1,5 @@
 const questionsByCategory = {
-  answer: {
+  'instant-answer': {
     en: ['What should I understand about this situation right now?', 'What is the most helpful next step for me?', 'What influence am I overlooking?'],
     ru: ['Что мне важно понять об этой ситуации сейчас?', 'Какой следующий шаг будет для меня самым полезным?', 'Какое влияние я могу не замечать?'],
     ua: ['Що мені важливо зрозуміти про цю ситуацію зараз?', 'Який наступний крок буде для мене найкориснішим?', 'Який вплив я можу не помічати?'],
