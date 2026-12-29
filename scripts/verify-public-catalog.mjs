@@ -15,12 +15,23 @@ function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+function resolveName(value, slug, locale) {
+  if (typeof value === "string" && value.trim()) return value;
+  if (isObject(value)) {
+    const localizedName = value[locale] ?? value[locale.split("-")[0]] ?? value.en;
+    if (typeof localizedName === "string" && localizedName.trim()) return localizedName;
+    const firstAvailableName = Object.values(value).find(item => typeof item === "string" && item.trim());
+    if (typeof firstAvailableName === "string") return firstAvailableName;
+  }
+  return slug;
+}
+
 function isEntity(value) {
   if (!isObject(value)) return false;
   const access = value.access;
   return ((typeof value.id === "string" && value.id.trim()) || Number.isSafeInteger(value.id)) &&
     typeof value.slug === "string" && value.slug && !/[/?#\\]/.test(value.slug) &&
-    typeof value.name === "string" &&
+    (value.name === null || typeof value.name === "string" || isObject(value.name)) &&
     (value.description === null || typeof value.description === "string") &&
     (value.site_description === null || typeof value.site_description === "string") &&
     (value.image === null || typeof value.image === "string") &&
@@ -31,22 +42,22 @@ function isSpread(value) {
   return isEntity(value) && isObject(value.matrix);
 }
 
-function normalizeCategory(value) {
+function normalizeCategory(value, locale) {
   if (!isEntity(value)) throw new Error("Invalid v2 category response");
   return {
     id: String(value.id),
     slug: value.slug,
-    name: value.name,
+    name: resolveName(value.name, value.slug, locale),
     site_description: value.site_description ?? "",
     image: value.image,
     need_new_plan: value.access.need_new_plan,
   };
 }
 
-function normalizeSpread(value) {
+function normalizeSpread(value, locale) {
   if (!isSpread(value)) throw new Error("Invalid v2 spread response");
   return {
-    ...normalizeCategory(value),
+    ...normalizeCategory(value, locale),
     description: value.description ?? "",
     matrix: value.matrix,
   };
@@ -128,11 +139,11 @@ export async function verifyPublicCatalog({ fetchImpl = fetch, origin } = {}) {
   const session = await publicSession(fetchImpl, resolvedOrigin);
   const catalog = {};
   for (const locale of LOCALES) {
-    const categories = await loadPages(fetchImpl, resolvedOrigin, session, locale, "/tarot/categories", normalizeCategory);
+    const categories = await loadPages(fetchImpl, resolvedOrigin, session, locale, "/tarot/categories", item => normalizeCategory(item, locale));
     const spreadsByCategory = {};
     const allSpreads = new Map();
     for (const category of categories) {
-      const spreads = await loadPages(fetchImpl, resolvedOrigin, session, locale, "/tarot/spreads", normalizeSpread, category.id);
+      const spreads = await loadPages(fetchImpl, resolvedOrigin, session, locale, "/tarot/spreads", item => normalizeSpread(item, locale), category.id);
       spreadsByCategory[category.id] = spreads;
       for (const spread of spreads) allSpreads.set(spread.id, spread);
     }

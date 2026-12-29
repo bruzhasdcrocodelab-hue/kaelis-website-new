@@ -3,7 +3,7 @@ import styles from "./IdentityCard.module.css";
 
 export interface IdentityCardProps {
   name: string;
-  email: string;
+  email?: string;
 }
 
 export default function IdentityCard({ name, email }: IdentityCardProps) {
@@ -20,7 +20,7 @@ export default function IdentityCard({ name, email }: IdentityCardProps) {
       </span>
       <div className={styles.body}>
         <strong>{name}</strong>
-        <span className={styles.email}>{email}</span>
+        {email && <span className={styles.email}>{email}</span>}
       </div>
     </article>
   );

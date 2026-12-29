@@ -28,7 +28,7 @@ export const INITIAL_STATE = { status: "loading" } as const;
 type V2CatalogEntity = {
   id: string | number;
   slug: string;
-  name: string;
+  name: string | Record<string, unknown> | null;
   description: string | null;
   site_description: string | null;
   image: string | null;
@@ -36,13 +36,22 @@ type V2CatalogEntity = {
   access: { need_new_plan: boolean };
 };
 
+function resolveName(value: V2CatalogEntity["name"], slug: string, locale: Locale): string {
+  if (typeof value === "string" && value.trim()) return value;
+  if (!value || typeof value !== "object") return slug;
+  const localizedName = value[locale] ?? value[locale.split("-")[0]] ?? value.en;
+  if (typeof localizedName === "string" && localizedName.trim()) return localizedName;
+  const firstAvailableName = Object.values(value).find(item => typeof item === "string" && item.trim());
+  return typeof firstAvailableName === "string" ? firstAvailableName : slug;
+}
+
 function isV2Entity(value: unknown): value is V2CatalogEntity {
   if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
   const access = item.access;
   return ((typeof item.id === "string" && !!item.id.trim()) || (typeof item.id === "number" && Number.isSafeInteger(item.id))) &&
     typeof item.slug === "string" && !!item.slug && !/[/?#\\]/.test(item.slug) &&
-    typeof item.name === "string" &&
+    (item.name === null || typeof item.name === "string" || (!!item.name && typeof item.name === "object" && !Array.isArray(item.name))) &&
     (item.description === null || typeof item.description === "string") &&
     (item.site_description === null || typeof item.site_description === "string") &&
     (item.image === null || typeof item.image === "string") &&
@@ -50,24 +59,24 @@ function isV2Entity(value: unknown): value is V2CatalogEntity {
     typeof (access as Record<string, unknown>).need_new_plan === "boolean";
 }
 
-function normalizeCategory(value: unknown): TarotCategory {
+function normalizeCategory(value: unknown, locale: Locale): TarotCategory {
   if (!isV2Entity(value)) throw new Error("Invalid catalog response");
   return {
     id: String(value.id),
     slug: value.slug,
-    name: value.name,
+    name: resolveName(value.name, value.slug, locale),
     site_description: value.site_description ?? "",
     image: value.image,
     need_new_plan: value.access.need_new_plan,
   };
 }
 
-function normalizeSpread(value: unknown): TarotSpread {
+function normalizeSpread(value: unknown, locale: Locale): TarotSpread {
   if (!isV2Entity(value) || !value.matrix || typeof value.matrix !== "object" || Array.isArray(value.matrix)) {
     throw new Error("Invalid catalog response");
   }
   return {
-    ...normalizeCategory(value),
+    ...normalizeCategory(value, locale),
     description: value.description ?? "",
     matrix: value.matrix as Record<string, unknown>,
   };
@@ -77,7 +86,7 @@ function normalizeSpread(value: unknown): TarotSpread {
 async function loadPages<T>(
   locale: Locale,
   path: string,
-  normalize: (value: unknown) => T,
+  normalize: (value: unknown, locale: Locale) => T,
   filters?: Record<string, string>,
 ): Promise<T[]> {
   const items: T[] = [];
@@ -97,7 +106,7 @@ async function loadPages<T>(
       throw new Error("Invalid catalog response");
     }
     lastPage = body.meta.last_page;
-    items.push(...body.data.map(normalize));
+    items.push(...body.data.map((item: unknown) => normalize(item, locale)));
   }
   return items;
 }
